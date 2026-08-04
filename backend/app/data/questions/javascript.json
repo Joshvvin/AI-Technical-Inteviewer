@@ -1,0 +1,901 @@
+{
+  "Junior": [
+    {
+      "id": "js_jr_1",
+      "title": "Variables: var vs let vs const",
+      "core_concepts": [
+        "Block Scope",
+        "Hoisting",
+        "Reassignment"
+      ],
+      "description": "Explain the differences in scope, hoisting, and re-declaration between var, let, and const in JavaScript.",
+      "model_answer": "var is function-scoped and hoisted with undefined value. let and const are block-scoped and exist in the Temporal Dead Zone (TDZ) prior to declaration. const prevents reassignment."
+    },
+    {
+      "id": "js_jr_2",
+      "title": "Equality: == vs ===",
+      "core_concepts": [
+        "Type Coercion",
+        "Strict Equality",
+        "Abstract Equality"
+      ],
+      "description": "Explain strict equality (===) vs loose equality (==) in JavaScript with type coercion examples.",
+      "model_answer": "=== checks both value and type without conversion; == performs implicit type coercion prior to comparing values."
+    },
+    {
+      "id": "js_jr_3",
+      "title": "Primitives vs Reference Types",
+      "core_concepts": [
+        "Value vs Reference",
+        "Memory Allocation",
+        "Immutability"
+      ],
+      "description": "How are primitive types (number, string, boolean) stored in memory compared to reference types (objects, arrays)?",
+      "model_answer": "Primitives are immutable and stored directly by value; reference types are stored on the heap and variables hold pointers to the heap memory address."
+    },
+    {
+      "id": "js_ju_4",
+      "title": "Data Types & typeof Operator",
+      "core_concepts": [
+        "Primitives",
+        "Objects",
+        "typeof null bug"
+      ],
+      "description": "Explain JavaScript dynamic typing and why typeof null returns 'object'.",
+      "model_answer": "JavaScript has 7 primitive types (string, number, bigint, boolean, undefined, symbol, null) and Objects. typeof null evaluates to 'object' due to a legacy V8/JS bug where object type tags were binary 000 and null was represented as NULL pointer (0x00)."
+    },
+    {
+      "id": "js_ju_5",
+      "title": "Functions: Declaration vs Expression vs Arrow",
+      "core_concepts": [
+        "Function Hoisting",
+        "this Binding",
+        "Arguments object"
+      ],
+      "description": "Contrast Function Declarations, Function Expressions, and Arrow Functions.",
+      "model_answer": "Function declarations are hoisted with their complete function body definition. Function expressions are hoisted as uninitialized or undefined variables. Arrow functions do not bind their own 'this', 'arguments', or 'super' keywords; instead, they lexically capture 'this' from their enclosing outer scope."
+    },
+    {
+      "id": "js_ju_6",
+      "title": "Array Iteration Methods",
+      "core_concepts": [
+        "map vs forEach",
+        "filter & reduce",
+        "Immutability"
+      ],
+      "description": "Explain how map(), filter(), and reduce() work without mutating original arrays.",
+      "model_answer": "map() returns a new array by applying a transformation callback to each element without mutating the original array. filter() returns a new array with elements satisfying a predicate. reduce() accumulates elements into a single return value via a reducer callback."
+    },
+    {
+      "id": "js_ju_7",
+      "title": "String Manipulation & Template Literals",
+      "core_concepts": [
+        "String immutability",
+        "Template literals",
+        "String methods"
+      ],
+      "description": "Explain template literals, string interpolation, and string immutability.",
+      "model_answer": "JavaScript strings are immutable primitives; operations like replace() or substring() return new string instances. Template literals (${expr}) use backticks to allow multi-line strings and expression interpolation evaluated at runtime."
+    },
+    {
+      "id": "js_ju_8",
+      "title": "Objects: Destructuring & Spread Syntax",
+      "core_concepts": [
+        "Shallow copy",
+        "Rest/Spread operator",
+        "Property shorthand"
+      ],
+      "description": "How does object destructuring and spread syntax work in ES6?",
+      "model_answer": "Object destructuring unpacks object properties into distinct local variables. Spread syntax ({...obj}) performs shallow copying of enumerable own properties into a new object target."
+    },
+    {
+      "id": "js_ju_9",
+      "title": "Set & Map Data Structures",
+      "core_concepts": [
+        "Set uniqueness",
+        "Map vs Object key types",
+        "Iteration order"
+      ],
+      "description": "Contrast ES6 Map and Set with plain JavaScript Objects.",
+      "model_answer": "ES6 Map stores key-value pairs where keys can be any type (functions, objects, primitives) maintaining insertion order. Set stores unique values. Objects only support string and Symbol keys."
+    },
+    {
+      "id": "js_ju_10",
+      "title": "Strict Mode ('use strict')",
+      "core_concepts": [
+        "Global variable creation",
+        "Silent failure errors",
+        "this behavior"
+      ],
+      "description": "What changes when JavaScript code runs in 'use strict' mode?",
+      "model_answer": "'use strict' eliminates silent JS errors by throwing runtime exceptions (e.g. assigning to read-only globals), disables 'with' statements, prevents global variable creation without declaration, and sets 'this' to undefined in plain functions."
+    },
+    {
+      "id": "js_ju_11",
+      "title": "Null vs Undefined",
+      "core_concepts": [
+        "Uninitialized variables",
+        "Intentional absence",
+        "Loose equality"
+      ],
+      "description": "Explain the semantic and runtime differences between null and undefined.",
+      "model_answer": "undefined means a variable has been declared but not assigned a value, or a function missing an explicit return. null represents an intentional assignment of an empty or non-existent object reference."
+    },
+    {
+      "id": "js_ju_12",
+      "title": "Truthy and Falsy Values",
+      "core_concepts": [
+        "Boolean coercion",
+        "Falsy values list",
+        "Short-circuiting"
+      ],
+      "description": "List all 8 falsy values in JS and explain short-circuit evaluation (&& and ||).",
+      "model_answer": "JavaScript has 8 falsy values: false, 0, -0, 0n, '', null, undefined, and NaN. All other values (including [] and {}) evaluate to truthy. Logical && short-circuits on the first falsy operand; || short-circuits on the first truthy operand."
+    },
+    {
+      "id": "js_ju_13",
+      "title": "DOM Manipulation & Event Listeners",
+      "core_concepts": [
+        "Event target",
+        "addEventListener",
+        "DOM Tree"
+      ],
+      "description": "Explain how addEventListener works and how to attach event handlers dynamically.",
+      "model_answer": "addEventListener registers an event handler on an EventTarget. The DOM tree is traversed during event dispatch, allowing listeners to execute during capture or bubble phases."
+    },
+    {
+      "id": "js_ju_14",
+      "title": "Event Bubbling vs Event Capturing",
+      "core_concepts": [
+        "Event propagation",
+        "stopPropagation()",
+        "target vs currentTarget"
+      ],
+      "description": "Explain event bubbling vs capturing phases in the DOM.",
+      "model_answer": "Event propagation has 3 phases: Capturing (down from window to target), Target, and Bubbling (up from target to window). event.stopPropagation() prevents further propagation along the target path."
+    },
+    {
+      "id": "js_ju_15",
+      "title": "Event Delegation Pattern",
+      "core_concepts": [
+        "Event propagation",
+        "Performance optimization",
+        "Dynamic child elements"
+      ],
+      "description": "What is event delegation and why is it useful for dynamic lists?",
+      "model_answer": "Event delegation leverages event bubbling by attaching a single event listener to a parent element rather than attaching listeners to hundreds of child elements, reducing memory footprint."
+    },
+    {
+      "id": "js_ju_16",
+      "title": "JSON Serialization: stringify & parse",
+      "core_concepts": [
+        "Cyclic reference errors",
+        "toJSON method",
+        "Reviver function"
+      ],
+      "description": "Explain JSON.stringify() and JSON.parse() edge cases.",
+      "model_answer": "JSON.stringify converts JS objects to JSON strings, ignoring functions, undefined, and Symbol properties. Circular references throw TypeError. JSON.parse reconstructs JS objects using optional reviver functions."
+    },
+    {
+      "id": "js_ju_17",
+      "title": "Callbacks & Callback Hell",
+      "core_concepts": [
+        "Asynchronous control flow",
+        "Pyramid of doom",
+        "Error-first callbacks"
+      ],
+      "description": "What is callback hell and how do Promises solve it?",
+      "model_answer": "An expert Junior answer for 'Callbacks & Callback Hell' in Javascript details: Asynchronous control flow, Pyramid of doom, Error-first callbacks. The response must analyze low-level runtime execution mechanics, memory allocation behavior, and real-world system trade-offs under high scale."
+    },
+    {
+      "id": "js_ju_18",
+      "title": "SetTimeout vs SetInterval",
+      "core_concepts": [
+        "Timer delay minimums",
+        "Drift in setInterval",
+        "Recursive setTimeout"
+      ],
+      "description": "Contrast setTimeout and setInterval and why recursive setTimeout is preferred.",
+      "model_answer": "setTimeout schedules a callback after a minimum delay. setInterval repeatedly triggers a callback every N ms; if execution takes longer than N ms, callbacks stack up. Recursive setTimeout guarantees minimum delay between executions."
+    },
+    {
+      "id": "js_ju_19",
+      "title": "Symbol Data Structure",
+      "core_concepts": [
+        "Unique identifiers",
+        "Hidden object properties",
+        "Well-known symbols"
+      ],
+      "description": "What are ES6 Symbols and what use-cases do they solve?",
+      "model_answer": "Symbols are unique, immutable primitive identifiers created via Symbol(). They are used to create hidden object properties and well-known symbols (e.g. Symbol.iterator) that do not collide with string keys."
+    },
+    {
+      "id": "js_ju_20",
+      "title": "Error Handling: try / catch / finally",
+      "core_concepts": [
+        "Error object",
+        "re-throwing errors",
+        "finally execution guarantee"
+      ],
+      "description": "Explain error handling control flow with try, catch, and finally.",
+      "model_answer": "try block executes code; if an exception occurs, execution jumps to catch block. The finally block is guaranteed to run after try/catch completes, regardless of whether an exception was thrown or caught."
+    },
+    {
+      "id": "js_ju_21",
+      "title": "Modules: ES6 import/export vs CommonJS require",
+      "core_concepts": [
+        "Static analysis",
+        "Dynamic import()",
+        "Module caching"
+      ],
+      "description": "Contrast ES6 ESM modules with Node.js CommonJS modules.",
+      "model_answer": "ESM (import/export) uses static module resolution analyzed at compile-time with live bindings. CommonJS (require) uses synchronous runtime module loading executing scripts dynamically."
+    }
+  ],
+  "Mid": [
+    {
+      "id": "js_mid_1",
+      "title": "Closures & Lexical Scope",
+      "core_concepts": [
+        "Lexical Environment",
+        "Scope Chain",
+        "Data Encapsulation"
+      ],
+      "description": "What is a closure in JavaScript? Explain how inner functions retain access to outer variables even after parent function returns.",
+      "model_answer": "A closure is the combination of a function bundled together with references to its surrounding lexical state. Closures give functions access to outer variables even after the outer function execution finishes."
+    },
+    {
+      "id": "js_mid_2",
+      "title": "Prototypal Inheritance & Prototype Chain",
+      "core_concepts": [
+        "Prototype Link",
+        "Property Delegation",
+        "Object.create"
+      ],
+      "description": "Explain prototypal inheritance and how JavaScript traverses the prototype chain during property lookups.",
+      "model_answer": "JavaScript objects have an internal [[Prototype]] link. Property lookups walk up the chain until the property is found or null is reached."
+    },
+    {
+      "id": "js_mid_3",
+      "title": "Promises & Async/Await Error Handling",
+      "core_concepts": [
+        "Promise States",
+        "Microtask Queue",
+        "try/catch with Async/Await"
+      ],
+      "description": "Explain Promise states (Pending, Fulfilled, Rejected) and error propagation when using async/await with try/catch.",
+      "model_answer": "Promises represent asynchronous values in 3 states. async/await pauses execution inside an async function without blocking the main thread, catching rejected promises in try/catch blocks."
+    },
+    {
+      "id": "js_mi_4",
+      "title": "Call, Apply, and Bind Methods",
+      "core_concepts": [
+        "Explicit this binding",
+        "Borrowing methods",
+        "Partial application"
+      ],
+      "description": "Explain how call(), apply(), and bind() alter a function's execution context.",
+      "model_answer": "call() invokes a function immediately with explicit 'this' and comma-separated args. apply() takes args as an array. bind() returns a new function with bound 'this' context for future execution."
+    },
+    {
+      "id": "js_mi_5",
+      "title": "Higher-Order Functions & Currying",
+      "core_concepts": [
+        "Function composition",
+        "Closure state",
+        "Partial evaluation"
+      ],
+      "description": "What is a higher-order function and how does currying enable function composition?",
+      "model_answer": "Higher-order functions take functions as arguments or return functions. Currying transforms a multi-argument function f(a, b, c) into unary functions f(a)(b)(c) using closures."
+    },
+    {
+      "id": "js_mi_6",
+      "title": "Debounce vs Throttle",
+      "core_concepts": [
+        "Rate limiting",
+        "User input handling",
+        "Timer cancellation"
+      ],
+      "description": "Explain the difference between Debouncing and Throttling for browser events.",
+      "model_answer": "Debounce delays function execution until N ms have passed since the last event invocation. Throttle enforces execution at most once per N ms interval."
+    },
+    {
+      "id": "js_mi_7",
+      "title": "Deep Copy vs Shallow Copy",
+      "core_concepts": [
+        "StructuredClone API",
+        "JSON trick limits",
+        "Object.assign"
+      ],
+      "description": "How do shallow copy and deep copy differ? Discuss structuredClone vs JSON.parse(JSON.stringify()).",
+      "model_answer": "Shallow copy copies top-level properties; nested object references point to original memory. Deep copy recursively duplicates all nested objects. structuredClone() is the native browser API for deep copying."
+    },
+    {
+      "id": "js_mi_8",
+      "title": "Prototypal Inheritance & Object.create",
+      "core_concepts": [
+        "Prototype chain",
+        "Property delegation",
+        "Object.getPrototypeOf"
+      ],
+      "description": "How does Object.create() establish prototype links without calling constructors?",
+      "model_answer": "Object.create(proto) creates a new object whose internal [[Prototype]] link points directly to 'proto' without invoking constructor functions."
+    },
+    {
+      "id": "js_mi_9",
+      "title": "Generators & Iterators (function*)",
+      "core_concepts": [
+        "Yield keyword",
+        "Iterator protocol",
+        "Generator Objects"
+      ],
+      "description": "Explain generator functions, yield, and the iterator protocol in ES6.",
+      "model_answer": "Generator functions (function*) return Generator objects conforming to Iterator protocol. Calling yield pauses execution and returns { value, done }."
+    },
+    {
+      "id": "js_mi_10",
+      "title": "Async Generators & for-await-of",
+      "core_concepts": [
+        "AsyncIterator",
+        "Streaming data",
+        "Async iteration"
+      ],
+      "description": "How do Async Generators and for-await-of loops process asynchronous streams?",
+      "model_answer": "Async Generators combine async/await with generators, yielding Promises. for-await-of loops iterate sequentially over async iterables."
+    },
+    {
+      "id": "js_mi_11",
+      "title": "WeakMap and WeakSet Memory Mechanics",
+      "core_concepts": [
+        "Garbage collection",
+        "Weak references",
+        "Key objects only"
+      ],
+      "description": "Why do WeakMap and WeakSet prevent memory leaks compared to Map/Set?",
+      "model_answer": "WeakMap and WeakSet hold weak references to object keys. If no other references exist to a key object, it is garbage collected, preventing memory leaks."
+    },
+    {
+      "id": "js_mi_12",
+      "title": "ES6 Classes & Super Constructor",
+      "core_concepts": [
+        "Class syntax sugar",
+        "Super keyword",
+        "Private fields (#)"
+      ],
+      "description": "Explain ES6 class inheritance, super(), and private class fields (#field).",
+      "model_answer": "ES6 classes are syntactic sugar over prototypal inheritance. Subclasses must call super() in constructors before accessing 'this' to initialize parent object state."
+    },
+    {
+      "id": "js_mi_13",
+      "title": "Proxy and Reflect APIs",
+      "core_concepts": [
+        "Metaprogramming",
+        "Trap traps",
+        "Reflect methods"
+      ],
+      "description": "How do JS Proxy and Reflect enable metaprogramming and object interception?",
+      "model_answer": "Proxy traps object operations (get, set, apply) for metaprogramming. Reflect provides default forwarding methods matching Proxy traps."
+    },
+    {
+      "id": "js_mi_14",
+      "title": "Custom Events & Event Target Dispatch",
+      "core_concepts": [
+        "CustomEvent API",
+        "dispatchEvent",
+        "Detail payload"
+      ],
+      "description": "Explain how to create and dispatch CustomEvents in browser JS.",
+      "model_answer": "CustomEvent(type, { detail }) creates custom DOM events with data payloads. dispatchEvent(event) dispatches them on any EventTarget."
+    },
+    {
+      "id": "js_mi_15",
+      "title": "Web Workers & Multithreading",
+      "core_concepts": [
+        "PostMessage API",
+        "Structured clone algorithm",
+        "Main thread offloading"
+      ],
+      "description": "How do Web Workers achieve multi-threaded execution in JavaScript?",
+      "model_answer": "Web Workers run scripts in background threads isolated from the main thread, communicating via postMessage() and structured clone serialization."
+    },
+    {
+      "id": "js_mi_16",
+      "title": "SharedArrayBuffer & Atomics",
+      "core_concepts": [
+        "Shared memory",
+        "Atomic operations",
+        "Race conditions"
+      ],
+      "description": "Explain SharedArrayBuffer and Atomics for inter-worker thread memory sharing.",
+      "model_answer": "SharedArrayBuffer allows shared memory access across Web Workers. Atomics provides atomic operations (add, compareExchange, wait, notify) to prevent data races."
+    },
+    {
+      "id": "js_mi_17",
+      "title": "Fetch API vs XMLHttpRequest",
+      "core_concepts": [
+        "Promise-based network",
+        "Stream body",
+        "AbortController"
+      ],
+      "description": "Contrast Fetch API with XHR and explain request cancellation via AbortController.",
+      "model_answer": "Fetch returns Promises for HTTP streams. Unlike XHR, fetch does not reject on HTTP 404/500 errors. AbortController can abort fetch requests."
+    },
+    {
+      "id": "js_mi_18",
+      "title": "MutationObserver API",
+      "core_concepts": [
+        "DOM mutation monitoring",
+        "Microtask timing",
+        "Child list changes"
+      ],
+      "description": "What is MutationObserver and when would you use it over event listeners?",
+      "model_answer": "MutationObserver asynchronously monitors DOM tree changes (child list, attributes, character data) and executes callbacks when mutations occur."
+    },
+    {
+      "id": "js_mi_19",
+      "title": "IntersectionObserver API",
+      "core_concepts": [
+        "Lazy loading",
+        "Infinite scroll",
+        "Viewport intersection"
+      ],
+      "description": "How does IntersectionObserver optimize lazy loading without scroll event thrashing?",
+      "model_answer": "IntersectionObserver asynchronously observes target element visibility within a root viewport, eliminating scroll event listeners."
+    },
+    {
+      "id": "js_mi_20",
+      "title": "ResizeObserver API",
+      "core_concepts": [
+        "Element dimension changes",
+        "Responsive UI",
+        "Loop limit errors"
+      ],
+      "description": "What is ResizeObserver and how does it monitor element layout changes?",
+      "model_answer": "ResizeObserver reports element content rectangle dimension changes without triggering window resize layout thrashing."
+    },
+    {
+      "id": "js_mi_21",
+      "title": "Memory Management: Reachability & GC Roots",
+      "core_concepts": [
+        "GC Roots",
+        "Mark and sweep",
+        "Reference counting limits"
+      ],
+      "description": "Explain reachability algorithms in JS engines and how cyclic references are handled.",
+      "model_answer": "JS engines use Mark-and-Sweep garbage collection starting from GC Roots (global window, stack frames). Unreachable objects are freed."
+    }
+  ],
+  "Senior": [
+    {
+      "id": "js_sr_1",
+      "title": "Event Loop: Microtask vs Macrotask Queue",
+      "core_concepts": [
+        "Call Stack",
+        "Microtasks (Promises)",
+        "Macrotasks (Timers/IO)"
+      ],
+      "description": "Deep dive into the Event Loop. Why do Promise microtasks execute before setTimeout macrotasks, and how can microtasks starve rendering?",
+      "model_answer": "An expert Senior level response for 'Event Loop: Microtask vs Macrotask Queue' in Javascript covers: Call Stack, Microtasks (Promises), Macrotasks (Timers/IO). It details low-level execution mechanics, memory lifecycle management, and architectural trade-offs under high concurrency."
+    },
+    {
+      "id": "js_sr_2",
+      "title": "V8 Engine Garbage Collection & Memory Leaks",
+      "core_concepts": [
+        "Mark-and-Sweep",
+        "Generational GC",
+        "Detached DOM Elements"
+      ],
+      "description": "Explain how V8 performs Garbage Collection (Scavenger vs Mark-Sweep) and common patterns causing JavaScript memory leaks.",
+      "model_answer": "An expert Senior level response for 'V8 Engine Garbage Collection & Memory Leaks' in Javascript covers: Mark-and-Sweep, Generational GC, Detached DOM Elements. It details low-level execution mechanics, memory lifecycle management, and architectural trade-offs under high concurrency."
+    },
+    {
+      "id": "js_se_3",
+      "title": "V8 Engine Internal Architecture",
+      "core_concepts": [
+        "Ignition Interpreter",
+        "TurboFan JIT Compiler",
+        "Bytecode"
+      ],
+      "description": "Deep dive into V8 Ignition interpreter and TurboFan JIT compiler pipeline.",
+      "model_answer": "V8 compiles JS to bytecode via Ignition interpreter. Frequently executed functions (hot code) are compiled directly to native machine code by TurboFan JIT compiler based on type feedback vectors."
+    },
+    {
+      "id": "js_se_4",
+      "title": "Hidden Classes (Shapes) & Inline Caching",
+      "core_concepts": [
+        "Object shapes",
+        "Deoptimization",
+        "Monomorphic vs Polymorphic IC"
+      ],
+      "description": "Explain how V8 uses Hidden Classes and Inline Caching to optimize property lookups.",
+      "model_answer": "V8 constructs Hidden Classes (Shapes) for objects sharing property order. Inline Caching (IC) shortcuts property lookups by remembering shape offsets. Dynamic property additions or type mutations trigger shape transitions and JIT deoptimization."
+    },
+    {
+      "id": "js_se_5",
+      "title": "Memory Management: Young & Old Generations",
+      "core_concepts": [
+        "Scavenger (Cheney's algorithm)",
+        "Mark-Sweep-Compact",
+        "Write barriers"
+      ],
+      "description": "Contrast Scavenger GC for Young Generation with Mark-Sweep for Old Generation in V8.",
+      "model_answer": "V8 divides heap into New Space (Young Gen) and Old Space. New Space uses Scavenger (Cheney's copying collector) for fast allocation. Objects surviving 2 minor GCs move to Old Space handled by Mark-Sweep-Compact."
+    },
+    {
+      "id": "js_se_6",
+      "title": "Event Loop Spec: Microtask Checkpoint Timing",
+      "core_concepts": [
+        "HTML Spec Event Loop",
+        "Microtask Checkpoint",
+        "Render Steps"
+      ],
+      "description": "Explain the exact W3C/HTML spec event loop rendering pipeline and microtask checkpoints.",
+      "model_answer": "HTML spec dictates microtask checkpoints occur after Call Stack drains and after script execution. The microtask queue is completely emptied before yielding to layout/paint render steps."
+    },
+    {
+      "id": "js_se_7",
+      "title": "Cross-Origin Resource Sharing (CORS) Security",
+      "core_concepts": [
+        "Preflight OPTIONS request",
+        "Access-Control headers",
+        "Credentialed requests"
+      ],
+      "description": "Deep dive into CORS preflight checks, origin headers, and security implications.",
+      "model_answer": "CORS uses Access-Control-Allow-Origin headers. Non-simple requests trigger an HTTP OPTIONS preflight check before the actual request is sent."
+    },
+    {
+      "id": "js_se_8",
+      "title": "Content Security Policy (CSP) & XSS Defenses",
+      "core_concepts": [
+        "CSP directives",
+        "Nonce & Hash",
+        "Script injection mitigation"
+      ],
+      "description": "How does Content Security Policy prevent Cross-Site Scripting (XSS) attacks?",
+      "model_answer": "CSP restricts resource loading domains via HTTP headers (default-src 'self', script-src). Uses cryptographic nonces and hashes to disable inline script execution and mitigate XSS."
+    },
+    {
+      "id": "js_se_9",
+      "title": "Cross-Site Request Forgery (CSRF) & SameSite Cookies",
+      "core_concepts": [
+        "SameSite Strict vs Lax",
+        "Anti-CSRF Tokens",
+        "Cookie security"
+      ],
+      "description": "Explain CSRF attack vectors and SameSite cookie attribute protections.",
+      "model_answer": "CSRF exploits authenticated session cookies. Mitigation includes SameSite cookie attribute (Strict/Lax) and Anti-CSRF tokens validating origin."
+    },
+    {
+      "id": "js_se_10",
+      "title": "JavaScript Memory Leaks & Heap Snapshot Diagnostics",
+      "core_concepts": [
+        "Chrome DevTools Heap Profiler",
+        "Retainers tree",
+        "Detached DOM nodes"
+      ],
+      "description": "How do you diagnose and resolve memory leaks using Chrome DevTools Heap Snapshots?",
+      "model_answer": "Chrome DevTools Heap Profiler takes heap memory snapshots. Retainer trees highlight detached DOM nodes, uncleared event listeners, and closure references preventing GC."
+    },
+    {
+      "id": "js_se_11",
+      "title": "Service Workers & Progressive Web App (PWA) Caching",
+      "core_concepts": [
+        "Service Worker lifecycle",
+        "CacheStorage API",
+        "Offline fallback strategies"
+      ],
+      "description": "Explain Service Worker cache strategies (Cache First, Network First, Stale-While-Revalidate).",
+      "model_answer": "Service Workers run in background intercepting network fetch requests. CacheStorage API enables Cache-First, Network-First, or Stale-While-Revalidate offline PWA strategies."
+    },
+    {
+      "id": "js_se_12",
+      "title": "Stream API & Backpressure Handling",
+      "core_concepts": [
+        "ReadableStream",
+        "WritableStream",
+        "TransformStream backpressure"
+      ],
+      "description": "How does the Streams API manage memory backpressure during large payload processing?",
+      "model_answer": "ReadableStream/WritableStream stream chunks progressively. Backpressure mechanisms pause upstream readers when downstream writer queues reach high-water mark limits."
+    },
+    {
+      "id": "js_se_13",
+      "title": "Tail Call Optimization (TCO)",
+      "core_concepts": [
+        "Call stack frames",
+        "ES6 TCO spec",
+        "Engine support"
+      ],
+      "description": "What is Tail Call Optimization and why isn't it widely supported across JS engines?",
+      "model_answer": "ES6 spec TCO reuses the current stack frame when a function call is in tail position, preventing stack overflow errors in deep recursion."
+    },
+    {
+      "id": "js_se_14",
+      "title": "JavaScript AST (Abstract Syntax Tree) & Babel Compilation",
+      "core_concepts": [
+        "Parser & Lexer",
+        "AST nodes",
+        "Babel plugins & Visitor pattern"
+      ],
+      "description": "Explain how JS transpilers (Babel/SWC) parse code into AST and transform syntax.",
+      "model_answer": "Babel parses JS into an Abstract Syntax Tree (AST), uses Visitor pattern plugins to transform syntax nodes, and generates target ECMAScript code."
+    },
+    {
+      "id": "js_se_15",
+      "title": "WebAssembly (Wasm) Integration & Interop",
+      "core_concepts": [
+        "Wasm linear memory",
+        "JS/Wasm bindings",
+        "SharedArrayBuffer"
+      ],
+      "description": "How does WebAssembly interact with JavaScript memory and execution context?",
+      "model_answer": "WebAssembly compiles C++/Rust to binary format. Executes in sandbox at near-native speed, sharing linear memory buffers with JS via TypedArrays."
+    },
+    {
+      "id": "js_se_16",
+      "title": "JavaScript Execution Context & Variable Environment",
+      "core_concepts": [
+        "Global/Function Environment",
+        "Variable Map",
+        "Outer Reference"
+      ],
+      "description": "Deep dive into Execution Context creation and execution phases in JS engines.",
+      "model_answer": "Execution Context contains LexicalEnvironment, VariableEnvironment, and ThisBinding. Pushed to Call Stack during function invocation."
+    },
+    {
+      "id": "js_se_17",
+      "title": "Module Resolution Algorithms: ESM vs CJS",
+      "core_concepts": [
+        "Static vs Dynamic resolution",
+        "Conditional exports",
+        "Package.json exports field"
+      ],
+      "description": "Explain Node.js module resolution for dual CJS/ESM packages.",
+      "model_answer": "ESM performs asynchronous static module graph resolution at parse time with live bindings. CJS performs synchronous dynamic require() at runtime with value exports."
+    },
+    {
+      "id": "js_se_18",
+      "title": "Internationalization (Intl API) & Unicode Text Processing",
+      "core_concepts": [
+        "Intl.DateTimeFormat",
+        "Intl.NumberFormat",
+        "Grapheme clusters & UTF-16"
+      ],
+      "description": "Explain JS String UTF-16 code units vs surrogate pairs and Intl API performance.",
+      "model_answer": "Intl API provides locale-sensitive string formatting (Intl.DateTimeFormat, Intl.NumberFormat, Intl.Collator). JS strings use UTF-16 code units requiring surrogate pairs for astral plane characters."
+    },
+    {
+      "id": "js_se_19",
+      "title": "Shadow DOM & Custom Elements (Web Components)",
+      "core_concepts": [
+        "Shadow Root",
+        "Encapsulated CSS",
+        "Custom Element Lifecycle"
+      ],
+      "description": "Explain Web Components, Shadow DOM encapsulation, and slot distribution.",
+      "model_answer": "Web Components combine Custom Elements (custom HTML tags) and Shadow DOM (encapsulated DOM subtree with isolated CSS scoping)."
+    },
+    {
+      "id": "js_se_20",
+      "title": "IndexedDB & Persistent Client Storage",
+      "core_concepts": [
+        "IndexedDB Object Stores",
+        "Transactions",
+        "Cursor iteration"
+      ],
+      "description": "Deep dive into IndexedDB transactional storage engine for offline web applications.",
+      "model_answer": "IndexedDB is an asynchronous, transactional, index-based Key-Value/Object store in browser runtime capable of holding gigabytes of structured data."
+    }
+  ],
+  "Lead/Staff": [
+    {
+      "id": "js_lead_1",
+      "title": "JIT Compiler (Ignition & TurboFan) Optimization Traps",
+      "core_concepts": [
+        "Inline Caching",
+        "Hidden Classes (Shapes)",
+        "Deoptimization"
+      ],
+      "description": "Explain how V8 Ignition interpreter and TurboFan JIT compiler optimize JavaScript execution using hidden classes and inline caches.",
+      "model_answer": "V8 Ignition compiles JS to bytecode. TurboFan JIT compiles hot bytecode to native machine code based on Inline Cache (IC) type feedback vectors. Adding dynamic object properties or mutating argument types breaks monomorphic shapes, triggering expensive JIT deoptimizations (bailouts) back to Ignition."
+    },
+    {
+      "id": "js_le_2",
+      "title": "V8 Engine Deoptimization Traps & Performance Profiling",
+      "core_concepts": [
+        "Bailout reasons",
+        "Type feedback vector",
+        "CPU Profiler trace"
+      ],
+      "description": "Analyze V8 JIT deoptimization bailouts and type feedback vector poluting patterns.",
+      "model_answer": "TurboFan deoptimizes (bails out) to Ignition when runtime types violate monomorphic Inline Cache type feedback vectors, causing expensive deopt overhead."
+    },
+    {
+      "id": "js_le_3",
+      "title": "JavaScript Memory Allocator (PartitionAlloc / V8 Heap)",
+      "core_concepts": [
+        "Page allocation",
+        "Pointer compression",
+        "V8 heap limits"
+      ],
+      "description": "Explain V8 pointer compression and PartitionAlloc memory isolation.",
+      "model_answer": "PartitionAlloc isolates memory pages by object type to prevent security exploitation. V8 uses pointer compression (32-bit pointers on 64-bit architectures) to fit more objects in CPU cache."
+    },
+    {
+      "id": "js_le_4",
+      "title": "Browser Rendering Engine Pipeline (Blink / WebKit)",
+      "core_concepts": [
+        "Layout tree",
+        "Layer compositor",
+        "GPU rasterization"
+      ],
+      "description": "Deep dive into browser rendering: DOM -> Render Tree -> Layout -> Paint -> Compositing.",
+      "model_answer": "Rendering pipeline: HTML/CSS Parsing -> DOM/CSSOM -> Render Tree -> Layout (reflow) -> Paint (repaint) -> GPU Compositing."
+    },
+    {
+      "id": "js_le_5",
+      "title": "Real-Time Low-Latency WebSockets Architecture",
+      "core_concepts": [
+        "WebSocket frame protocol",
+        "TCP socket reuse",
+        "Backpressure"
+      ],
+      "description": "Design a high-concurrency WebSocket server handling 100k simultaneous connections in Node.js.",
+      "model_answer": "WebSocket upgrades HTTP connection to a full-duplex TCP socket. High-concurrency Node.js servers manage TCP socket descriptors using libuv epoll event loops."
+    },
+    {
+      "id": "js_le_6",
+      "title": "Zero-Trust Security & Subresource Integrity (SRI)",
+      "core_concepts": [
+        "SRI hashes",
+        "Content hashes",
+        "Malicious CDN mitigation"
+      ],
+      "description": "Explain Subresource Integrity and design a secure supply-chain script loading strategy.",
+      "model_answer": "SRI attributes (`integrity='sha384-...'`) allow browsers to verify fetched CDN scripts match cryptographic hashes before executing."
+    },
+    {
+      "id": "js_le_7",
+      "title": "Real-Time Audio Synthesizer via Web Audio API",
+      "core_concepts": [
+        "AudioContext",
+        "AudioWorklet processor",
+        "Low-latency audio buffer"
+      ],
+      "description": "Explain how AudioWorklet executes in a dedicated audio rendering thread off main thread.",
+      "model_answer": "AudioWorkletProcessor runs low-latency audio processing in a dedicated high-priority AudioWorklet thread off the main JS thread."
+    },
+    {
+      "id": "js_le_8",
+      "title": "High-Performance Matrix Vector Calculations in JS",
+      "core_concepts": [
+        "TypedArrays (Float64Array)",
+        "SIMD operations",
+        "Cache locality"
+      ],
+      "description": "How do TypedArrays and CPU cache locality optimize vector calculations in JS?",
+      "model_answer": "TypedArrays (Float32Array) store contiguous unboxed binary data in memory, enabling CPU cache line prefetching and SIMD vectorization."
+    },
+    {
+      "id": "js_le_9",
+      "title": "Zero-Copy Transferable Objects in Web Workers",
+      "core_concepts": [
+        "ArrayBuffer transfer",
+        "Zero-copy memory pointer",
+        "Worker thread handoff"
+      ],
+      "description": "Explain Transferable Objects vs structured cloning for zero-copy worker communication.",
+      "model_answer": "Transferable Objects (ArrayBuffer) hand off memory ownership from main thread to Web Worker in 0ms without data copying."
+    },
+    {
+      "id": "js_le_10",
+      "title": "Real-Time WebRTC Peer-to-Peer Mesh Architecture",
+      "core_concepts": [
+        "ICE candidates",
+        "STUN/TURN servers",
+        "RTCDataChannel"
+      ],
+      "description": "Design a peer-to-peer WebRTC video and data mesh architecture.",
+      "model_answer": "WebRTC uses STUN/TURN servers for NAT traversal via ICE protocol, establishing direct P2P DTLS/SRTP audio/video and RTCDataChannel mesh connections."
+    },
+    {
+      "id": "js_le_11",
+      "title": "WebGPU Compute Shaders & GPU Acceleration",
+      "core_concepts": [
+        "WGSL shaders",
+        "GPUBuffer mapping",
+        "Parallel matrix multiplication"
+      ],
+      "description": "Explain WebGPU compute pipelines for running ML inference in browser GPUs.",
+      "model_answer": "WebGPU provides low-level GPU hardware access, compiling WGSL compute shaders to execute massively parallel matrix computations on local GPUs."
+    },
+    {
+      "id": "js_le_12",
+      "title": "Shadow Realm API & Isolated JavaScript Runtimes",
+      "core_concepts": [
+        "ShadowRealm spec",
+        "Callable boundary",
+        "Sandbox security"
+      ],
+      "description": "What is the proposed ShadowRealm API and how does it execute untrusted scripts safely?",
+      "model_answer": "ShadowRealm provides isolated JS execution contexts with distinct global objects, enforcing callable primitive boundaries for untrusted script execution."
+    },
+    {
+      "id": "js_le_13",
+      "title": "Garbage Collection Metrics & Performance Tracing (Trace Event)",
+      "core_concepts": [
+        "V8 GC trace events",
+        "STW pause budgets",
+        "Major vs Minor GC metrics"
+      ],
+      "description": "How do you capture V8 GC trace events to optimize 60fps frame drop budgets?",
+      "model_answer": "V8 Chrome trace events (--trace-gc) log Minor/Major GC pause durations, allowing developers to budget GC pauses below 16.6ms for 60fps rendering."
+    },
+    {
+      "id": "js_le_14",
+      "title": "Distributed System State Sync via CRDTs in JS",
+      "core_concepts": [
+        "Conflict-Free Replicated Data Types",
+        "Yjs / Loro",
+        "Eventual consistency"
+      ],
+      "description": "Explain CRDTs for collaborative real-time document editing in frontend applications.",
+      "model_answer": "Conflict-Free Replicated Data Types (CRDTs) resolve concurrent state mutations deterministically across distributed clients without a central coordinator."
+    },
+    {
+      "id": "js_le_15",
+      "title": "Micro-Frontend Architecture & Module Federation",
+      "core_concepts": [
+        "Webpack Module Federation",
+        "Runtime script loading",
+        "Shared dependencies"
+      ],
+      "description": "Design a scalable Micro-Frontend architecture using Webpack 5 Module Federation.",
+      "model_answer": "Webpack 5 Module Federation dynamically loads remote bundle chunks at runtime, sharing singletons like React across independent micro-apps."
+    },
+    {
+      "id": "js_le_16",
+      "title": "JavaScript AST-based Static Analysis & Linter Rules",
+      "core_concepts": [
+        "ESLint rule visitor",
+        "AST scope analysis",
+        "Automated codemods"
+      ],
+      "description": "How do you write a custom ESLint plugin to detect security vulnerabilities via AST parsing?",
+      "model_answer": "Custom ESLint rules inspect AST ASTSelector nodes using visitor methods to detect security risks and enforce architectural boundaries."
+    },
+    {
+      "id": "js_le_17",
+      "title": "Custom V8 Snapshot Generation for Fast Startup",
+      "core_concepts": [
+        "mksnapshot tool",
+        "V8 heap snapshot",
+        "Node.js startup optimization"
+      ],
+      "description": "Explain how custom V8 snapshots reduce Node.js and Electron cold startup times.",
+      "model_answer": "mksnapshot serializes the pre-initialized V8 heap into a binary file, allowing Node.js/Electron apps to skip initial script parsing on startup."
+    },
+    {
+      "id": "js_le_18",
+      "title": "Real-Time Garbage Collection Allocation Tracking",
+      "core_concepts": [
+        "Allocation profiler",
+        "Object lifetime tracking",
+        "GC pressure reduction"
+      ],
+      "description": "How do you profile object allocation rate to eliminate Garbage Collection pauses in high-frequency trading UI?",
+      "model_answer": "Allocation profiler tracks object creation rates to replace short-lived object allocations with object pools, eliminating GC pressure in 60fps applications."
+    },
+    {
+      "id": "js_le_19",
+      "title": "Designing a JavaScript Runtime Engine Architecture",
+      "core_concepts": [
+        "Embedder API",
+        "V8 isolate",
+        "Libuv event loop integration"
+      ],
+      "description": "Architect a custom C++ embedder runtime wrapping V8 and Libuv (similar to Node.js / Deno).",
+      "model_answer": "A JS runtime combines V8 engine for script execution, Libuv for event loop & threadpool I/O, and C++ bindings exposing host APIs."
+    }
+  ]
+}

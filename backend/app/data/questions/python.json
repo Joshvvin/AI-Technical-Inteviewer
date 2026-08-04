@@ -1,0 +1,868 @@
+{
+  "Junior": [
+    {
+      "id": "py_jr_1",
+      "title": "Lists vs Tuples",
+      "core_concepts": [
+        "Mutability",
+        "Memory Overhead",
+        "Hashability"
+      ],
+      "description": "Explain the differences between Python lists and tuples in mutability and memory usage.",
+      "model_answer": "Lists are mutable and dynamic arrays; tuples are immutable, fixed-size, memory-efficient, and hashable as dictionary keys."
+    },
+    {
+      "id": "py_jr_2",
+      "title": "Python Dictionary Hash Map Mechanics",
+      "core_concepts": [
+        "Hash Function",
+        "Key Immutability",
+        "O(1) Average Lookup"
+      ],
+      "description": "How do Python dictionaries store keys and achieve O(1) key lookup speed?",
+      "model_answer": "Python dicts use dynamic open-addressing hash tables with hash functions, requiring immutable hashable keys."
+    },
+    {
+      "id": "py_ju_3",
+      "title": "Python Strings & String Methods",
+      "core_concepts": [
+        "Immutability",
+        "Slicing",
+        "Format & f-strings"
+      ],
+      "description": "Explain Python string immutability, slicing syntax [start:stop:step], and f-strings.",
+      "model_answer": "Python strings are immutable sequences of Unicode code points. Slicing string[start:stop:step] creates a new string object. f-strings perform interpolation at runtime."
+    },
+    {
+      "id": "py_ju_4",
+      "title": "Control Flow & Loop Else Clause",
+      "core_concepts": [
+        "for/else loop",
+        "break/continue",
+        "while loop"
+      ],
+      "description": "How does the `else` clause work when attached to a Python `for` or `while` loop?",
+      "model_answer": "A Python loop's `else` block executes when the loop finishes normally without encountering a `break` statement."
+    },
+    {
+      "id": "py_ju_5",
+      "title": "Functions: *args and **kwargs",
+      "core_concepts": [
+        "Positional arguments",
+        "Keyword arguments",
+        "Unpacking"
+      ],
+      "description": "Explain `*args` and `**kwargs` parameter unpacking in Python functions.",
+      "model_answer": "*args packs excess positional arguments into a tuple. **kwargs packs excess keyword arguments into a dictionary."
+    },
+    {
+      "id": "py_ju_6",
+      "title": "Python Exceptions: try/except/else/finally",
+      "core_concepts": [
+        "Exception hierarchy",
+        "else clause",
+        "finally block"
+      ],
+      "description": "Explain the execution flow of try, except, else, and finally in Python.",
+      "model_answer": "try contains risky code; except catches matching exceptions; else runs only if NO exception occurred; finally ALWAYS runs for cleanup."
+    },
+    {
+      "id": "py_ju_7",
+      "title": "File I/O & Context Managers (with statement)",
+      "core_concepts": [
+        "open() mode",
+        "Automatic file closing",
+        "Resource safety"
+      ],
+      "description": "Why is the `with` statement preferred over manual open() and close() calls?",
+      "model_answer": "The 'with' statement invokes the context manager protocol (__enter__ and __exit__), guaranteeing resource cleanup even if exceptions occur."
+    },
+    {
+      "id": "py_ju_8",
+      "title": "Python Sets & Set Operations",
+      "core_concepts": [
+        "Unique elements",
+        "Union/Intersection",
+        "Unordered hash table"
+      ],
+      "description": "Explain Python sets and common operations (union, intersection, difference).",
+      "model_answer": "Sets are unordered collections of unique hashable elements implemented using hash tables. Supports O(1) membership testing, union (|), and intersection (&)."
+    },
+    {
+      "id": "py_ju_9",
+      "title": "Lambda Functions & Anonymous Functions",
+      "core_concepts": [
+        "Inline functions",
+        "Map & Filter",
+        "Single expression"
+      ],
+      "description": "What are Python lambda functions and what are their limitations?",
+      "model_answer": "Lambda functions are single-expression anonymous functions defined using syntax `lambda args: expression`. They cannot contain statements or assignments."
+    },
+    {
+      "id": "py_ju_10",
+      "title": "Default Argument Mutability Pitfall",
+      "core_concepts": [
+        "Mutable default parameter",
+        "Function definition time",
+        "None sentinel pattern"
+      ],
+      "description": "Why is `def func(lst=[])` dangerous in Python and how do you fix it?",
+      "model_answer": "Default argument expressions evaluate ONCE when the function definition is parsed. Mutable defaults (like `lst=[]`) persist modifications across all calls."
+    },
+    {
+      "id": "py_ju_11",
+      "title": "List Comprehensions vs Map/Filter",
+      "core_concepts": [
+        "Syntactic sugar",
+        "Readability",
+        "Nested comprehensions"
+      ],
+      "description": "Compare list comprehensions to map() and filter() functions.",
+      "model_answer": "List comprehensions `[expr for item in iterable if cond]` build lists declaratively, running faster than map/filter in Python bytecode."
+    },
+    {
+      "id": "py_ju_12",
+      "title": "Python Modules & import Statement",
+      "core_concepts": [
+        "sys.path",
+        "__init__.py",
+        "Import search order"
+      ],
+      "description": "How does Python search for modules when you execute `import package`?",
+      "model_answer": "import searches sys.path directories (current directory, PYTHONPATH, site-packages), compiles module bytecode, and binds module object to namespace."
+    },
+    {
+      "id": "py_ju_13",
+      "title": "Is vs == Comparison",
+      "core_concepts": [
+        "Identity vs Equality",
+        "id() function",
+        "Small integer caching"
+      ],
+      "description": "Contrast `is` (identity) with `==` (equality) in Python.",
+      "model_answer": "`is` checks object identity (same memory address via id()). `==` checks value equality via __eq__() method implementation."
+    },
+    {
+      "id": "py_ju_14",
+      "title": "Scope Rules: LEGB Rule",
+      "core_concepts": [
+        "Local, Enclosing, Global, Built-in",
+        "global keyword",
+        "nonlocal keyword"
+      ],
+      "description": "Explain Python's LEGB scope lookup rule and `global`/`nonlocal` keywords.",
+      "model_answer": "LEGB defines scope lookup hierarchy: Local -> Enclosing -> Global -> Built-in. `global` and `nonlocal` keywords modify assignment target scope."
+    },
+    {
+      "id": "py_ju_15",
+      "title": "String Methods & Membership Testing (in operator)",
+      "core_concepts": [
+        "Substring check",
+        "Hash lookup",
+        "O(N) string search"
+      ],
+      "description": "Explain string membership testing using the `in` operator.",
+      "model_answer": "The `in` operator calls __contains__() method or performs substring searching algorithm returning a boolean."
+    },
+    {
+      "id": "py_ju_16",
+      "title": "Python Any and All Built-in Functions",
+      "core_concepts": [
+        "Short-circuit evaluation",
+        "Iterable evaluation",
+        "Boolean check"
+      ],
+      "description": "How do any() and all() functions evaluate iterables in Python?",
+      "model_answer": "any() returns True if at least one item in iterable is truthy (short-circuiting). all() returns True if ALL items are truthy."
+    },
+    {
+      "id": "py_ju_17",
+      "title": "Enumerate and Zip Built-in Functions",
+      "core_concepts": [
+        "Index tracking",
+        "Parallel iteration",
+        "Zip_longest"
+      ],
+      "description": "Explain how enumerate() and zip() simplify loop iterations.",
+      "model_answer": "enumerate(iterable) yields (index, item) tuples. zip(iter1, iter2) aggregates elements from multiple iterables into tuples."
+    },
+    {
+      "id": "py_ju_18",
+      "title": "Virtual Environments (venv / conda)",
+      "core_concepts": [
+        "Site-packages isolation",
+        "Dependency isolation",
+        "PATH modification"
+      ],
+      "description": "Why are virtual environments necessary when developing Python applications?",
+      "model_answer": "Virtual environments isolate package dependencies by modifying PATH and sys.path, preventing global site-packages pollution."
+    },
+    {
+      "id": "py_ju_19",
+      "title": "Docstrings & Type Hints (PEP 484)",
+      "core_concepts": [
+        "Type annotations",
+        "mypy static checking",
+        "Sphinx documentation"
+      ],
+      "description": "Explain PEP 484 type hints and how static type checkers like mypy utilize them.",
+      "model_answer": "Docstrings document modules/classes/functions. Type hints (PEP 484) annotate expected argument and return types for static analysis (mypy)."
+    },
+    {
+      "id": "py_ju_20",
+      "title": "Python Pip & Requirements.txt / Poetry",
+      "core_concepts": [
+        "Package management",
+        "PyPI",
+        "Dependency locking"
+      ],
+      "description": "Explain pip package management and requirements.txt vs Poetry lockfiles.",
+      "model_answer": "pip installs PyPI wheels/packages. requirements.txt lists dependencies. Poetry uses pyproject.toml and poetry.lock for deterministic resolution."
+    }
+  ],
+  "Mid": [
+    {
+      "id": "py_mid_1",
+      "title": "Generators & Iterators (__iter__, __next__)",
+      "core_concepts": [
+        "Lazy Evaluation",
+        "Yield Keyword",
+        "Memory Optimization"
+      ],
+      "description": "What are Python Generators and how do they save memory compared to list comprehensions?",
+      "model_answer": "Generators evaluate items lazily on demand using the yield keyword, consuming O(1) memory instead of instantiating full collections."
+    },
+    {
+      "id": "py_mid_2",
+      "title": "Decorators & Function Wrappers",
+      "core_concepts": [
+        "Higher-Order Functions",
+        "functools.wraps",
+        "Closure State"
+      ],
+      "description": "Explain how Python decorators work under the hood using higher-order functions and closures.",
+      "model_answer": "A decorator takes a target function as an argument, wraps it inside a closure function, and returns the modified wrapper function."
+    },
+    {
+      "id": "py_mi_3",
+      "title": "Iterators & Iterator Protocol (__iter__, __next__)",
+      "core_concepts": [
+        "Iterable vs Iterator",
+        "StopIteration exception",
+        "Custom iterator"
+      ],
+      "description": "How do you create a custom iterator class implementing __iter__ and __next__?",
+      "model_answer": "The Iterator protocol requires __iter__() returning self and __next__() yielding values until raising StopIteration exception."
+    },
+    {
+      "id": "py_mi_4",
+      "title": "Context Managers & contextlib Module",
+      "core_concepts": [
+        "__enter__ and __exit__",
+        "@contextmanager decorator",
+        "Resource management"
+      ],
+      "description": "Explain how to implement a custom context manager class and decorator.",
+      "model_answer": "__enter__() acquires resource; __exit__() handles exception cleanup. @contextmanager generator decorator yields resource between try/finally."
+    },
+    {
+      "id": "py_mi_5",
+      "title": "Python Classes & Dunder Methods (__str__, __repr__, __eq__)",
+      "core_concepts": [
+        "Special methods",
+        "Operator overloading",
+        "Object representation"
+      ],
+      "description": "Contrast __str__ with __repr__ and explain operator overloading in Python classes.",
+      "model_answer": "__str__ provides human-readable representation; __repr__ provides unambiguous code representation. __eq__ defines object equality comparison."
+    },
+    {
+      "id": "py_mi_6",
+      "title": "Class Methods vs Static Methods (@classmethod, @staticmethod)",
+      "core_concepts": [
+        "cls parameter",
+        "Factory methods",
+        "No implicit first argument"
+      ],
+      "description": "Contrast @classmethod with @staticmethod in Python classes.",
+      "model_answer": "@classmethod receives class `cls` as first argument (factory methods). @staticmethod is a plain function scoped inside a class namespace."
+    },
+    {
+      "id": "py_mi_7",
+      "title": "Property Decorators (@property, @setter)",
+      "core_concepts": [
+        "Getter/Setter encapsulation",
+        "Attribute access",
+        "Computed attributes"
+      ],
+      "description": "How does the @property decorator enable encapsulated attribute access?",
+      "model_answer": "@property turns a method into a getter attribute; @property_name.setter defines validation logic on assignment."
+    },
+    {
+      "id": "py_mi_8",
+      "title": "Shallow vs Deep Copy (copy module)",
+      "core_concepts": [
+        "copy.copy()",
+        "copy.deepcopy()",
+        "Recursive reference copying"
+      ],
+      "description": "Explain copy.copy() vs copy.deepcopy() for nested objects.",
+      "model_answer": "copy.copy() creates a shallow copy. copy.deepcopy() recursively copies all nested objects, preserving object graph references."
+    },
+    {
+      "id": "py_mi_9",
+      "title": "Python Collections Module (defaultdict, Counter, deque)",
+      "core_concepts": [
+        "Double-ended queue",
+        "Missing key default",
+        "Hash counter"
+      ],
+      "description": "Explain useful data structures from `collections`: defaultdict, Counter, and deque.",
+      "model_answer": "defaultdict provides default values for missing keys. Counter counts element frequencies. deque provides O(1) double-ended queue append/pop operations."
+    },
+    {
+      "id": "py_mi_10",
+      "title": "Function Introspection & inspect Module",
+      "core_concepts": [
+        "Signature inspection",
+        "Frame inspection",
+        "Callable checks"
+      ],
+      "description": "How does Python perform function reflection and signature inspection via `inspect`?",
+      "model_answer": "inspect module inspects live object signatures, source code, parameter defaults, and active execution stack frames."
+    },
+    {
+      "id": "py_mi_11",
+      "title": "Handling Concurrency: threading vs multiprocessing",
+      "core_concepts": [
+        "Thread safety",
+        "Process memory boundaries",
+        "Queue communication"
+      ],
+      "description": "Contrast Python `threading` for I/O-bound tasks with `multiprocessing` for CPU-bound tasks.",
+      "model_answer": "threading is used for I/O-bound task concurrency (releases GIL during socket/file I/O). multiprocessing spawns isolated OS processes for CPU-bound parallelism."
+    },
+    {
+      "id": "py_mi_12",
+      "title": "Multiprocessing Pool & Process Communication",
+      "core_concepts": [
+        "IPC Pipes & Queues",
+        "Shared memory",
+        "Pool map/apply_async"
+      ],
+      "description": "How do processes communicate data in `multiprocessing` without shared memory?",
+      "model_answer": "multiprocessing.Pool maps tasks across worker processes. Processes communicate via IPC Queues and Pipes using pickle serialization."
+    },
+    {
+      "id": "py_mi_13",
+      "title": "Asyncio Tasks & Futures",
+      "core_concepts": [
+        "Asyncio.create_task()",
+        "Awaiting Futures",
+        "Gather vs Wait"
+      ],
+      "description": "Explain Asyncio Tasks, Futures, and gather() for running coroutines concurrently.",
+      "model_answer": "Tasks wrap coroutines to schedule execution on the event loop. Futures represent eventual async results. asyncio.gather() runs tasks concurrently."
+    },
+    {
+      "id": "py_mi_14",
+      "title": "Python Abstract Base Classes (abc module)",
+      "core_concepts": [
+        "@abstractmethod",
+        "Interface enforcement",
+        "Isinstance checks"
+      ],
+      "description": "How do Abstract Base Classes (ABCs) enforce interface contracts in Python?",
+      "model_answer": "ABCs inherit from `abc.ABC` and use `@abstractmethod` to enforce that subclasses implement required methods upon instantiation."
+    },
+    {
+      "id": "py_mi_15",
+      "title": "Functools Module (lru_cache, partial, reduce)",
+      "core_concepts": [
+        "Memoization cache",
+        "Partial function application",
+        "Higher-order reduction"
+      ],
+      "description": "Explain functools.lru_cache memoization and functools.partial.",
+      "model_answer": "@lru_cache memoizes function return values. functools.partial freezes function arguments. reduce() applies a binary function cumulatively."
+    },
+    {
+      "id": "py_mi_16",
+      "title": "Python Memory Management & Reference Counting",
+      "core_concepts": [
+        "sys.getrefcount()",
+        "Cycle detector GC",
+        "Generational garbage collection"
+      ],
+      "description": "How does CPython use reference counting combined with a cyclic garbage collector?",
+      "model_answer": "CPython tracks object reference counts. When reference count reaches 0, memory is immediately freed. Cyclic GC detects unreferenced reference cycles."
+    },
+    {
+      "id": "py_mi_17",
+      "title": "Python Weak References (weakref module)",
+      "core_concepts": [
+        "Weakref dict",
+        "Preventing circular references",
+        "Garbage collection safety"
+      ],
+      "description": "What are weak references (weakref) and when are they used to prevent memory leaks?",
+      "model_answer": "weakref creates references to objects without increasing reference counts, allowing target objects to be garbage collected."
+    },
+    {
+      "id": "py_mi_18",
+      "title": "Metaclasses Basics (type class)",
+      "core_concepts": [
+        "Classes as objects",
+        "Metaclass creation",
+        "Class creation interception"
+      ],
+      "description": "What is a metaclass in Python and how does `type` instantiate classes?",
+      "model_answer": "Metaclasses are classes of classes. `type` is the default metaclass that instantiates class objects from class definitions."
+    },
+    {
+      "id": "py_mi_19",
+      "title": "Python Structural Pattern Matching (match/case)",
+      "core_concepts": [
+        "Python 3.10 match/case",
+        "Pattern destructuring",
+        "Guard conditions"
+      ],
+      "description": "Explain structural pattern matching (match/case) introduced in Python 3.10.",
+      "model_answer": "match/case (Python 3.10) performs structural pattern matching against sequences, mappings, class patterns, and guard conditions."
+    },
+    {
+      "id": "py_mi_20",
+      "title": "Python Data Classes (@dataclass)",
+      "core_concepts": [
+        "Boilerplate reduction",
+        "Frozen dataclasses",
+        "Field defaults"
+      ],
+      "description": "Explain Python `@dataclass` and how it automatically generates __init__, __repr__, and __eq__.",
+      "model_answer": "@dataclass automatically generates __init__, __repr__, __eq__, and comparison methods based on class type annotations."
+    }
+  ],
+  "Senior": [
+    {
+      "id": "py_sr_1",
+      "title": "CPython Global Interpreter Lock (GIL)",
+      "core_concepts": [
+        "Bytecode Lock",
+        "Reference Counting Safety",
+        "Threading vs Multiprocessing"
+      ],
+      "description": "Deep dive into CPython GIL mechanics and why multithreading doesn't accelerate CPU-bound Python code.",
+      "model_answer": "An expert Senior level response for 'CPython Global Interpreter Lock (GIL)' in Python covers: Bytecode Lock, Reference Counting Safety, Threading vs Multiprocessing. It details low-level execution mechanics, memory lifecycle management, and architectural trade-offs under high concurrency."
+    },
+    {
+      "id": "py_se_2",
+      "title": "CPython Interpreter Internals & Bytecode",
+      "core_concepts": [
+        "Dis module",
+        "PyCodeObject",
+        "Frame stack evaluation"
+      ],
+      "description": "Explain how CPython compiles source code to bytecode (.pyc) and evaluates it on the stack frame.",
+      "model_answer": "CPython parses code into AST, compiles AST to PyCodeObject bytecode (.pyc), and executes bytecode instructions inside PyEval_EvalFrameEx evaluation loop."
+    },
+    {
+      "id": "py_se_3",
+      "title": "CPython GIL & C Extension Threading",
+      "core_concepts": [
+        "PyGILState_Ensure",
+        "Releasing GIL in C extensions",
+        "NumPy parallel acceleration"
+      ],
+      "description": "How do C extensions (e.g. NumPy, Cython) release the GIL for parallel CPU computation?",
+      "model_answer": "C extensions release GIL using `Py_BEGIN_ALLOW_THREADS` macro during long C/C++ calculations, allowing other Python threads to execute."
+    },
+    {
+      "id": "py_se_4",
+      "title": "Asyncio Event Loop Architecture & OS Select/Epoll",
+      "core_concepts": [
+        "Select/epoll/kqueue",
+        "Socket readiness",
+        "Event loop iteration"
+      ],
+      "description": "Deep dive into how Asyncio event loop hooks into OS epoll/kqueue for non-blocking I/O.",
+      "model_answer": "Asyncio event loop registers socket descriptors with OS epoll/kqueue, executing ready coroutine callbacks when I/O events fire."
+    },
+    {
+      "id": "py_se_5",
+      "title": "Custom Memory Allocators & PyMalloc",
+      "core_concepts": [
+        "Small object allocator",
+        "Arena, Pool, Block",
+        "System malloc fallback"
+      ],
+      "description": "Explain CPython's PyMalloc small object allocator and memory arena organization.",
+      "model_answer": "PyMalloc allocates small objects (<512 bytes) from pre-allocated 256KB Arenas and 4KB Pools to prevent OS memory fragmentation."
+    },
+    {
+      "id": "py_se_6",
+      "title": "Metaclasses Advanced Applications & Framework Design",
+      "core_concepts": [
+        "__new__ vs __init__ in metaclass",
+        "ORMs (Django/SQLAlchemy)",
+        "Class validation"
+      ],
+      "description": "How do frameworks like Django ORM or Pydantic use metaclasses/class construction hooks?",
+      "model_answer": "Frameworks use metaclass __new__ and __init_subclass__ to inspect class attributes, register ORM models, and validate API schemas at load time."
+    },
+    {
+      "id": "py_se_7",
+      "title": "Descriptors Protocol (__get__, __set__, __delete__)",
+      "core_concepts": [
+        "Data descriptors vs Non-data descriptors",
+        "Attribute lookup order",
+        "Bound methods"
+      ],
+      "description": "Deep dive into Python Descriptors and how property, classmethod, and methods are built on them.",
+      "model_answer": "Descriptors implement __get__, __set__, or __delete__. Data descriptors take precedence over instance dictionary attribute lookups."
+    },
+    {
+      "id": "py_se_8",
+      "title": "Cython & C-API Binding Extensions",
+      "core_concepts": [
+        "C-type annotations",
+        "GIL release",
+        "C-struct wrapping"
+      ],
+      "description": "How does Cython compile Python-like code to C extensions for 100x performance gains?",
+      "model_answer": "Cython compiles Python/C mix code into C extension modules, bypassing CPython interpreter overhead for 50x-100x execution speedup."
+    },
+    {
+      "id": "py_se_9",
+      "title": "Python Garbage Collection Tuning & gc Module",
+      "core_concepts": [
+        "gc.disable()",
+        "GC thresholds (gen0, gen1, gen2)",
+        "Cycle inspection"
+      ],
+      "description": "How do you tune or disable Python cyclic GC for high-throughput microservices?",
+      "model_answer": "Tune GC using `gc.set_threshold()`. Disabling automatic GC in multi-process web workers (gunicorn) reduces copy-on-write memory overhead."
+    },
+    {
+      "id": "py_se_10",
+      "title": "Building Custom Asyncio Transport & Protocol",
+      "core_concepts": [
+        "BaseTransport",
+        "Protocol callbacks",
+        "Custom binary socket server"
+      ],
+      "description": "How do you implement a low-level custom Asyncio Protocol and Transport for binary network protocols?",
+      "model_answer": "Implement asyncio.Protocol callbacks (connection_made, data_received) and Transport for high-performance custom binary TCP protocols."
+    },
+    {
+      "id": "py_se_11",
+      "title": "Python Profiling: cProfile, Py-Spy & Memory Profiler",
+      "core_concepts": [
+        "CPU Profiling",
+        "Sampling vs Deterministic profiler",
+        "Memory flamegraphs"
+      ],
+      "description": "How do you profile production Python services for CPU bottlenecks and memory leaks using Py-Spy and cProfile?",
+      "model_answer": "cProfile profiles deterministic function calls. Py-Spy samples CPU call stacks out-of-process in production zero-overhead."
+    },
+    {
+      "id": "py_se_12",
+      "title": "ContextVars Module & Async Tracing",
+      "core_concepts": [
+        "ContextVar",
+        "Thread-local vs Async context",
+        "OpenTelemetry tracing"
+      ],
+      "description": "How does contextvars manage context isolation across concurrent Asyncio tasks?",
+      "model_answer": "ContextVars stores context-local variables (e.g. OpenTelemetry trace IDs) isolated across concurrent Asyncio task execution trees."
+    },
+    {
+      "id": "py_se_13",
+      "title": "FastAPI & Pydantic V2 Architecture",
+      "core_concepts": [
+        "Pydantic Rust core",
+        "ASGI specification",
+        "Dependency injection engine"
+      ],
+      "description": "Deep dive into FastAPI ASGI architecture, Pydantic V2 Rust core serialization, and dependency injection.",
+      "model_answer": "FastAPI routes ASGI requests to coroutines. Pydantic V2 uses Rust core (pydantic-core) for 5x-20x faster JSON validation and serialization."
+    },
+    {
+      "id": "py_se_14",
+      "title": "SQLAlchemy 2.0 ORM Engine & Unit of Work Pattern",
+      "core_concepts": [
+        "Session lifecycle",
+        "Unit of Work",
+        "Identity Map pattern"
+      ],
+      "description": "Explain SQLAlchemy 2.0 Unit of Work pattern, Identity Map, and lazy vs eager loading strategies.",
+      "model_answer": "SQLAlchemy 2.0 tracks model mutations in Session Unit of Work, batching SQL queries and maintaining Object Identity Map in memory."
+    },
+    {
+      "id": "py_se_15",
+      "title": "Multiprocessing Shared Memory (multiprocessing.shared_memory)",
+      "core_concepts": [
+        "SharedMemory buffer",
+        "Zero-copy NumPy sharing",
+        "Process synchronization"
+      ],
+      "description": "How does `multiprocessing.shared_memory` enable zero-copy array sharing between Python processes?",
+      "model_answer": "shared_memory module allocates SharedMemory blocks accessed directly across process boundaries without pickle serialization."
+    },
+    {
+      "id": "py_se_16",
+      "title": "Python Packaging & Build Backend Standards (PEP 517 / PEP 621)",
+      "core_concepts": [
+        "Pyproject.toml",
+        "Build backends (Hatch/Flit/Poetry)",
+        "Wheel binary wheels"
+      ],
+      "description": "Explain modern Python packaging standards (PEP 517/621) and wheel distribution.",
+      "model_answer": "PEP 517/621 standardizes pyproject.toml configuration for build backends (Hatch, Flit, Poetry) to produce wheel binary distributions."
+    },
+    {
+      "id": "py_se_17",
+      "title": "Celery Distributed Task Queue Architecture",
+      "core_concepts": [
+        "Broker (RabbitMQ/Redis)",
+        "Result backend",
+        "Worker concurrency (prefork vs gevent)"
+      ],
+      "description": "Architect a scalable Celery task processing pipeline with worker concurrency tuning.",
+      "model_answer": "Celery workers consume tasks from brokers (RabbitMQ/Redis), executing tasks concurrently via prefork processes, gevent, or eventlet."
+    },
+    {
+      "id": "py_se_18",
+      "title": "Subinterpreters & PEP 684 (Per-Interpreter GIL)",
+      "core_concepts": [
+        "Python 3.12 subinterpreters",
+        "Isolated GIL",
+        "Inter-interpreter communication"
+      ],
+      "description": "Deep dive into PEP 684 per-interpreter GIL in Python 3.12+ for multi-core parallelism.",
+      "model_answer": "PEP 684 (Python 3.12) enables multiple subinterpreters within a single process, each running an isolated GIL for multi-core parallelism."
+    },
+    {
+      "id": "py_se_19",
+      "title": "Security Hardening Python Services (AST Sanitization & Sandboxing)",
+      "core_concepts": [
+        "Restricted Python",
+        "AST audit hooks (sys.addaudithook)",
+        "Code injection protection"
+      ],
+      "description": "How do you audit and sandbox dynamic code execution in Python using `sys.addaudithook`?",
+      "model_answer": "Audit security using `sys.addaudithook()`. Sanitize dynamic expressions via AST parsing, forbidding unsafe imports and code execution."
+    }
+  ],
+  "Lead/Staff": [
+    {
+      "id": "py_lead_1",
+      "title": "Asyncio Event Loop Mechanics & PEP 684 Subinterpreters",
+      "core_concepts": [
+        "Event Loop Select/Epoll",
+        "Coroutine Tasks",
+        "Per-Interpreter GIL"
+      ],
+      "description": "Explain Asyncio event loop cooperative multitasking and PEP 684 per-interpreter GIL isolation in Python 3.12+.",
+      "model_answer": "Asyncio uses a single-threaded cooperative event loop executing coroutines non-blockingly over OS select/epoll. PEP 684 enables isolated GIL subinterpreters within a single process for multi-core parallelism."
+    },
+    {
+      "id": "py_le_2",
+      "title": "Designing High-Throughput Python Microservices (100k QPS)",
+      "core_concepts": [
+        "Uvicorn / Gunicorn workers",
+        "Async socket I/O",
+        "PyPy / Numba JIT"
+      ],
+      "description": "Architect a Python backend service capable of handling 100,000 requests per second.",
+      "model_answer": "Achieve 100k QPS by deploying FastAPI on PyPy/Numba JIT or Cython C-extensions behind Granian/Uvicorn Rust ASGI servers."
+    },
+    {
+      "id": "py_le_3",
+      "title": "Architecting Enterprise AI/ML Model Serving Pipelines",
+      "core_concepts": [
+        "Triton / TorchScript",
+        "Async batching",
+        "GPU shared memory"
+      ],
+      "description": "Design an enterprise model serving infrastructure for deploying PyTorch/LLM models in production.",
+      "model_answer": "Serve PyTorch/TensorFlow models via Triton Inference Server or TorchScript, using async batching and SharedMemory IPC."
+    },
+    {
+      "id": "py_le_4",
+      "title": "Building a Custom Python Bytecode Compiler or Interpreter",
+      "core_concepts": [
+        "Lexing/Parsing to AST",
+        "Bytecode generation",
+        "Custom virtual machine loop"
+      ],
+      "description": "Architect a lightweight Python-like bytecode interpreter VM loop in C++ or Python.",
+      "model_answer": "Architect a bytecode interpreter: Lexer -> AST Parser -> Bytecode Compiler -> Stack-based VM execution loop with opcodes."
+    },
+    {
+      "id": "py_le_5",
+      "title": "Python Memory Optimization for Billion-Record Datasets",
+      "core_concepts": [
+        "PyArrow / Polars",
+        "Columnar memory layout",
+        "Zero-copy IPC"
+      ],
+      "description": "Architect a memory-efficient data processing engine handling 1B records using PyArrow and Polars.",
+      "model_answer": "Process 1B records using PyArrow columnar memory and Polars dataframes, bypassing Python object overhead via zero-copy IPC."
+    },
+    {
+      "id": "py_le_6",
+      "title": "Zero-Downtime Migration from Django Monolith to Microservices",
+      "core_concepts": [
+        "Strangler Fig pattern",
+        "Event-driven architecture",
+        "Database decoupling"
+      ],
+      "description": "Lead an engineering migration of a 10-year-old Django monolith to Python microservices.",
+      "model_answer": "Migrate Django monolith incrementally using Strangler Fig pattern, routing API endpoints via Nginx to independent Python services."
+    },
+    {
+      "id": "py_le_7",
+      "title": "Custom CPython Extension Development & PyCapsule C-API",
+      "core_concepts": [
+        "C extensions",
+        "PyCapsule object",
+        "ABI compatibility"
+      ],
+      "description": "Design a high-performance C extension using PyCapsule to expose native C++ libraries to Python.",
+      "model_answer": "Wrap native C/C++ library pointers in PyCapsule objects, exposing raw C function pointers directly to Python embedders."
+    },
+    {
+      "id": "py_le_8",
+      "title": "Architecting a Distributed Event-Driven Streaming Engine (Kafka + Python)",
+      "core_concepts": [
+        "Faust / PyKafka",
+        "Consumer group rebalance",
+        "Exactly-once semantics"
+      ],
+      "description": "Design a distributed real-time event processing platform using Python and Apache Kafka.",
+      "model_answer": "Build real-time streaming engines using Faust/PyKafka, processing stream partitioning with exactly-once transactional semantics."
+    },
+    {
+      "id": "py_le_9",
+      "title": "Compiler Acceleration with Numba & PyPy JIT",
+      "core_concepts": [
+        "Numba @jit(nopython=True)",
+        "Tracing JIT in PyPy",
+        "LLVM code generation"
+      ],
+      "description": "Compare Numba LLVM JIT acceleration with PyPy JIT for scientific computation workloads.",
+      "model_answer": "Numba compiles numerical Python functions to LLVM machine code at runtime. PyPy uses tracing JIT compiler for general Python code acceleration."
+    },
+    {
+      "id": "py_le_10",
+      "title": "Designing a Python Plugin Architecture with Dynamic Loading",
+      "core_concepts": [
+        "Importlib.import_module",
+        "Entry points spec",
+        "Plugin sandboxing"
+      ],
+      "description": "Architect a secure plugin framework supporting dynamic third-party package loading and sandboxing.",
+      "model_answer": "Design plugin systems using importlib.import_module() or importlib.metadata entry points, executing plugins inside sandboxed subinterpreters."
+    },
+    {
+      "id": "py_le_11",
+      "title": "High-Performance Distributed Caching with Redis & Python",
+      "core_concepts": [
+        "Redis Cluster",
+        "Consistent hashing",
+        "Cache stampede lock"
+      ],
+      "description": "Design a distributed multi-tier caching strategy for Python APIs handling high traffic bursts.",
+      "model_answer": "Architect multi-tier Redis caching using Redis Cluster consistent hashing, sliding window TTLs, and distributed lock stampede protection."
+    },
+    {
+      "id": "py_le_12",
+      "title": "Security Audit & Supply Chain Defense for Enterprise Python",
+      "core_concepts": [
+        "Dependency vulnerability scanning",
+        "Private PyPI repository",
+        "SBOOM artifacts"
+      ],
+      "description": "Establish enterprise security practices for Python software supply chains and artifact repositories.",
+      "model_answer": "Secure Python supply chains using private PyPI mirrors (bandersnatch), Pipenv/Poetry lockfiles, and automated Snyk/Trivy vulnerability scans."
+    },
+    {
+      "id": "py_le_13",
+      "title": "Python Governance, Steering Council & PEP Standard Execution",
+      "core_concepts": [
+        "PEP proposal process",
+        "Backward compatibility guidelines",
+        "CPython C-API deprecation"
+      ],
+      "description": "Explain how Python Enhancement Proposals (PEPs) shape CPython core language evolution.",
+      "model_answer": "Python language evolution is governed by 5-member elected Steering Council evaluating PEP proposals for syntax, runtime, and C-API changes."
+    },
+    {
+      "id": "py_le_14",
+      "title": "Real-Time Financial Order Matching Engine in Python + C",
+      "core_concepts": [
+        "Zero-GC inner loop",
+        "C-struct memory layout",
+        "Sub-millisecond latency"
+      ],
+      "description": "Architect a sub-millisecond financial matching engine leveraging Python control flow and C data structures.",
+      "model_answer": "Build low-latency matching engine using C memory structs for order books, exposed to Python control flow via Ctypes zero-GC wrappers."
+    },
+    {
+      "id": "py_le_15",
+      "title": "Architecting a Multi-Tenant SaaS Backend with Python & PostgreSQL",
+      "core_concepts": [
+        "Schema-per-tenant vs RLS",
+        "Async connection pooling",
+        "Tenant isolation"
+      ],
+      "description": "Design a multi-tenant database architecture using SQLAlchemy, Asyncpg, and PostgreSQL Row-Level Security.",
+      "model_answer": "Implement multi-tenant SaaS backend using SQLAlchemy dynamic schema switching or PostgreSQL Row-Level Security (RLS) policies."
+    },
+    {
+      "id": "py_le_16",
+      "title": "Building an Enterprise Distributed Observability & Tracing System",
+      "core_concepts": [
+        "OpenTelemetry SDK",
+        "Distributed trace context",
+        "Span processor"
+      ],
+      "description": "Architect end-to-end OpenTelemetry tracing across distributed Python microservices and gRPC APIs.",
+      "model_answer": "Implement OpenTelemetry Python SDK auto-instrumentation, propagating W3C trace context headers across async gRPC and HTTP microservices."
+    },
+    {
+      "id": "py_le_17",
+      "title": "Zero-Copy IPC Data Transfer between C++ and Python",
+      "core_concepts": [
+        "SharedMemory POSIX",
+        "Apache Arrow Plasma",
+        "Ctypes pointer casting"
+      ],
+      "description": "Architect a zero-copy Inter-Process Communication pipeline transferring 10GB/s between C++ and Python.",
+      "model_answer": "Achieve 10GB/s zero-copy IPC using POSIX Shared Memory or Apache Arrow Plasma store, mapping shared memory pointers directly to NumPy arrays."
+    },
+    {
+      "id": "py_le_18",
+      "title": "Formulating Python Architecture Standards for 300+ Engineers",
+      "core_concepts": [
+        "PEP 8 / Black / Ruff linting",
+        "Typing strictness guidelines",
+        "CI enforcement"
+      ],
+      "description": "Draft enterprise Python architectural standards, repository structures, and automated CI quality gates.",
+      "model_answer": "Establish enterprise Python standards enforced by Ruff linter, Mypy strict mode, Black formatter, and CI quality gates."
+    },
+    {
+      "id": "py_le_19",
+      "title": "Future of Python: Free-Threaded CPython (PEP 703 No-GIL)",
+      "core_concepts": [
+        "PEP 703 No-GIL build",
+        "Biased locking & Mimalloc",
+        "Thread-safety impact"
+      ],
+      "description": "Evaluate the technical architecture and migration strategies for PEP 703 No-GIL free-threaded Python.",
+      "model_answer": "PEP 703 (Python 3.13) removes the GIL using mimalloc memory allocation and biased locking, enabling multi-threaded CPU parallel execution."
+    }
+  ]
+}

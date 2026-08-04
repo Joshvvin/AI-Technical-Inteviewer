@@ -1,0 +1,868 @@
+{
+  "Junior": [
+    {
+      "id": "java_jr_1",
+      "title": "JDK vs JRE vs JVM",
+      "core_concepts": [
+        "Bytecode Execution",
+        "JIT Compiler",
+        "Platform Independence"
+      ],
+      "description": "Explain the roles of JDK, JRE, and JVM in Java program compilation and execution.",
+      "model_answer": "JDK includes dev tools & compiler; JRE provides runtime libraries; JVM executes compiled bytecode (.class) on host operating systems."
+    },
+    {
+      "id": "java_jr_2",
+      "title": "Abstract Classes vs Interfaces",
+      "core_concepts": [
+        "Multiple Inheritance",
+        "Default Methods",
+        "Instance State"
+      ],
+      "description": "Contrast Java Abstract Classes with Interfaces (Java 8+ default methods).",
+      "model_answer": "Abstract classes can have state and constructors. Interfaces define public behavior contracts (and default/static methods since Java 8)."
+    },
+    {
+      "id": "ja_ju_3",
+      "title": "Java Data Types: Primitives vs Reference Objects",
+      "core_concepts": [
+        "Primitive types",
+        "Wrapper classes",
+        "Autoboxing"
+      ],
+      "description": "Contrast Java primitive data types (int, double) with wrapper reference classes (Integer, Double).",
+      "model_answer": "Java primitives (int, double, boolean) store values directly on the stack. Reference objects (Integer, Double) store pointers to objects allocated on the Heap."
+    },
+    {
+      "id": "ja_ju_4",
+      "title": "Java String Pool & String Immutability",
+      "core_concepts": [
+        "String pool",
+        "String immutability",
+        "StringBuilder vs StringBuffer"
+      ],
+      "description": "Explain Java String immutability and how the String Constant Pool saves memory.",
+      "model_answer": "Java strings are immutable. String literals are stored in the String Constant Pool in Heap memory to deduplicate identical strings."
+    },
+    {
+      "id": "ja_ju_5",
+      "title": "Classes, Objects, and Constructors",
+      "core_concepts": [
+        "Constructor overloading",
+        "this keyword",
+        "Instance initialization"
+      ],
+      "description": "Explain Java classes, objects, and constructor overloading.",
+      "model_answer": "A class is a blueprint; an object is a heap-allocated instance. Constructors initialize object state during allocation."
+    },
+    {
+      "id": "ja_ju_6",
+      "title": "Java Access Modifiers (public, private, protected, package-private)",
+      "core_concepts": [
+        "Access scope",
+        "Encapsulation",
+        "Package boundaries"
+      ],
+      "description": "Explain the access levels granted by public, private, protected, and default (package-private).",
+      "model_answer": "public: accessible everywhere; protected: package + subclasses; default: package only; private: defining class only."
+    },
+    {
+      "id": "ja_ju_7",
+      "title": "Method Overloading vs Method Overriding",
+      "core_concepts": [
+        "Compile-time polymorphism",
+        "Runtime polymorphism",
+        "@Override annotation"
+      ],
+      "description": "Contrast Method Overloading with Method Overriding in Java.",
+      "model_answer": "Overloading occurs in the same class with different parameters (compile-time). Overriding occurs in subclass with same signature (@Override, runtime)."
+    },
+    {
+      "id": "ja_ju_8",
+      "title": "Inheritance & 'super' Keyword",
+      "core_concepts": [
+        "Extends keyword",
+        "Super constructor call",
+        "Method overriding"
+      ],
+      "description": "How does inheritance work in Java and what is the role of `super`?",
+      "model_answer": "Inheritance allows subclasses to inherit fields and methods from a superclass (`extends`). `super` references superclass constructor and methods."
+    },
+    {
+      "id": "ja_ju_9",
+      "title": "Abstract Classes vs Interfaces",
+      "core_concepts": [
+        "Default methods",
+        "Multiple interface implementation",
+        "Instance variables"
+      ],
+      "description": "Contrast Java Abstract Classes with Interfaces (Java 8+ default methods).",
+      "model_answer": "Abstract classes can have state and constructors. Interfaces define public behavior contracts (and default/static methods since Java 8)."
+    },
+    {
+      "id": "ja_ju_10",
+      "title": "Java Exception Handling: Checked vs Unchecked",
+      "core_concepts": [
+        "Exception class hierarchy",
+        "Try-catch-finally",
+        "Throws clause"
+      ],
+      "description": "Explain Checked exceptions vs Unchecked (RuntimeException) exceptions.",
+      "model_answer": "Checked exceptions (subclasses of Exception) must be caught or declared in throws clause. Unchecked exceptions (RuntimeException) occur at runtime."
+    },
+    {
+      "id": "ja_ju_11",
+      "title": "Java Collections Framework Overview",
+      "core_concepts": [
+        "List, Set, Map interfaces",
+        "ArrayList vs LinkedList",
+        "HashSet vs TreeSet"
+      ],
+      "description": "Overview of Java Collections Framework: ArrayList vs LinkedList and HashSet vs TreeSet.",
+      "model_answer": "List (ordered), Set (unique), Map (key-value). ArrayList uses resizable arrays; LinkedList uses doubly-linked nodes."
+    },
+    {
+      "id": "ja_ju_12",
+      "title": "HashMap Internal Working Mechanics",
+      "core_concepts": [
+        "Array of Buckets",
+        "HashCode & Equals",
+        "Collision resolution (LinkedList / Red-Black Tree)"
+      ],
+      "description": "Explain how Java HashMap stores key-value pairs and resolves hash collisions.",
+      "model_answer": "HashMap uses an array of bucket nodes. Computes bucket index via hash(key). Resolves collisions via LinkedList; converts to Red-Black Tree if bucket exceeds 8 nodes."
+    },
+    {
+      "id": "ja_ju_13",
+      "title": "Equals() and HashCode() Contract",
+      "core_concepts": [
+        "Equals implementation",
+        "HashCode contract",
+        "HashSet key lookup"
+      ],
+      "description": "Explain the contract between equals() and hashCode() methods in Java.",
+      "model_answer": "If two objects are equal according to equals(), their hashCode() MUST return the same integer value. Crucial for HashSet and HashMap lookups."
+    },
+    {
+      "id": "ja_ju_14",
+      "title": "Java Packages and Import Statements",
+      "core_concepts": [
+        "Package namespace",
+        "Classpath",
+        "Static imports"
+      ],
+      "description": "Explain Java packages and how the compiler resolves imports.",
+      "model_answer": "Packages group related classes into namespaces matching directory structure. Import statements make external package classes accessible by short name."
+    },
+    {
+      "id": "ja_ju_15",
+      "title": "Final Keyword (Final Variable, Method, Class)",
+      "core_concepts": [
+        "Immutable reference",
+        "Method override prevention",
+        "Un-extendable class"
+      ],
+      "description": "Explain the three usages of the `final` keyword in Java.",
+      "model_answer": "Final variable: constant reference; final method: cannot be overridden; final class: cannot be extended (e.g. java.lang.String)."
+    },
+    {
+      "id": "ja_ju_16",
+      "title": "Static Keyword (Static Variable, Method, Block)",
+      "core_concepts": [
+        "Class-level scope",
+        "Static initialization block",
+        "No instance required"
+      ],
+      "description": "What is the `static` keyword and how do static initialization blocks work?",
+      "model_answer": "Static members belong to the class rather than instances. Static initialization blocks execute once when the class is loaded into the JVM."
+    },
+    {
+      "id": "ja_ju_17",
+      "title": "Java Generics Basics (<T>)",
+      "core_concepts": [
+        "Type safety",
+        "Compile-time erasure",
+        "Generic methods"
+      ],
+      "description": "Why were Generics introduced in Java 5 and what problem do they solve?",
+      "model_answer": "Generics provide compile-time type safety for collections and classes. The JVM performs type erasure, replacing generic types with Object at compile-time."
+    },
+    {
+      "id": "ja_ju_18",
+      "title": "Try-With-Resources (AutoCloseable)",
+      "core_concepts": [
+        "Resource leak prevention",
+        "AutoCloseable interface",
+        "Suppressed exceptions"
+      ],
+      "description": "How does try-with-resources automatically close I/O resources in Java 7+?",
+      "model_answer": "Try-with-resources automatically closes objects implementing AutoCloseable (Streams, Writers) when the try block exits."
+    },
+    {
+      "id": "ja_ju_19",
+      "title": "Scanner vs BufferedReader for Input",
+      "core_concepts": [
+        "I/O performance",
+        "Parsing vs Buffer read",
+        "IOException handling"
+      ],
+      "description": "Contrast Scanner and BufferedReader for reading input in Java.",
+      "model_answer": "Scanner parses input into tokens using regex (slower). BufferedReader reads characters into a buffer (much faster for large I/O)."
+    },
+    {
+      "id": "ja_ju_20",
+      "title": "Java Enums (Enum Classes)",
+      "core_concepts": [
+        "Enum constants",
+        "Enum constructors & methods",
+        "EnumMap & EnumSet"
+      ],
+      "description": "Explain Java Enum classes and why they are more powerful than C-style enums.",
+      "model_answer": "Java Enums are full-fledged classes that can have fields, constructors, and methods, representing a fixed set of constants."
+    }
+  ],
+  "Mid": [
+    {
+      "id": "java_mid_1",
+      "title": "JVM Memory Model: Heap, Stack & Metaspace",
+      "core_concepts": [
+        "Eden & Tenured Generation",
+        "Stack Frames",
+        "Metaspace Metadata"
+      ],
+      "description": "Explain Java Virtual Machine (JVM) memory allocation across Heap, Stack, and Metaspace.",
+      "model_answer": "Stack stores primitive variables & method frames per thread; Heap stores object instances across Young/Old generations; Metaspace stores loaded class metadata."
+    },
+    {
+      "id": "java_mid_2",
+      "title": "Java Concurrency: Volatile vs Synchronized",
+      "core_concepts": [
+        "Happens-Before Memory Barrier",
+        "Mutual Exclusion",
+        "Atomic Operations"
+      ],
+      "description": "Explain the `volatile` keyword in Java memory model vs `synchronized` locks.",
+      "model_answer": "volatile guarantees CPU cache visibility & prevents instruction reordering; synchronized guarantees both visibility and mutual exclusion via monitor locks."
+    },
+    {
+      "id": "ja_mi_3",
+      "title": "Java 8 Lambda Expressions & Functional Interfaces",
+      "core_concepts": [
+        "@FunctionalInterface",
+        "SAM interface",
+        "Target typing"
+      ],
+      "description": "Explain Lambda Expressions and Functional Interfaces (Consumer, Supplier, Function, Predicate).",
+      "model_answer": "Lambda expressions implement Single Abstract Method (SAM) interfaces (@FunctionalInterface) without anonymous class boilerplate."
+    },
+    {
+      "id": "ja_mi_4",
+      "title": "Java 8 Stream API: Intermediate vs Terminal Operations",
+      "core_concepts": [
+        "Lazy evaluation",
+        "Map/Filter/Reduce",
+        "Collectors API"
+      ],
+      "description": "Deep dive into Java Streams API: intermediate lazy operations vs terminal operations.",
+      "model_answer": "Intermediate stream operations (map, filter) are lazy. Terminal operations (collect, reduce) trigger stream pipeline execution."
+    },
+    {
+      "id": "ja_mi_5",
+      "title": "Java Optional Class (Optional<T>)",
+      "core_concepts": [
+        "NullPointerException prevention",
+        "Optional methods (map, flatMap, orElseGet)",
+        "Anti-patterns"
+      ],
+      "description": "How does Optional<T> mitigate NullPointerExceptions and what are common anti-patterns?",
+      "model_answer": "Optional<T> is a container object mitigating NullPointerExceptions. Use map(), flatMap(), and orElseGet() rather than explicit null checks."
+    },
+    {
+      "id": "ja_mi_6",
+      "title": "Java Concurrency: Thread Class vs Runnable vs Callable",
+      "core_concepts": [
+        "ExecutorService",
+        "Future<T>",
+        "Thread lifecycle"
+      ],
+      "description": "Contrast Thread creation via Runnable vs Callable<V> and Future.",
+      "model_answer": "Runnable.run() returns void and cannot throw checked exceptions. Callable.call() returns a value `V` and throws checked exceptions."
+    },
+    {
+      "id": "ja_mi_7",
+      "title": "Synchronized Keyword & Object Monitor Locks",
+      "core_concepts": [
+        "Intrinsic lock",
+        "Synchronized block vs method",
+        "Wait/Notify"
+      ],
+      "description": "Explain how Object intrinsic monitor locks work with synchronized, wait(), and notify().",
+      "model_answer": "Synchronized blocks acquire object intrinsic monitor locks. wait() releases lock and sleeps; notify() awakens a waiting thread."
+    },
+    {
+      "id": "ja_mi_8",
+      "title": "Volatile Keyword & Java Memory Model (JMM)",
+      "core_concepts": [
+        "CPU cache visibility",
+        "Instruction reordering",
+        "Happens-before guarantee"
+      ],
+      "description": "Explain how `volatile` enforces cache visibility and prevents instruction reordering.",
+      "model_answer": "volatile guarantees CPU cache visibility across threads and prevents instruction reordering by issuing memory barriers."
+    },
+    {
+      "id": "ja_mi_9",
+      "title": "ReentrantLock and Concurrent Utilities",
+      "core_concepts": [
+        "Lock interface",
+        "Fairness policy",
+        "Condition variables"
+      ],
+      "description": "Contrast ReentrantLock with intrinsic `synchronized` blocks.",
+      "model_answer": "ReentrantLock offers advanced locking features over `synchronized`: fair locking policies, lock polling (tryLock), and interruptible locks."
+    },
+    {
+      "id": "ja_mi_10",
+      "title": "ConcurrentHashMap Working Mechanics",
+      "core_concepts": [
+        "Segment locking vs CAS",
+        "Node array & TreeBin",
+        "Lock-free reads"
+      ],
+      "description": "Explain how ConcurrentHashMap achieves high concurrent throughput in Java 8+.",
+      "model_answer": "ConcurrentHashMap (Java 8+) uses CAS lock-free operations for bucket insertions and synchronized locks on individual bucket head nodes."
+    },
+    {
+      "id": "ja_mi_11",
+      "title": "Java Garbage Collection Basics (JVM Generations)",
+      "core_concepts": [
+        "Eden, Survivor, Tenured",
+        "Minor vs Major GC",
+        "Mark-Sweep-Compact"
+      ],
+      "description": "Explain JVM Heap generational hypothesis (Young Gen vs Old Gen GC).",
+      "model_answer": "JVM Heap divides objects into Young Gen (Eden, S0, S1) and Old Gen (Tenured). Minor GC cleans Young Gen; Major GC cleans Old Gen."
+    },
+    {
+      "id": "ja_mi_12",
+      "title": "JVM Memory Architecture: Heap vs Stack vs Metaspace",
+      "core_concepts": [
+        "Thread stack frames",
+        "Heap objects",
+        "Metaspace class metadata"
+      ],
+      "description": "Explain JVM memory organization across Stack, Heap, and Metaspace.",
+      "model_answer": "Stack stores thread primitive local variables and frame pointers. Heap stores all object instances. Metaspace stores class metadata."
+    },
+    {
+      "id": "ja_mi_13",
+      "title": "Java Reflection API (java.lang.reflect)",
+      "core_concepts": [
+        "Class inspection",
+        "Private field access",
+        "Performance overhead"
+      ],
+      "description": "What is Java Reflection and what are its performance and security drawbacks?",
+      "model_answer": "Reflection inspects class fields, methods, and constructors at runtime, bypassing private access modifiers via `setAccessible(true)`."
+    },
+    {
+      "id": "ja_mi_14",
+      "title": "Java Annotation Processor & Custom Annotations",
+      "core_concepts": [
+        "@Retention & @Target",
+        "Compile-time annotation processing",
+        "Lombok / Dagger"
+      ],
+      "description": "How do custom annotations work at runtime (Reflection) vs compile time (APT)?",
+      "model_answer": "Annotation Processors (APT) inspect annotations at compile-time to generate new source files (e.g. Lombok, Dagger)."
+    },
+    {
+      "id": "ja_mi_15",
+      "title": "Java I/O vs NIO (Non-blocking I/O)",
+      "core_concepts": [
+        "ByteBuffer & Channels",
+        "Selector multiplexing",
+        "Non-blocking sockets"
+      ],
+      "description": "Contrast traditional Java I/O (InputStream) with Java NIO (Channels, Buffers, Selectors).",
+      "model_answer": "Java I/O uses blocking byte/character streams. Java NIO uses non-blocking Channels, Buffers, and Selectors for high-concurrency I/O."
+    },
+    {
+      "id": "ja_mi_16",
+      "title": "JVM Classloader Hierarchy",
+      "core_concepts": [
+        "Bootstrap, Extension/Platform, Application Classloader",
+        "Delegation parent model",
+        "Custom classloaders"
+      ],
+      "description": "Explain the JVM Classloader delegation hierarchy.",
+      "model_answer": "Classloaders follow Delegation Parent Model: Bootstrap ClassLoader -> Extension/Platform ClassLoader -> Application ClassLoader."
+    },
+    {
+      "id": "ja_mi_17",
+      "title": "Atomic Variables & Compare-And-Swap (CAS)",
+      "core_concepts": [
+        "AtomicInteger",
+        "Hardware CAS instruction",
+        "Lock-free algorithms"
+      ],
+      "description": "How do Atomic classes achieve thread-safety without locks using CAS?",
+      "model_answer": "AtomicInteger uses CPU hardware atomic CAS instructions to update values without acquiring OS thread locks."
+    },
+    {
+      "id": "ja_mi_18",
+      "title": "Java ThreadPoolExecutor Tuning",
+      "core_concepts": [
+        "CorePoolSize, MaxPoolSize, KeepAlive",
+        "WorkQueue types",
+        "Rejection policies"
+      ],
+      "description": "Explain ThreadPoolExecutor parameters and Thread rejection policies.",
+      "model_answer": "ThreadPoolExecutor manages corePoolSize, maximumPoolSize, keepAliveTime, WorkQueue (ArrayBlockingQueue), and RejectedExecutionHandler."
+    },
+    {
+      "id": "ja_mi_19",
+      "title": "Serialization & Externalizable Interface",
+      "core_concepts": [
+        "SerialVersionUID",
+        "Transient keyword",
+        "Custom serialization"
+      ],
+      "description": "Explain Java Object Serialization, serialVersionUID, and transient fields.",
+      "model_answer": "Serializable uses default Reflection serialization. Externalizable requires writing custom writeExternal() and readExternal() methods."
+    },
+    {
+      "id": "ja_mi_20",
+      "title": "Java Design Patterns: Singleton, Factory, Builder",
+      "core_concepts": [
+        "Double-checked locking",
+        "Enum singleton",
+        "Builder pattern"
+      ],
+      "description": "Explain Thread-safe Singleton (double-checked locking) and Builder design patterns.",
+      "model_answer": "Double-checked locking Singleton uses `volatile instance` and `synchronized(Class.class)` block for lazy thread-safe initialization."
+    }
+  ],
+  "Senior": [
+    {
+      "id": "java_sr_1",
+      "title": "JVM Garbage Collectors: G1GC vs Low-Latency ZGC",
+      "core_concepts": [
+        "Region-based GC",
+        "Colored Pointers",
+        "Stop-The-World (STW) Pauses"
+      ],
+      "description": "Deep dive into G1 Garbage Collector vs low-latency ZGC colored pointers.",
+      "model_answer": "An expert Senior level response for 'JVM Garbage Collectors: G1GC vs Low-Latency ZGC' in Java covers: Region-based GC, Colored Pointers, Stop-The-World (STW) Pauses. It details low-level execution mechanics, memory lifecycle management, and architectural trade-offs under high concurrency."
+    },
+    {
+      "id": "ja_se_2",
+      "title": "JVM Garbage Collectors Deep Dive: G1GC vs ZGC vs Shenandoah",
+      "core_concepts": [
+        "Region-based GC",
+        "Load barriers & Colored pointers",
+        "Sub-millisecond STW pause"
+      ],
+      "description": "Deep dive into G1GC vs ultra-low-latency ZGC and Shenandoah garbage collectors.",
+      "model_answer": "G1GC divides Heap into regions for predictable pause targets. ZGC and Shenandoah use load barriers and colored pointers for sub-millisecond STW pauses."
+    },
+    {
+      "id": "ja_se_3",
+      "title": "JVM Performance Tuning & Flags (-Xms, -Xmx, -XX:+UseG1GC)",
+      "core_concepts": [
+        "Heap sizing",
+        "GC logging analysis",
+        "JIT compilation flags"
+      ],
+      "description": "How do you tune JVM flags for a high-throughput microservice handling 50k QPS?",
+      "model_answer": "Tune JVM using -Xms/-Xmx (heap limits), -XX:+UseG1GC, -XX:MaxGCPauseMillis=200, and GC log output `-Xlog:gc*`."
+    },
+    {
+      "id": "ja_se_4",
+      "title": "Java Memory Model (JMM) & Happens-Before Order",
+      "core_concepts": [
+        "JMM Specification",
+        "Memory barriers",
+        "Sequential consistency"
+      ],
+      "description": "Deep dive into the Java Memory Model specification and Happens-Before rules.",
+      "model_answer": "JMM specifies memory visibility rules. Happens-Before relationships (volatile write/read, thread start/join) guarantee ordering."
+    },
+    {
+      "id": "ja_se_5",
+      "title": "JVM JIT Compiler: C1 (Client) vs C2 (Server) vs GraalVM",
+      "core_concepts": [
+        "Tiered compilation",
+        "On-Stack Replacement (OSR)",
+        "GraalVM Ahead-Of-Time (AOT)"
+      ],
+      "description": "Explain Tiered Compilation (C1/C2 JIT) and GraalVM Native Image compilation.",
+      "model_answer": "Tiered Compilation uses C1 JIT for fast startup compilation and C2 JIT for heavy aggressive optimizations (inlining, loop unrolling)."
+    },
+    {
+      "id": "ja_se_6",
+      "title": "JVM Bytecode & ASM / ByteBuddy Instrumentation",
+      "core_concepts": [
+        "Bytecode instructions",
+        "Java Agent (premain)",
+        "Dynamic class transformation"
+      ],
+      "description": "How do Java Agents transform bytecode at runtime using ByteBuddy / ASM for APM tracing?",
+      "model_answer": "Java Agents (`premain`) use ByteBuddy/ASM to transform compiled class bytecode at runtime for APM tracing and metrics."
+    },
+    {
+      "id": "ja_se_7",
+      "title": "ForkJoinPool & Work-Stealing Algorithm",
+      "core_concepts": [
+        "RecursiveTask",
+        "Work-stealing deque",
+        "Parallel Streams engine"
+      ],
+      "description": "Explain ForkJoinPool work-stealing algorithm powering Java Parallel Streams.",
+      "model_answer": "ForkJoinPool executes RecursiveTask instances using work-stealing deques, where idle worker threads steal tasks from busy workers."
+    },
+    {
+      "id": "ja_se_8",
+      "title": "Java 21 Project Loom Virtual Threads Mechanics",
+      "core_concepts": [
+        "Virtual Threads",
+        "Carrier OS Threads",
+        "Continuation unmounting"
+      ],
+      "description": "Deep dive into Virtual Threads (Fibers) vs Platform OS threads and blocking I/O unmounting.",
+      "model_answer": "Virtual Threads are lightweight JVM-managed threads. When performing blocking I/O, JVM unmounts Virtual Thread stack from Carrier OS thread."
+    },
+    {
+      "id": "ja_se_9",
+      "title": "CompletableFuture & Asynchronous Reactive Pipelines",
+      "core_concepts": [
+        "CompletableFuture composition",
+        "Async threadpool execution",
+        "Exception handling"
+      ],
+      "description": "How do you compose complex asynchronous pipelines using CompletableFuture supplyAsync/thenCompose?",
+      "model_answer": "CompletableFuture enables asynchronous non-blocking task chaining using supplyAsync(), thenApply(), and thenCompose()."
+    },
+    {
+      "id": "ja_se_10",
+      "title": "Spring Boot Auto-Configuration & Bean Lifecycle",
+      "core_concepts": [
+        "@EnableAutoConfiguration",
+        "BeanPostProcessor",
+        "Spring IoC container"
+      ],
+      "description": "Explain Spring Boot auto-configuration mechanics, Conditional annotations, and Bean lifecycle.",
+      "model_answer": "Spring Boot `@EnableAutoConfiguration` reads `META-INF/spring.factories`. Bean lifecycle: Instantiation -> Dependency Injection -> PostConstruct -> BeanPostProcessor."
+    },
+    {
+      "id": "ja_se_11",
+      "title": "Spring Transactions (@Transactional) & Propagation Rules",
+      "core_concepts": [
+        "AOP Proxy aspect",
+        "Transaction propagation",
+        "Isolation levels"
+      ],
+      "description": "How does Spring @Transactional AOP proxy work and what causes transaction rollback failures?",
+      "model_answer": "Spring AOP proxies intercept `@Transactional` methods. Supports propagation levels (REQUIRED, REQUIRES_NEW) and isolation levels."
+    },
+    {
+      "id": "ja_se_12",
+      "title": "Spring Security Architecture & Filter Chain",
+      "core_concepts": [
+        "SecurityFilterChain",
+        "AuthenticationProvider",
+        "JWT token filter"
+      ],
+      "description": "Deep dive into Spring Security architecture, SecurityFilterChain, and custom authentication.",
+      "model_answer": "Spring Security delegates requests through a SecurityFilterChain of specialized filters (AuthenticationFilter, AuthorizationFilter)."
+    },
+    {
+      "id": "ja_se_13",
+      "title": "Hibernate / JPA Performance Optimization",
+      "core_concepts": [
+        "N+1 query problem",
+        "First & Second Level Cache",
+        "Lazy loading proxies"
+      ],
+      "description": "How do you diagnose and eliminate N+1 query bottlenecks in Hibernate/JPA?",
+      "model_answer": "Solve N+1 queries using JOIN FETCH or EntityGraphs. Utilize Hibernate 2nd Level Cache (Ehcache) and batch fetches."
+    },
+    {
+      "id": "ja_se_14",
+      "title": "Building Custom High-Performance Reactive Systems (Project Reactor / RxJava)",
+      "core_concepts": [
+        "Flux & Mono",
+        "Backpressure strategies",
+        "Netty reactive event loop"
+      ],
+      "description": "Architect a reactive non-blocking API pipeline using Spring WebFlux and Project Reactor.",
+      "model_answer": "Project Reactor (Flux/Mono) implements Reactive Streams spec, handling non-blocking event-driven I/O over Netty with backpressure."
+    },
+    {
+      "id": "ja_se_15",
+      "title": "JVM Thread Dump & Heap Dump Diagnostics",
+      "core_concepts": [
+        "JCmd / JStack / JMap",
+        "Eclipse MAT heap analyzer",
+        "Deadlock detection"
+      ],
+      "description": "How do you analyze JVM thread dumps for deadlocks and heap dumps for memory leaks using Eclipse MAT?",
+      "model_answer": "Diagnose deadlocks in thread dumps via `jstack`. Analyze memory leaks in HPROF heap dumps using Eclipse Memory Analyzer (MAT)."
+    },
+    {
+      "id": "ja_se_16",
+      "title": "Enterprise Java Microservices Architecture (Spring Cloud / Quarkus)",
+      "core_concepts": [
+        "Service discovery",
+        "Circuit Breaker (Resilience4j)",
+        "API Gateway"
+      ],
+      "description": "Design a fault-tolerant microservice architecture using Spring Cloud / Quarkus and Resilience4j.",
+      "model_answer": "Architect microservices with Spring Cloud / Quarkus: Service Discovery (Eureka), Resilience4j Circuit Breakers, and Spring Cloud Gateway."
+    },
+    {
+      "id": "ja_se_17",
+      "title": "High-Performance Serialization: Kryo vs Protobuf vs Jackson",
+      "core_concepts": [
+        "Binary serialization",
+        "Schema evolution",
+        "Zero-copy deserialization"
+      ],
+      "description": "Compare Java Serialization, Kryo, Jackson, and Protocol Buffers performance.",
+      "model_answer": "Compare serialization: Kryo binary field copying (fastest Java serialization), Protobuf schema binary (cross-language), Jackson JSON."
+    },
+    {
+      "id": "ja_se_18",
+      "title": "Distributed Locking with Redis (Redisson) & ZooKeeper in Java",
+      "core_concepts": [
+        "Redlock algorithm",
+        "ZooKeeper ephemeral sequential nodes",
+        "Fencing tokens"
+      ],
+      "description": "Implement a distributed lock mechanism in Java using Redisson or ZooKeeper.",
+      "model_answer": "Implement distributed locks via Redisson (Redis TTL + lease renewal) or Apache Curator (ZooKeeper ephemeral sequential nodes)."
+    },
+    {
+      "id": "ja_se_19",
+      "title": "Designing Low-Latency Message Queuing with LMAX Disruptor",
+      "core_concepts": [
+        "Ring Buffer data structure",
+        "Lock-free inter-thread messaging",
+        "CPU cache line padding"
+      ],
+      "description": "Explain LMAX Disruptor RingBuffer architecture and why it outperforms ArrayBlockingQueue.",
+      "model_answer": "LMAX Disruptor uses a lock-free RingBuffer data structure with CPU cache line padding to process millions of events per second."
+    }
+  ],
+  "Lead/Staff": [
+    {
+      "id": "java_lead_1",
+      "title": "Project Loom Virtual Threads (Fibers) & Structured Concurrency",
+      "core_concepts": [
+        "Virtual Threads",
+        "Carrier OS Threads",
+        "Continuation Unmounting"
+      ],
+      "description": "Explain Java 21 Project Loom Virtual Threads vs platform OS threads and Continuation unmounting mechanics.",
+      "model_answer": "Virtual Threads are lightweight JVM-managed threads. When performing blocking I/O, JVM unmounts Virtual Thread stack from Carrier OS thread, allowing millions of concurrent tasks with minimal memory overhead."
+    },
+    {
+      "id": "ja_le_2",
+      "title": "Architecting Enterprise Ultra-Low Latency Trading Systems in Java",
+      "core_concepts": [
+        "Off-heap memory (Unsafe)",
+        "Zero-GC memory allocation",
+        "Affinity thread binding"
+      ],
+      "description": "Design a sub-microsecond financial order matching engine in Java with 0 Garbage Collection STW pauses.",
+      "model_answer": "Achieve sub-microsecond latency by using sun.misc.Unsafe off-heap memory allocations, zero-GC RingBuffers, and thread CPU core pinning."
+    },
+    {
+      "id": "ja_le_3",
+      "title": "Architecting Enterprise Quarkus / GraalVM Native Microservices Platform",
+      "core_concepts": [
+        "Ahead-Of-Time (AOT) compilation",
+        "Build-time extension processing",
+        "Instant cold start"
+      ],
+      "description": "Architect an enterprise microservice platform using Quarkus and GraalVM Native Image for Kubernetes.",
+      "model_answer": "Deploy Quarkus microservices compiled with GraalVM Native Image for sub-10ms cold start times and 30MB RAM Kubernetes memory footprint."
+    },
+    {
+      "id": "ja_le_4",
+      "title": "Designing Distributed Event-Driven Microservices (Kafka + Spring Cloud Stream)",
+      "core_concepts": [
+        "Kafka Streams",
+        "Event Sourcing & CQRS",
+        "Outbox Pattern"
+      ],
+      "description": "Architect a distributed event-driven system implementing Event Sourcing, CQRS, and Transactional Outbox pattern.",
+      "model_answer": "Architect Event-Driven microservices with Spring Cloud Stream & Kafka, implementing Event Sourcing, CQRS, and Transactional Outbox pattern."
+    },
+    {
+      "id": "ja_le_5",
+      "title": "JVM Core Architecture & Custom Garbage Collector Design",
+      "core_concepts": [
+        "GC safepoints",
+        "Card Tables & Write Barriers",
+        "Concurrent marking"
+      ],
+      "description": "Explain JVM safepoints, GC write barriers, and card table mutation tracking.",
+      "model_answer": "Explain JVM GC concepts: GC safepoints, Card Tables for cross-generational pointer tracking, and Write Barriers during concurrent marking."
+    },
+    {
+      "id": "ja_le_6",
+      "title": "Migrating Enterprise Monolith (5M Lines) to Modular Java 17/21 Stack",
+      "core_concepts": [
+        "Java Platform Module System (JPMS)",
+        "Refactoring legacy code",
+        "Zero-downtime deployment"
+      ],
+      "description": "Formulate an enterprise migration strategy for updating a 5-million-line Java 8 monolith to Java 21.",
+      "model_answer": "Migrate enterprise monoliths to Java 21 using JPMS modules, upgrading Spring Framework 6, and replacing OS threads with Virtual Threads."
+    },
+    {
+      "id": "ja_le_7",
+      "title": "Architecting Multi-Tenant Database Systems with Spring Data JPA & PostgreSQL",
+      "core_concepts": [
+        "Schema-per-tenant vs Shared DB RLS",
+        "Dynamic DataSource routing",
+        "Connection pool isolation"
+      ],
+      "description": "Design a multi-tenant enterprise data architecture using Spring Dynamic DataSource routing and PostgreSQL RLS.",
+      "model_answer": "Design multi-tenant Spring Data JPA applications using AbstractRoutingDataSource to route queries dynamically per tenant schema."
+    },
+    {
+      "id": "ja_le_8",
+      "title": "Building an Enterprise-Wide APM & Distributed Tracing Framework in Java",
+      "core_concepts": [
+        "Bytecode instrumentation agent",
+        "W3C Trace Context propagation",
+        "OpenTelemetry Java SDK"
+      ],
+      "description": "Architect an APM Java Agent auto-instrumenting Spring, Netty, and JDBC calls for distributed tracing.",
+      "model_answer": "Build a custom Java Agent using ByteBuddy to inject W3C Trace Context headers across HTTP, gRPC, and JMS messages."
+    },
+    {
+      "id": "ja_le_9",
+      "title": "High-Scale Distributed Database Architecture with Sharding & Read Replicas",
+      "core_concepts": [
+        "Sharding-JDBC / Vitess",
+        "Read/Write splitting",
+        "Distributed XA transactions"
+      ],
+      "description": "Architect a distributed relational database layer supporting horizontal sharding and read-replica routing.",
+      "model_answer": "Implement database sharding using Apache ShardingSphere or Vitess, routing read queries to read-replicas and writes to master DB."
+    },
+    {
+      "id": "ja_le_10",
+      "title": "Designing a Zero-Trust API Security Infrastructure for Enterprise Banking",
+      "core_concepts": [
+        "OAuth2 / OIDC Authorization Server",
+        "mTLS inter-service communication",
+        "Token exchange"
+      ],
+      "description": "Architect a Zero-Trust security framework for enterprise banking APIs using mTLS, OAuth2, and Keycloak.",
+      "model_answer": "Architect Zero-Trust security with Spring Security 6: mTLS inter-service authentication, Keycloak OIDC JWT tokens, and fine-grained RBAC."
+    },
+    {
+      "id": "ja_le_11",
+      "title": "Architecting a Custom Distributed Cache & Invalidation Platform",
+      "core_concepts": [
+        "Consistent hashing ring",
+        "JGroups / Hazelcast cluster",
+        "Cache stampede prevention"
+      ],
+      "description": "Design a high-availability distributed in-memory cache cluster with automatic partition rebalancing.",
+      "model_answer": "Design a distributed cache cluster using Hazelcast / Infinispan with consistent hashing, partition backup replicas, and invalidation buses."
+    },
+    {
+      "id": "ja_le_12",
+      "title": "Compiler Engineering: Custom Java Annotation Processor (APT) Framework",
+      "core_concepts": [
+        "Javac AST manipulation",
+        "TypeElement processing",
+        "Generated source code"
+      ],
+      "description": "Design an enterprise code generator framework using Java Annotation Processing (APT) and JavaPoet.",
+      "model_answer": "Build custom Java Annotation Processors extending AbstractProcessor, generating DTO mappers or boilerplate code at compile-time via JavaPoet."
+    },
+    {
+      "id": "ja_le_13",
+      "title": "Evaluating Modern Java Ecosystem Evolution: Loom, Panama, Vector API",
+      "core_concepts": [
+        "Project Loom",
+        "Project Panama (Foreign Function & Memory API)",
+        "Project Valhalla (Value Types)"
+      ],
+      "description": "Evaluate the strategic architectural impact of Java 21+ Project Loom, Panama, and Valhalla on enterprise backend infrastructure.",
+      "model_answer": "Evaluate Java 21+ features: Project Loom (Virtual Threads), Project Panama (Foreign Function & Memory C-interop), and Incubating Vector API."
+    },
+    {
+      "id": "ja_le_14",
+      "title": "Designing High-Throughput Reactive Microservices with Netty & gRPC",
+      "core_concepts": [
+        "Netty EventLoopGroup",
+        "gRPC Protobuf streaming",
+        "Zero-copy ByteBuf"
+      ],
+      "description": "Architect an enterprise gRPC service platform handling 500,000 requests/sec using Netty and zero-copy ByteBuf.",
+      "model_answer": "Build high-throughput gRPC services on Netty using Protobuf binary serialization and zero-copy ByteBuf memory buffers."
+    },
+    {
+      "id": "ja_le_15",
+      "title": "Building an Enterprise Rules Engine with Drools & DMN",
+      "core_concepts": [
+        "KieSession",
+        "Rete algorithm",
+        "DMN decision tables"
+      ],
+      "description": "Architect an enterprise business rules engine processing complex insurance underwriting policies.",
+      "model_answer": "Architect an enterprise business rules engine using Apache Drools / Kogito, evaluating DMN decision tables via RETE algorithm."
+    },
+    {
+      "id": "ja_le_16",
+      "title": "Architecting Resilient Real-Time Disaster Recovery & Multi-Region Failover",
+      "core_concepts": [
+        "Active-Active multi-region",
+        "Distributed consensus (Raft)",
+        "Data replication latency"
+      ],
+      "description": "Design an Active-Active multi-region failover architecture for mission-critical Java banking backend services.",
+      "model_answer": "Design Active-Active multi-region Java deployments with Raft consensus databases, automated DNS health failover, and async cross-region sync."
+    },
+    {
+      "id": "ja_le_17",
+      "title": "Formulating Java Enterprise Coding Standards & Architecture Tooling for 500+ Engineers",
+      "core_concepts": [
+        "ArchUnit architecture tests",
+        "SpotBugs / SonarQube quality gates",
+        "CI automated enforcement"
+      ],
+      "description": "Draft enterprise Java architectural guidelines and automated enforcement tooling using ArchUnit and SonarQube.",
+      "model_answer": "Establish Java standards enforced by ArchUnit architecture tests, SpotBugs static analysis, SonarQube quality gates, and CI automation."
+    },
+    {
+      "id": "ja_le_18",
+      "title": "Zero-Downtime Database Schema Evolution Strategy for High-Scale Java Services",
+      "core_concepts": [
+        "Flyway / Liquibase",
+        "Expand-Contract pattern",
+        "Zero-downtime DB migrations"
+      ],
+      "description": "Design an automated database schema migration pipeline ensuring zero downtime for continuous deployment.",
+      "model_answer": "Execute zero-downtime DB migrations using Flyway/Liquibase with Expand-Contract pattern (Add new column -> Dual write -> Migrate -> Drop old)."
+    },
+    {
+      "id": "ja_le_19",
+      "title": "Future of Enterprise Backend Infrastructure: Java 21 vs Go vs Rust Benchmark",
+      "core_concepts": [
+        "Memory footprint",
+        "Throughput & Latency",
+        "Developer velocity & ecosystem"
+      ],
+      "description": "Evaluate Java 21 Virtual Threads against Go goroutines and Rust async/await for modern cloud-native microservices.",
+      "model_answer": "Compare Java 21 Virtual Threads (high concurrency + rich ecosystem) against Go goroutines (simplicity) and Rust (zero-overhead memory safety)."
+    }
+  ]
+}

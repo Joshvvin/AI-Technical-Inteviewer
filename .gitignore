@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build & Output
+frontend/dist/
+frontend/build/
+*.egg-info/
+
+# Environments
+venv/
+.venv/
+.env
+
+# System & IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Local Vector DB & Snapshots
+backend/chroma_db/
+backend/app/chroma_db/

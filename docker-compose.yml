@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Python FastAPI Backend (LangChain, ChromaDB, AWS Polly & Transcribe)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai_interviewer_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=llama3
+      - CHROMADB_DIR=/app/chroma_db
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_POLLY_VOICE=Joanna
+    volumes:
+      - chroma_data:/app/chroma_db
+    restart: unless-stopped
+
+  # React.js TypeScript Vite Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai_interviewer_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  chroma_data:

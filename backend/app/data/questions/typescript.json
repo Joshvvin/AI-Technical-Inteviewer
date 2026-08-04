@@ -1,0 +1,868 @@
+{
+  "Junior": [
+    {
+      "id": "ts_jr_1",
+      "title": "TypeScript Interfaces vs Type Aliases",
+      "core_concepts": [
+        "Declaration Merging",
+        "Union Types",
+        "Extending Types"
+      ],
+      "description": "Contrast TypeScript `interface` vs `type` keyword.",
+      "model_answer": "Interfaces support declaration merging and object shapes; type aliases support primitives, union types, and tuples."
+    },
+    {
+      "id": "ts_jr_2",
+      "title": "Any vs Unknown vs Never",
+      "core_concepts": [
+        "Type Safety",
+        "Top Type",
+        "Bottom Type"
+      ],
+      "description": "Explain type safety differences between `any`, `unknown`, and `never` in TypeScript.",
+      "model_answer": "any disables type-checking; unknown is a type-safe top type requiring narrowing before use; never represents values that never occur."
+    },
+    {
+      "id": "ty_ju_3",
+      "title": "TypeScript Primitive Types & Type Annotations",
+      "core_concepts": [
+        "number, string, boolean",
+        "Implicit type inference",
+        "Explicit annotations"
+      ],
+      "description": "Explain primitive type annotations and type inference in TypeScript.",
+      "model_answer": "TypeScript adds static type annotations (number, string, boolean, symbol, bigint). Implicit type inference automatically infers types from assigned values."
+    },
+    {
+      "id": "ty_ju_4",
+      "title": "Arrays and Tuples in TypeScript",
+      "core_concepts": [
+        "Array<T> syntax",
+        "Fixed length tuples",
+        "ReadonlyTuple"
+      ],
+      "description": "Contrast TypeScript arrays with typed tuples.",
+      "model_answer": "Arrays `T[]` represent variable-length collections of uniform type. Tuples `[T, U]` represent fixed-length arrays with specified types per index."
+    },
+    {
+      "id": "ty_ju_5",
+      "title": "Union Types and Type Aliases",
+      "core_concepts": [
+        "Union operator (|)",
+        "Type keyword",
+        "Type composition"
+      ],
+      "description": "Explain union types and how type aliases simplify complex types.",
+      "model_answer": "Union types `A | B` accept values matching type A or type B. Type aliases `type MyType = ...` assign names to arbitrary type shapes."
+    },
+    {
+      "id": "ty_ju_6",
+      "title": "Optional Parameters and Default Parameters",
+      "core_concepts": [
+        "Question mark (?) syntax",
+        "Default value assignment",
+        "Undefined union"
+      ],
+      "description": "How do optional and default parameters work in TypeScript functions?",
+      "model_answer": "Optional parameters `param?: type` implicitly add `| undefined` to parameter type. Default parameters `param = val` infer type from default value."
+    },
+    {
+      "id": "ty_ju_7",
+      "title": "Interfaces Basics & Extending Interfaces",
+      "core_concepts": [
+        "Interface keyword",
+        "extends keyword",
+        "Object shapes"
+      ],
+      "description": "Explain how to define and extend interfaces in TypeScript.",
+      "model_answer": "Interfaces describe object shapes and contract structures. Interfaces support extension via `extends` and declaration merging."
+    },
+    {
+      "id": "ty_ju_8",
+      "title": "Enum Types: Numeric vs String Enums",
+      "core_concepts": [
+        "Numeric enums",
+        "String enums",
+        "Const enums"
+      ],
+      "description": "Contrast numeric enums with string enums in TypeScript.",
+      "model_answer": "Numeric enums assign auto-incrementing numbers to members. String enums require explicit string initializers and serialize cleanly to JS strings."
+    },
+    {
+      "id": "ty_ju_9",
+      "title": "Literal Types & Type Assertion (as syntax)",
+      "core_concepts": [
+        "String literal types",
+        "as assertion keyword",
+        "Non-null assertion (!)"
+      ],
+      "description": "Explain literal types and type assertions (`as Type`).",
+      "model_answer": "Literal types restrict variables to exact string/number values. Type assertions `as TargetType` override compiler inference without runtime checks."
+    },
+    {
+      "id": "ty_ju_10",
+      "title": "Void vs Undefined Return Types",
+      "core_concepts": [
+        "Void keyword",
+        "Function return",
+        "Undefined type"
+      ],
+      "description": "How does `void` return type differ from `undefined` in TypeScript functions?",
+      "model_answer": "void means a function returns no meaningful value (or return statement missing). undefined type requires an explicit return statement returning undefined."
+    },
+    {
+      "id": "ty_ju_11",
+      "title": "TypeScript Compiler (tsc) & tsconfig.json",
+      "core_concepts": [
+        "Compiler options",
+        "Target & Module settings",
+        "Strict mode flag"
+      ],
+      "description": "What is `tsconfig.json` and what does `\"strict\": true` enable?",
+      "model_answer": "tsconfig.json configures tsc compilation options (target ES version, module resolution, strict type checking flags)."
+    },
+    {
+      "id": "ty_ju_12",
+      "title": "Readonly Properties and ReadonlyArray",
+      "core_concepts": [
+        "Readonly modifier",
+        "Immutability",
+        "ReadonlyArray<T>"
+      ],
+      "description": "How does the `readonly` modifier enforce immutability in TypeScript?",
+      "model_answer": "readonly modifier prevents property reassignment after initialization. ReadonlyArray<T> disables array mutating methods (push, pop, splice)."
+    },
+    {
+      "id": "ty_ju_13",
+      "title": "Any vs Unknown Basics",
+      "core_concepts": [
+        "Type safety",
+        "Top type",
+        "Explicit narrowing"
+      ],
+      "description": "Why is `unknown` preferred over `any` for untyped values?",
+      "model_answer": "any disables static type checking. unknown is a safe top-type that forces type narrowing or type assertions before performing operations."
+    },
+    {
+      "id": "ty_ju_14",
+      "title": "Typeof Operator in Type Contexts",
+      "core_concepts": [
+        "Type queries",
+        "typeof variable",
+        "Extracting object types"
+      ],
+      "description": "How is `typeof` used in TypeScript type positions vs JS value positions?",
+      "model_answer": "In type contexts, `typeof variable` extracts the inferred TypeScript type of an existing value variable."
+    },
+    {
+      "id": "ty_ju_15",
+      "title": "Keyof Operator Basics",
+      "core_concepts": [
+        "Keyof keyword",
+        "Property union",
+        "Index signatures"
+      ],
+      "description": "What does the `keyof` operator produce when applied to an object type?",
+      "model_answer": "The `keyof T` operator produces a string or numeric literal union of all public property names of type T."
+    },
+    {
+      "id": "ty_ju_16",
+      "title": "Function Type Signatures",
+      "core_concepts": [
+        "Callable types",
+        "Function interfaces",
+        "Parameter annotations"
+      ],
+      "description": "How do you write explicit type signatures for functions and callbacks?",
+      "model_answer": "Function type signatures `(a: T, b: U) => R` specify parameter types and return type annotations for callable objects."
+    },
+    {
+      "id": "ty_ju_17",
+      "title": "Nullish Coalescing (??) & Optional Chaining (?.)",
+      "core_concepts": [
+        "Optional chaining",
+        "Nullish coalescing",
+        "Short-circuiting"
+      ],
+      "description": "How do `?.` and `??` improve type safety when accessing nested properties?",
+      "model_answer": "Optional chaining `a?.b` short-circuits to undefined if target is null/undefined. Nullish coalescing `a ?? b` falls back only if 'a' is null/undefined."
+    },
+    {
+      "id": "ty_ju_18",
+      "title": "Class Property Modifiers (public, private, protected)",
+      "core_concepts": [
+        "Access modifiers",
+        "Parameter properties",
+        "Encapsulation"
+      ],
+      "description": "Explain TypeScript class access modifiers (public, private, protected).",
+      "model_answer": "public is accessible everywhere; protected is accessible within class and subclasses; private is compile-time restricted to defining class."
+    },
+    {
+      "id": "ty_ju_19",
+      "title": "Type Assertions vs Type Casting",
+      "core_concepts": [
+        "Compile-time checks",
+        "No runtime emission",
+        "As keyword"
+      ],
+      "description": "Why are TypeScript assertions compile-time only without runtime type casting?",
+      "model_answer": "Type assertions `x as T` only inform the compiler during build-time; they do not alter runtime object data or perform casting."
+    },
+    {
+      "id": "ty_ju_20",
+      "title": "Definite Assignment Assertions (!)",
+      "core_concepts": [
+        "Initialization check",
+        "Exclamation mark",
+        "Class field assignment"
+      ],
+      "description": "What is a definite assignment assertion (`x!: string`) and when is it needed?",
+      "model_answer": "Definite assignment assertion `x!: string` tells the compiler that a class field or variable will be assigned despite inference checks."
+    }
+  ],
+  "Mid": [
+    {
+      "id": "ts_mid_1",
+      "title": "Generics & Utility Types (Pick, Omit, Partial)",
+      "core_concepts": [
+        "Type Parameters",
+        "Mapped Types",
+        "Keyof Operator"
+      ],
+      "description": "Explain TypeScript Generics and how `Pick<T, K>` works using mapped types.",
+      "model_answer": "Generics pass types as variables. Pick iterates over key subset K using mapped type `[P in K]: T[P]`."
+    },
+    {
+      "id": "ts_mid_2",
+      "title": "Type Narrowing & Discriminated Unions",
+      "core_concepts": [
+        "Type Guards",
+        "Discriminant Property",
+        "Exhaustiveness Checking"
+      ],
+      "description": "How do Discriminated Unions enable type-safe control flow narrowing in TypeScript?",
+      "model_answer": "A shared literal tag property lets the TypeScript compiler narrow union types deterministically in switch or if statements."
+    },
+    {
+      "id": "ty_mi_3",
+      "title": "Generics Basics & Generic Constraints",
+      "core_concepts": [
+        "Generic parameter <T>",
+        "extends constraint",
+        "Generic interfaces"
+      ],
+      "description": "Explain TypeScript Generics and how to constrain generic types using `T extends K`.",
+      "model_answer": "Generics `<T>` parametrize types. Generic constraints `<T extends K>` restrict allowed type parameters to subtypes of K."
+    },
+    {
+      "id": "ty_mi_4",
+      "title": "Discriminated Unions & Exhaustiveness Checking",
+      "core_concepts": [
+        "Literal tag property",
+        "Switch narrowing",
+        "Never type check"
+      ],
+      "description": "How do Discriminated Unions and `never` type checking guarantee exhaustive branching?",
+      "model_answer": "Discriminated Unions use a shared literal tag property. Checking union cases in switch with a `default: const _exhaustive: never = val` guarantees complete case coverage."
+    },
+    {
+      "id": "ty_mi_5",
+      "title": "Utility Types: Pick, Omit, Partial, Required",
+      "core_concepts": [
+        "Mapped types",
+        "Record<K, T>",
+        "Built-in utilities"
+      ],
+      "description": "Explain how `Partial<T>`, `Required<T>`, `Pick<T, K>`, and `Omit<T, K>` transform types.",
+      "model_answer": "Partial<T> makes properties optional. Required<T> makes properties required. Pick<T, K> picks keys K. Omit<T, K> excludes keys K."
+    },
+    {
+      "id": "ty_mi_6",
+      "title": "Conditional Types Basics (T extends U ? X : Y)",
+      "core_concepts": [
+        "Ternary type syntax",
+        "Distributive conditional types",
+        "Type filtering"
+      ],
+      "description": "How do Conditional Types evaluate types dynamically in TypeScript?",
+      "model_answer": "Conditional types select output types based on subtype checks. Distributive over Naked Type Parameter unions."
+    },
+    {
+      "id": "ty_mi_7",
+      "title": "Infer Keyword in Conditional Types",
+      "core_concepts": [
+        "Type extraction",
+        "Return type extraction",
+        "Parameters<T> implementation"
+      ],
+      "description": "How does the `infer` keyword extract nested types within conditional checks?",
+      "model_answer": "The `infer` keyword declares a conditional type variable within the `extends` clause to extract return types or promise unwrapped types."
+    },
+    {
+      "id": "ty_mi_8",
+      "title": "Mapped Types & Key Remapping (`as` clause)",
+      "core_concepts": [
+        "Property iteration",
+        "Key remapping",
+        "Modifier manipulation (+/-)"
+      ],
+      "description": "Explain Mapped Types syntax `[K in keyof T]` and key remapping using `as`.",
+      "model_answer": "Mapped types iterate over property keys `[K in keyof T]`. Key remapping uses `as` clause `[K in keyof T as NewKey]: T[K]`."
+    },
+    {
+      "id": "ty_mi_9",
+      "title": "Template Literal Types",
+      "core_concepts": [
+        "String interpolation types",
+        "Event names",
+        "Pattern matching"
+      ],
+      "description": "What are Template Literal Types and how do they generate string union types?",
+      "model_answer": "Template Literal Types `${Prefix}_${Suffix}` produce string literal unions by interpolating string union types."
+    },
+    {
+      "id": "ty_mi_10",
+      "title": "Index Signatures & Record<K, V>",
+      "core_concepts": [
+        "Dynamic property keys",
+        "Index signature syntax",
+        "Record utility"
+      ],
+      "description": "Contrast Index Signatures `[key: string]: T` with `Record<K, T>`.",
+      "model_answer": "Index Signatures `[key: string]: T` define dynamic object properties. `Record<K, V>` is the built-in utility mapped type implementation."
+    },
+    {
+      "id": "ty_mi_11",
+      "title": "Type Guards: User-Defined Predicates (`is` syntax)",
+      "core_concepts": [
+        "Custom type guard",
+        "arg is Type return",
+        "Control flow narrowing"
+      ],
+      "description": "How do user-defined type guard functions (`val is TargetType`) narrow types?",
+      "model_answer": "User-defined type guards return `param is TargetType`, informing the compiler that a truthy return narrows parameter type in that control path."
+    },
+    {
+      "id": "ty_mi_12",
+      "title": "In Operator & Instanceof Type Guards",
+      "core_concepts": [
+        "In keyword narrowing",
+        "Instanceof class check",
+        "Property existence"
+      ],
+      "description": "Explain built-in type narrowing using `in` and `instanceof` operators.",
+      "model_answer": "The `in` operator checks property existence; `instanceof` checks class constructor prototypes, narrowing type branches."
+    },
+    {
+      "id": "ty_mi_13",
+      "title": "Abstract Classes & Abstract Properties",
+      "core_concepts": [
+        "Abstract keyword",
+        "Base class contract",
+        "Method signatures"
+      ],
+      "description": "How do TypeScript abstract classes enforce implementation in derived classes?",
+      "model_answer": "Abstract classes cannot be instantiated directly, defining `abstract` methods that child classes MUST implement."
+    },
+    {
+      "id": "ty_mi_14",
+      "title": "Ambient Declarations & Declaration Files (.d.ts)",
+      "core_concepts": [
+        "Declare keyword",
+        "Third-party JS typing",
+        "DefinitelyTyped / @types"
+      ],
+      "description": "What are `.d.ts` declaration files and how does `declare module` work?",
+      "model_answer": ".d.ts files describe type shapes for plain JavaScript libraries without emitting compiled JS code."
+    },
+    {
+      "id": "ty_mi_15",
+      "title": "Module Resolution: Node vs Bundler Settings",
+      "core_concepts": [
+        "Tsconfig moduleResolution",
+        "Path aliases",
+        "Package exports"
+      ],
+      "description": "Explain tsconfig `moduleResolution` settings ('Node', 'NodeNext', 'Bundler').",
+      "model_answer": "tsconfig `moduleResolution: 'Bundler'` supports package.json exports field, path aliases, and extensionless dynamic imports."
+    },
+    {
+      "id": "ty_mi_16",
+      "title": "Strict Null Checks & Non-Nullable Utility",
+      "core_concepts": [
+        "strictNullChecks flag",
+        "NonNullable<T>",
+        "Null filtering"
+      ],
+      "description": "What does `strictNullChecks` enable and how does `NonNullable<T>` work?",
+      "model_answer": "strictNullChecks prevents assigning null/undefined to non-nullable types. `NonNullable<T>` excludes null and undefined from type T."
+    },
+    {
+      "id": "ty_mi_17",
+      "title": "Indexed Access Types (T[K])",
+      "core_concepts": [
+        "Property lookup",
+        "Tuple element type",
+        "Union lookup"
+      ],
+      "description": "How do Indexed Access Types lookup property types dynamically?",
+      "model_answer": "Indexed Access Types `T[K]` lookup property types dynamically (e.g. `Person['name']` produces `string`)."
+    },
+    {
+      "id": "ty_mi_18",
+      "title": "Const Assertions (`as const`)",
+      "core_concepts": [
+        "Literal type freezing",
+        "Readonly tuple emission",
+        "Object immutability"
+      ],
+      "description": "What does `as const` do to object and array type inference?",
+      "model_answer": "`as const` asserts literal types for primitives, marks object properties as readonly, and converts array literals to readonly tuples."
+    },
+    {
+      "id": "ty_mi_19",
+      "title": "Satisfies Operator (TypeScript 4.9)",
+      "core_concepts": [
+        "Type validation",
+        "Inference preservation",
+        "Satisfies keyword"
+      ],
+      "description": "How does the `satisfies` operator validate an object shape without widening its type?",
+      "model_answer": "`satisfies` validates that an object matches a specified type shape without widening or losing its narrow inferred literal type."
+    },
+    {
+      "id": "ty_mi_20",
+      "title": "Declaration Merging in Interfaces & Namespaces",
+      "core_concepts": [
+        "Interface merging",
+        "Namespace augmentation",
+        "Global scope pollution"
+      ],
+      "description": "Explain Declaration Merging and how TypeScript combines duplicate interface definitions.",
+      "model_answer": "TypeScript automatically merges duplicate `interface` definitions in the same scope into a single combined interface shape."
+    }
+  ],
+  "Senior": [
+    {
+      "id": "ts_sr_1",
+      "title": "Conditional Types & 'infer' Keyword",
+      "core_concepts": [
+        "T extends U ? X : Y",
+        "Type Extraction",
+        "Template Literal Types"
+      ],
+      "description": "Deep dive into TypeScript Conditional Types and type extraction using the `infer` keyword.",
+      "model_answer": "An expert Senior level response for 'Conditional Types & 'infer' Keyword' in Typescript covers: T extends U ? X : Y, Type Extraction, Template Literal Types. It details low-level execution mechanics, memory lifecycle management, and architectural trade-offs under high concurrency."
+    },
+    {
+      "id": "ty_se_2",
+      "title": "Advanced Distributive Conditional Types",
+      "core_concepts": [
+        "Naked type parameters",
+        "Tuple wrapping [T]",
+        "Union distribution"
+      ],
+      "description": "Deep dive into Distributive Conditional Types and how to prevent union distribution using `[T]`.",
+      "model_answer": "Naked type parameters distribute over union types (e.g. `ToArray<string | number>` -> `string[] | number[]`). Wrapping in tuple `[T]` prevents distribution."
+    },
+    {
+      "id": "ty_se_3",
+      "title": "Variadic Tuple Types & Generic Tuple Manipulations",
+      "core_concepts": [
+        "Rest element in tuples",
+        "Concat/Prepend tuple types",
+        "Recursive tuple types"
+      ],
+      "description": "How do Variadic Tuple Types enable typed function currying and composition?",
+      "model_answer": "Variadic tuples `[string, ...T, number]` allow rest elements in tuple types, enabling strongly-typed function currying and composition."
+    },
+    {
+      "id": "ty_se_4",
+      "title": "Recursive Type Definitions & Depth Limits",
+      "core_concepts": [
+        "JSON type definition",
+        "DeepReadonly<T>",
+        "Compiler instantiation depth"
+      ],
+      "description": "How do you implement recursive types (e.g. JSONValue, DeepReadonly<T>) without compiler errors?",
+      "model_answer": "Recursive types define self-referencing types (e.g. `type JSON = string | number | { [key: string]: JSON }`). Compiler enforces depth limit bounds."
+    },
+    {
+      "id": "ty_se_5",
+      "title": "Covariance, Contravariance & Invariance Mechanics",
+      "core_concepts": [
+        "Function argument contravariance",
+        "Readonly covariance",
+        "Strict function types flag"
+      ],
+      "description": "Deep dive into Covariance vs Contravariance in generic parameters and function arguments.",
+      "model_answer": "Outputs are Covariant; inputs are Contravariant. Method signatures in TypeScript are Bivariant for pragmatic subtyping flexibility."
+    },
+    {
+      "id": "ty_se_6",
+      "title": "TypeScript AST & Custom Transformer Compiler Plugins",
+      "core_concepts": [
+        "Compiler API",
+        "AST Transformation",
+        "ttypescript / ts-patch"
+      ],
+      "description": "How do you write a custom TypeScript Compiler API transformer plugin?",
+      "model_answer": "TypeScript Compiler API parses source to AST nodes. Custom transformers visit AST nodes, transforming TS syntax to optimized JS AST before code emission."
+    },
+    {
+      "id": "ty_se_7",
+      "title": "Global Scope Augmentation & Module Augmentation",
+      "core_concepts": [
+        "Declare global",
+        "Module override",
+        "Express Request interface extension"
+      ],
+      "description": "How do you safely perform Module Augmentation for third-party libraries?",
+      "model_answer": "Augment global or module scopes via `declare global` or `declare module 'lib'` to extend third-party interfaces (e.g. Express Request)."
+    },
+    {
+      "id": "ty_se_8",
+      "title": "Designing Strongly Typed Event Emitters & Bus Systems",
+      "core_concepts": [
+        "Typed event map",
+        "Keyof event lookup",
+        "Callback infer parameter"
+      ],
+      "description": "Architect a 100% type-safe EventEmitter class using mapped and template literal types.",
+      "model_answer": "Architect type-safe EventEmitters using mapped types and keyof parameter lookups `on<K in keyof Events>(event: K, cb: (payload: Events[K]) => void)`."
+    },
+    {
+      "id": "ty_se_9",
+      "title": "TypeScript Type System Soundness Limitations",
+      "core_concepts": [
+        "Bivariant method parameters",
+        "Type assertions bypass",
+        "Structural subtyping edge cases"
+      ],
+      "description": "Analyze deliberate type system soundness compromises in TypeScript's design.",
+      "model_answer": "TypeScript prioritizes developer productivity over strict mathematical soundness (e.g. mutable array covariance, unsound function parameter bivariance)."
+    },
+    {
+      "id": "ty_se_10",
+      "title": "Type-Safe API Router Architecture (tRPC Style)",
+      "core_concepts": [
+        "Type inference",
+        "Procedure builder",
+        "Schema validation (Zod)"
+      ],
+      "description": "Architect an end-to-end type-safe API client/server framework without code generation.",
+      "model_answer": "tRPC-style routers infer backend API procedure types, exposing typed SDK proxies to the client without code generation."
+    },
+    {
+      "id": "ty_se_11",
+      "title": "Branded Types & Nominal Typing Emulation",
+      "core_concepts": [
+        "Tagging trick",
+        "Unique symbol brand",
+        "Opaque types"
+      ],
+      "description": "How do you emulate Nominal Typing (Branded Types) in TypeScript's structural type system?",
+      "model_answer": "Emulate Nominal Typing in TypeScript's structural type system using unique symbol branding tags `type UserId = string & { readonly __brand: unique symbol }`."
+    },
+    {
+      "id": "ty_se_12",
+      "title": "Advanced Template Literal Pattern Matching",
+      "core_concepts": [
+        "String parsing types",
+        "Route parameter extraction",
+        "SQL/JSON string types"
+      ],
+      "description": "How do you extract URL parameters (`/user/:id`) into a type using Template Literal Types?",
+      "model_answer": "Parse and extract string patterns at compile-time (e.g. extracting URL params `/users/:id` into `{ id: string }`)."
+    },
+    {
+      "id": "ty_se_13",
+      "title": "Compiler Performance Optimization for Massive Codebases",
+      "core_concepts": [
+        "SkipLibCheck flag",
+        "Incremental builds (.tsbuildinfo)",
+        "Type check bottleneck auditing"
+      ],
+      "description": "How do you diagnose and optimize slow `tsc` compile times in 1M+ line monorepos?",
+      "model_answer": "Optimize `tsc` compile speed using `skipLibCheck: true`, Project References (`composite: true`), and incremental build caching (`incremental: true`)."
+    },
+    {
+      "id": "ty_se_14",
+      "title": "Type-Safe State Machine Engine Design",
+      "core_concepts": [
+        "State transition map",
+        "Discriminated union state",
+        "Type-safe actions"
+      ],
+      "description": "Architect a type-safe State Machine library guaranteeing valid transitions at compile time.",
+      "model_answer": "Design State Machines using discriminated state unions and mapped transition tables, rejecting invalid state transitions at compile-time."
+    },
+    {
+      "id": "ty_se_15",
+      "title": "Design Patterns: Type-Safe Builder Pattern",
+      "core_concepts": [
+        "Staged builder type",
+        "Required field tracking",
+        "Compile-time validation"
+      ],
+      "description": "Implement a Staged Builder pattern in TypeScript that prevents build() call until all required fields are set.",
+      "model_answer": "Implement Staged Builder pattern where generic type parameters track set fields, preventing `.build()` until required fields are specified."
+    },
+    {
+      "id": "ty_se_16",
+      "title": "TypeScript Project References & Monorepo Scaling",
+      "core_concepts": [
+        "Tsconfig references",
+        "Composite projects",
+        "Build dependencies"
+      ],
+      "description": "Explain TypeScript Project References (`composite: true`) for scaling monorepo builds.",
+      "model_answer": "Project References (`references: [{ path: '../pkg' }]`) divide monolithic builds into incremental sub-projects, caching compiled `.d.ts` files."
+    },
+    {
+      "id": "ty_se_17",
+      "title": "Type-Safe Database ORM Query Builder Types",
+      "core_concepts": [
+        "Table schema type",
+        "Select clause narrowing",
+        "Join relation types"
+      ],
+      "description": "How do query builders (e.g. Kysely/Prisma) enforce type-safe SQL queries using complex generics?",
+      "model_answer": "ORM query builders use generic type parameters to track SELECT clauses and JOIN relations, producing type-safe SQL query outputs."
+    },
+    {
+      "id": "ty_se_18",
+      "title": "Higher-Kinded Types (HKT) Emulation in TypeScript",
+      "core_concepts": [
+        "Lightweight HKT pattern",
+        "Type URI mapping",
+        "Functor / Monad types"
+      ],
+      "description": "How do FP libraries (fp-ts) emulate Higher-Kinded Types in TypeScript?",
+      "model_answer": "Emulate HKTs (types taking generic type constructors) using Lightweight HKT pattern with type URI registry dictionaries."
+    },
+    {
+      "id": "ty_se_19",
+      "title": "TypeScript Language Service & IDE Extension Development",
+      "core_concepts": [
+        "Language Service API",
+        "Custom IDE diagnostics",
+        "QuickFix code actions"
+      ],
+      "description": "How does the TypeScript Language Service provide autocomplete and custom IDE refactoring diagnostics?",
+      "model_answer": "TypeScript Language Service (`tsserver`) powers IDE autocomplete, refactoring, diagnostic error reporting, and code fixes."
+    }
+  ],
+  "Lead/Staff": [
+    {
+      "id": "ts_lead_1",
+      "title": "Covariance, Contravariance & Compiler Type Soundness Limits",
+      "core_concepts": [
+        "Subtyping",
+        "Parameter Contravariance",
+        "Bivariance in Method Signatures"
+      ],
+      "description": "Explain Covariance vs Contravariance in TypeScript function signatures and compiler type soundness design choices.",
+      "model_answer": "Outputs are Covariant; inputs are Contravariant. TypeScript method signatures are Bivariant for pragmatic developer ergonomics, sacrificing strict soundness for flexibility."
+    },
+    {
+      "id": "ty_le_2",
+      "title": "Architecting Enterprise Type Systems & Shared Schema Governance",
+      "core_concepts": [
+        "Single source of truth",
+        "Monorepo type sharing",
+        "Breaking change checks"
+      ],
+      "description": "Architect an enterprise-wide type governance strategy sharing types between DB, backend, and web apps.",
+      "model_answer": "Architect enterprise type governance: export single source of truth schemas (Zod/Prisma), generating client/server types across monorepos."
+    },
+    {
+      "id": "ty_le_3",
+      "title": "Building a Compile-Time Type-Safe Metaprogramming Library",
+      "core_concepts": [
+        "Type-level parser",
+        "Type-level math",
+        "Complex type benchmarks"
+      ],
+      "description": "Architect a compile-time type-level JSON parser or regex validator operating purely in TypeScript types.",
+      "model_answer": "Build type-level libraries executing parsers or math calculations entirely within TypeScript's conditional type system."
+    },
+    {
+      "id": "ty_le_4",
+      "title": "Formulating TypeScript Compiler Strictness Guidelines for 100+ Devs",
+      "core_concepts": [
+        "Strictness flags",
+        "NoImplicitAny rules",
+        "Migration pathways"
+      ],
+      "description": "Draft a comprehensive strictness migration strategy for transitioning 500k lines of legacy JS to strict TS.",
+      "model_answer": "Lead migration to `strict: true` by enabling flags incrementally (`noImplicitAny`, `strictNullChecks`), codemodding legacy files."
+    },
+    {
+      "id": "ty_le_5",
+      "title": "Designing Type-Safe Distributed Microservice Contracts (gRPC / OpenAPI)",
+      "core_concepts": [
+        "Protobuf to TS generator",
+        "OpenAPI type emission",
+        "Contract testing"
+      ],
+      "description": "Architect an automated contract pipeline generating TypeScript types from Protobuf / OpenAPI specifications.",
+      "model_answer": "Automate contract pipelines generating TypeScript definitions from gRPC Protobuf or OpenAPI schemas during CI builds."
+    },
+    {
+      "id": "ty_le_6",
+      "title": "TypeScript Type System Performance Auditing & Memory Diagnostics",
+      "core_concepts": [
+        "Extended Diagnostics flag",
+        "Trace resolution",
+        "Compiler heap profiler"
+      ],
+      "description": "Lead a performance investigation into TypeScript compiler OOM errors during monorepo CI builds.",
+      "model_answer": "Audit compiler performance using `tsc --extendedDiagnostics` and `--generateTrace` to identify complex conditional type evaluation bottlenecks."
+    },
+    {
+      "id": "ty_le_7",
+      "title": "Building a Custom Static Analysis & Linter Tooling Infrastructure",
+      "core_concepts": [
+        "Custom ESLint AST rules",
+        "Type-aware linting",
+        "Automated codemods"
+      ],
+      "description": "Architect custom type-aware linting rules that inspect TypeScript type-checker symbols.",
+      "model_answer": "Build custom `@typescript-eslint` rules that inspect TypeScript type-checker `Type` objects and symbol tables."
+    },
+    {
+      "id": "ty_le_8",
+      "title": "Evaluating Future TypeScript Evolution: Go To Definition, Isolated Modules & SWC",
+      "core_concepts": [
+        "IsolatedModules flag",
+        "Esbuild / SWC transpilation",
+        "Type-only imports"
+      ],
+      "description": "Evaluate the architectural impact of type-stripping compilers (SWC/Esbuild) on TypeScript features.",
+      "model_answer": "Evaluate impact of type-stripping compilers (SWC/Esbuild): const enums and namespaces must be avoided under `--isolatedModules`."
+    },
+    {
+      "id": "ty_le_9",
+      "title": "Designing a Zero-Cost Abstraction Functional Library in TypeScript",
+      "core_concepts": [
+        "Currying overhead",
+        "Inlined generics",
+        "Zero runtime footprint"
+      ],
+      "description": "Design a functional programming utility library providing high type safety with 0 runtime performance penalty.",
+      "model_answer": "Build functional utility libraries with rich generic type inference that inline operations at compile-time for zero runtime overhead."
+    },
+    {
+      "id": "ty_le_10",
+      "title": "Type-Safe Metaprogramming with Reflect Metadata & Decorators",
+      "core_concepts": [
+        "TC39 Decorators vs Experimental",
+        "Reflect metadata API",
+        "Dependency injection container"
+      ],
+      "description": "Contrast legacy Experimental Decorators with TC39 Stage 3 Decorators in TypeScript.",
+      "model_answer": "Contrast legacy Experimental Decorators (Reflect Metadata) with TC39 Stage 3 Decorators (standard JS class decorators)."
+    },
+    {
+      "id": "ty_le_11",
+      "title": "Architecting a Type-Safe Full-Stack Framework Engine",
+      "core_concepts": [
+        "Server-to-client type flow",
+        "Validation barrier",
+        "RPC proxy generator"
+      ],
+      "description": "Architect the core type-system engine for a modern full-stack web framework.",
+      "model_answer": "Architect full-stack type safety: infer server API input/output types directly into client fetch hooks without intermediate code generation."
+    },
+    {
+      "id": "ty_le_12",
+      "title": "Type System Soundness Audit for Security-Critical Crypto Applications",
+      "core_concepts": [
+        "Runtime validation barrier",
+        "Zod/Valibot integration",
+        "Unsafe casting detection"
+      ],
+      "description": "Perform a type safety audit on a financial web application to guarantee unvalidated external input never enters the system.",
+      "model_answer": "Audit type safety boundaries: enforce Zod runtime validation at external network/storage inputs before trusting static types."
+    },
+    {
+      "id": "ty_le_13",
+      "title": "Design of a Type-Safe Plugin System with Dynamic Extension Discovery",
+      "core_concepts": [
+        "Plugin type interface",
+        "Extension registration",
+        "Runtime type validation"
+      ],
+      "description": "Architect a type-safe plugin engine allowing third-party extensions to register typed hooks and commands.",
+      "model_answer": "Architect type-safe plugin engines allowing plugins to register typed hooks and commands via strongly-typed plugin manifests."
+    },
+    {
+      "id": "ty_le_14",
+      "title": "Custom Language Server Protocol (LSP) Service Integration",
+      "core_concepts": [
+        "LSP protocol",
+        "Custom language features",
+        "TS Server plugin"
+      ],
+      "description": "How do you extend `tsserver` with custom plugins to provide domain-specific IDE autocomplete for custom DSLs?",
+      "model_answer": "Extend `tsserver` with custom plugins to provide domain-specific autocomplete and IDE diagnostic checks for custom DSLs."
+    },
+    {
+      "id": "ty_le_15",
+      "title": "Designing a Scalable Micro-Frontend Type Sync Strategy",
+      "core_concepts": [
+        "Module Federation types",
+        "Native Federation",
+        "Schema registry"
+      ],
+      "description": "Architect real-time type synchronization between independent micro-frontend applications during development.",
+      "model_answer": "Sync types across micro-frontends: publish versioned ambient type packages or use Native Federation runtime schema declaration sync."
+    },
+    {
+      "id": "ty_le_16",
+      "title": "Monorepo Dependency Graph Validation via TypeScript AST",
+      "core_concepts": [
+        "Project references graph",
+        "Cyclic dependency check",
+        "AST import analysis"
+      ],
+      "description": "Write a build tool analyzing TypeScript AST imports to enforce strict layered architecture boundaries.",
+      "model_answer": "Write custom build tools analyzing TypeScript import AST nodes to block illegal cross-package imports in monorepos."
+    },
+    {
+      "id": "ty_le_17",
+      "title": "TypeScript Code Generation Pipeline for Multi-Platform Clients",
+      "core_concepts": [
+        "AST code generator",
+        "TS Morph library",
+        "SDK generation"
+      ],
+      "description": "Architect an automated SDK generator using `ts-morph` to generate client libraries for Web, Mobile, and Node.",
+      "model_answer": "Build automated SDK generators using `ts-morph` AST manipulation to produce client libraries for Web, React Native, and Node.js."
+    },
+    {
+      "id": "ty_le_18",
+      "title": "Zero-Overhead Immutable State Library with Proxy & TypeScript Types",
+      "core_concepts": [
+        "Readonly deep proxy",
+        "Type-safe draft mutations",
+        "Immer type engine"
+      ],
+      "description": "Architect a lightweight alternative to Immer with complete type inference for deeply nested state mutations.",
+      "model_answer": "Build custom immutable state library using recursive Proxy traps and mapped types for auto-inferred immutable mutations."
+    },
+    {
+      "id": "ty_le_19",
+      "title": "Future of TypeScript: Native Type Stripping in Node.js & ECMAScript",
+      "core_concepts": [
+        "Node 22 --experimental-strip-types",
+        "Type Annotations TC39 proposal",
+        "Impact on build pipelines"
+      ],
+      "description": "Analyze the strategic impact of native Node.js type-stripping on modern frontend and backend build pipelines.",
+      "model_answer": "Evaluate Node 22 `--experimental-strip-types` and TC39 Type Annotations proposal for running TS files without transpilation."
+    }
+  ]
+}

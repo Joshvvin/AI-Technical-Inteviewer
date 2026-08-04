@@ -1,0 +1,868 @@
+{
+  "Junior": [
+    {
+      "id": "react_jr_1",
+      "title": "JSX & Component Rendering Basics",
+      "core_concepts": [
+        "JSX Element",
+        "Virtual DOM",
+        "Component Props"
+      ],
+      "description": "What is JSX and how does React convert JSX elements into DOM elements?",
+      "model_answer": "JSX is syntactic sugar that compiles to React.createElement calls, producing a Virtual DOM tree representation that React renders to the real DOM."
+    },
+    {
+      "id": "react_jr_2",
+      "title": "State vs Props",
+      "core_concepts": [
+        "Read-only Props",
+        "useState Hook",
+        "Unidirectional Data Flow"
+      ],
+      "description": "Explain the difference between state and props in React components.",
+      "model_answer": "Props are read-only input properties passed down from parent components; state is mutable component-owned data managed via useState."
+    },
+    {
+      "id": "re_ju_3",
+      "title": "Component Lifecycle & Render Trigger",
+      "core_concepts": [
+        "State change",
+        "Parent re-render",
+        "Unidirectional flow"
+      ],
+      "description": "What triggers a component re-render in React?",
+      "model_answer": "React components re-render when local state updates via useState/useReducer, props change, context value updates, or parent component re-renders."
+    },
+    {
+      "id": "re_ju_4",
+      "title": "Lists & Key Prop Importance",
+      "core_concepts": [
+        "Reconciliation",
+        "DOM node tracking",
+        "Index key pitfalls"
+      ],
+      "description": "Why is the `key` prop essential when rendering lists in React?",
+      "model_answer": "Keys give elements persistent identity across renders. React diffing uses keys to match list items, avoiding unnecessary DOM re-creation and state corruption."
+    },
+    {
+      "id": "re_ju_5",
+      "title": "Controlled vs Uncontrolled Inputs",
+      "core_concepts": [
+        "Form state",
+        "useRef hook",
+        "Single source of truth"
+      ],
+      "description": "Contrast controlled components with uncontrolled form components.",
+      "model_answer": "Controlled inputs store form value in React component state. Uncontrolled inputs store value in the DOM, accessed via useRef."
+    },
+    {
+      "id": "re_ju_6",
+      "title": "React Fragments (<>...</>)",
+      "core_concepts": [
+        "DOM wrappers",
+        "Keyed fragments",
+        "Layout preservation"
+      ],
+      "description": "Why do we use React Fragments instead of extra `<div>` wrappers?",
+      "model_answer": "Fragments group multiple children elements without adding redundant wrapper nodes (like <div>) to the real DOM tree."
+    },
+    {
+      "id": "re_ju_7",
+      "title": "Conditional Rendering Syntax",
+      "core_concepts": [
+        "Ternary operator",
+        "Logical && operator",
+        "Short-circuit pitfalls"
+      ],
+      "description": "Explain common patterns and pitfalls in conditional JSX rendering.",
+      "model_answer": "JSX renders boolean false, null, undefined, and '' as empty nodes. Short-circuit && can render 0 if left side evaluates to numeric 0."
+    },
+    {
+      "id": "re_ju_8",
+      "title": "Handling Events in React",
+      "core_concepts": [
+        "Synthetic Event",
+        "Event pooling",
+        "Prevent default"
+      ],
+      "description": "What is React's SyntheticEvent system and how does it normalize events?",
+      "model_answer": "React wraps browser events in cross-browser SyntheticEvent instances. Events are delegated to the root container rather than individual DOM nodes."
+    },
+    {
+      "id": "re_ju_9",
+      "title": "Styles in React: Inline vs CSS Modules",
+      "core_concepts": [
+        "Scoped CSS",
+        "Inline style limits",
+        "CSS Modules"
+      ],
+      "description": "Contrast inline CSS styles with CSS Modules and Styled Components.",
+      "model_answer": "Inline styles write JavaScript objects directly to element.style attribute. CSS Modules scope class names at build-time avoiding global CSS name collisions."
+    },
+    {
+      "id": "re_ju_10",
+      "title": "Passing Props & Children Prop",
+      "core_concepts": [
+        "Props.children",
+        "Composition pattern",
+        "Wrapper components"
+      ],
+      "description": "Explain props.children and how component composition works in React.",
+      "model_answer": "props.children allows components to accept arbitrary JSX elements, supporting wrapper and layout composition patterns."
+    },
+    {
+      "id": "re_ju_11",
+      "title": "useRef Hook for DOM Access",
+      "core_concepts": [
+        "Mutable ref object",
+        "DOM node reference",
+        "No re-render trigger"
+      ],
+      "description": "How does useRef differ from useState regarding component re-renders?",
+      "model_answer": "useRef returns a mutable object { current } that persists across renders without triggering component re-renders when mutated."
+    },
+    {
+      "id": "re_ju_12",
+      "title": "Strict Mode in Development",
+      "core_concepts": [
+        "Double invocation",
+        "Side effect detection",
+        "Deprecated API warnings"
+      ],
+      "description": "Why does React.StrictMode execute component body and effects twice in dev?",
+      "model_answer": "React.StrictMode double-invokes component bodies, state initializers, and effect callbacks in dev mode to expose side-effects and memory leaks."
+    },
+    {
+      "id": "re_ju_13",
+      "title": "Error Boundaries (componentDidCatch)",
+      "core_concepts": [
+        "Class components",
+        "Fallback UI",
+        "Uncaught runtime errors"
+      ],
+      "description": "What is a React Error Boundary and why can't functional components implement it natively?",
+      "model_answer": "Error Boundaries are class components implementing static getDerivedStateFromError or componentDidCatch to catch render phase errors in child subtrees."
+    },
+    {
+      "id": "re_ju_14",
+      "title": "Pure Components vs React.memo",
+      "core_concepts": [
+        "Shallow comparison",
+        "Re-render prevention",
+        "Props equality"
+      ],
+      "description": "How does React.memo optimize functional component re-renders?",
+      "model_answer": "React.memo is a higher-order component that shallowly compares old and new props, skipping component re-renders if props are unchanged."
+    },
+    {
+      "id": "re_ju_15",
+      "title": "Custom Hooks Basics",
+      "core_concepts": [
+        "Hook reuse",
+        "Prefix convention",
+        "State isolation"
+      ],
+      "description": "Explain the rules of custom hooks and how state remains isolated per invocation.",
+      "model_answer": "Custom hooks are JavaScript functions starting with 'use' that call other hooks, sharing stateful logic between components without sharing state instances."
+    },
+    {
+      "id": "re_ju_16",
+      "title": "UseCallback vs UseMemo Basics",
+      "core_concepts": [
+        "Memoized callback",
+        "Memoized value",
+        "Referential equality"
+      ],
+      "description": "When should you use useCallback vs useMemo?",
+      "model_answer": "useCallback(fn, deps) memoizes function instances. useMemo(() => value, deps) memoizes expensive computation result values."
+    },
+    {
+      "id": "re_ju_17",
+      "title": "Lifting State Up Pattern",
+      "core_concepts": [
+        "Single source of truth",
+        "Parent callback prop",
+        "Shared state"
+      ],
+      "description": "Explain the lifting state up pattern for sibling component communication.",
+      "model_answer": "When two components need shared state, move the state up to their closest common ancestor parent component and pass down state and setter props."
+    },
+    {
+      "id": "re_ju_18",
+      "title": "UseLayoutEffect vs UseEffect",
+      "core_concepts": [
+        "DOM mutation timing",
+        "Browser paint",
+        "Flicker prevention"
+      ],
+      "description": "How does useLayoutEffect differ in execution timing from useEffect?",
+      "model_answer": "useLayoutEffect runs synchronously after DOM mutations but BEFORE browser paint. useEffect runs asynchronously AFTER browser paint."
+    },
+    {
+      "id": "re_ju_19",
+      "title": "UseImperativeHandle & ForwardRef",
+      "core_concepts": [
+        "Ref forwarding",
+        "Exposed handle methods",
+        "Imperative API"
+      ],
+      "description": "Explain forwardRef and useImperativeHandle for exposing child component imperative methods.",
+      "model_answer": "forwardRef passes DOM refs to child components. useImperativeHandle customizes the imperative handle object exposed to parent components."
+    },
+    {
+      "id": "re_ju_20",
+      "title": "React DevTools Profiler",
+      "core_concepts": [
+        "Flamegraph",
+        "Ranked view",
+        "Re-render reason tracking"
+      ],
+      "description": "How do you use React DevTools Profiler to identify component performance bottlenecks?",
+      "model_answer": "The React Profiler measures component render frequency and duration, displaying Flamegraphs and Ranked views to diagnose performance issues."
+    }
+  ],
+  "Mid": [
+    {
+      "id": "react_mid_1",
+      "title": "useEffect Hook Lifecycle & Cleanup",
+      "core_concepts": [
+        "Dependency Array",
+        "Effect Cleanup",
+        "Stale Closure Trap"
+      ],
+      "description": "Explain the useEffect hook execution order and why cleanup functions prevent memory leaks.",
+      "model_answer": "useEffect runs after DOM paint when dependencies change. The return cleanup function runs before unmount or prior to re-running the effect."
+    },
+    {
+      "id": "react_mid_2",
+      "title": "Context API vs Redux / Zustand",
+      "core_concepts": [
+        "Prop Drilling",
+        "Re-render Optimization",
+        "Global Store"
+      ],
+      "description": "When should you use React Context API vs a dedicated global state library like Redux or Zustand?",
+      "model_answer": "Context API is ideal for low-frequency global values (theme, auth status). Redux/Zustand optimize granular component selector re-renders for high-frequency state updates."
+    },
+    {
+      "id": "re_mi_3",
+      "title": "Custom Hooks State Isolation",
+      "core_concepts": [
+        "Closure state",
+        "Hook rules",
+        "Logic sharing"
+      ],
+      "description": "Explain why calling a custom hook twice does NOT share state between components.",
+      "model_answer": "Custom hooks reuse stateful logic, not state instance values. Each component invocation creates an isolated state cell in React's internal hook list."
+    },
+    {
+      "id": "re_mi_4",
+      "title": "Context API Re-render Performance",
+      "core_concepts": [
+        "Context Provider",
+        "Value object re-creation",
+        "Context split pattern"
+      ],
+      "description": "Why does updating a Context Provider trigger re-renders in all consuming components?",
+      "model_answer": "Context Provider updates cause ALL consuming useContext components to re-render. Split context values or use React.memo and selectors to isolate renders."
+    },
+    {
+      "id": "re_mi_5",
+      "title": "React.lazy & Suspense Code-Splitting",
+      "core_concepts": [
+        "Dynamic import()",
+        "Bundle splitting",
+        "Fallback spinner"
+      ],
+      "description": "How does React.lazy and Suspense optimize initial bundle loading times?",
+      "model_answer": "React.lazy dynamically imports components. Suspense catches the thrown Promise loading state, rendering fallback UI until the bundle chunk resolves."
+    },
+    {
+      "id": "re_mi_6",
+      "title": "Stale Closures in useEffect & useCallback",
+      "core_concepts": [
+        "Captured variables",
+        "Dependency array missing",
+        "Functional state updates"
+      ],
+      "description": "What causes stale closure traps in React hooks and how do you fix them?",
+      "model_answer": "Effect and callback closures capture variables from their defining render. Missing variables in dependency arrays cause callbacks to reference stale props/state."
+    },
+    {
+      "id": "re_mi_7",
+      "title": "Form Libraries: Formik vs React Hook Form",
+      "core_concepts": [
+        "Uncontrolled refs",
+        "Render count",
+        "Validation schema"
+      ],
+      "description": "Why does React Hook Form outperform traditional stateful form libraries in render performance?",
+      "model_answer": "React Hook Form relies on uncontrolled inputs and ref subscriptions, reducing re-render counts to 0 during typing compared to stateful form managers."
+    },
+    {
+      "id": "re_mi_8",
+      "title": "Virtual DOM Diffing Algorithm (Heuristic O(N))",
+      "core_concepts": [
+        "Tree diffing",
+        "Component type matching",
+        "Keyed element matching"
+      ],
+      "description": "Explain React's heuristic O(N) diffing algorithm assumptions.",
+      "model_answer": "React assumes component elements of different types generate different trees, and keys remain stable across renders, reducing O(N^3) tree diffing to O(N)."
+    },
+    {
+      "id": "re_mi_9",
+      "title": "Portals (ReactDOM.createPortal)",
+      "core_concepts": [
+        "DOM subtree escape",
+        "Event bubbling",
+        "Modal overlays"
+      ],
+      "description": "What are React Portals and how do events bubble through portal boundaries?",
+      "model_answer": "createPortal renders children into a physical DOM node outside parent hierarchy while preserving React synthetic event bubbling up the React component tree."
+    },
+    {
+      "id": "re_mi_10",
+      "title": "Hydration Mismatch Errors in SSR",
+      "core_concepts": [
+        "Server vs Client HTML",
+        "Suppression warnings",
+        "Client-side useEffect fix"
+      ],
+      "description": "What causes hydration mismatch errors in Next.js/SSR applications?",
+      "model_answer": "Hydration mismatches occur when server HTML tree structure differs from client initial render DOM tree, triggering React console warnings."
+    },
+    {
+      "id": "re_mi_11",
+      "title": "State Batching (Automatic Batching in React 18)",
+      "core_concepts": [
+        "Batching updates",
+        "Async handler batching",
+        "flushSync API"
+      ],
+      "description": "How does automatic state batching work in React 18 across microtasks and timers?",
+      "model_answer": "React 18 automatically batches multiple state updates into a single re-render across timeouts, promises, and native event handlers."
+    },
+    {
+      "id": "re_mi_12",
+      "title": "High-Performance List Virtualization",
+      "core_concepts": [
+        "Windowing",
+        "react-window / react-virtualized",
+        "DOM node recycling"
+      ],
+      "description": "How does list virtualization (windowing) optimize rendering of 10,000+ items?",
+      "model_answer": "List windowing calculates scroll offset and renders ONLY visible DOM nodes (plus buffer padding), maintaining fast 60fps for 100,000+ list rows."
+    },
+    {
+      "id": "re_mi_13",
+      "title": "UseSyncExternalStore Hook",
+      "core_concepts": [
+        "Concurrent safety",
+        "Tearing prevention",
+        "External store subscription"
+      ],
+      "description": "Why was useSyncExternalStore introduced in React 18 for global state libraries?",
+      "model_answer": "useSyncExternalStore subscribes to non-React external stores with a synchronous getSnapshot function, preventing UI tearing in Concurrent React 18."
+    },
+    {
+      "id": "re_mi_14",
+      "title": "UseTransition vs UseDeferredValue",
+      "core_concepts": [
+        "Non-blocking updates",
+        "UI response priority",
+        "Stale UI display"
+      ],
+      "description": "Contrast useTransition hook with useDeferredValue for concurrent UI updates.",
+      "model_answer": "useTransition marks a state update as non-urgent transition. useDeferredValue defers re-rendering a section of UI based on a changing value."
+    },
+    {
+      "id": "re_mi_15",
+      "title": "Component Design Patterns: Compound Components",
+      "core_concepts": [
+        "Context coupling",
+        "Flexible JSX layout",
+        "Parent-child coordination"
+      ],
+      "description": "Explain the Compound Component pattern (e.g. Select, Accordion) in React.",
+      "model_answer": "Compound components (Select, Select.Option) share implicit state via React Context, providing clean, flexible JSX composition APIs."
+    },
+    {
+      "id": "re_mi_16",
+      "title": "Render Props Pattern",
+      "core_concepts": [
+        "Function as child",
+        "Dynamic rendering",
+        "Prop sharing"
+      ],
+      "description": "Explain the Render Props pattern and compare it to custom hooks.",
+      "model_answer": "Render Props components accept a function prop returning JSX, delegating rendering decisions while sharing internal state logic."
+    },
+    {
+      "id": "re_mi_17",
+      "title": "Higher-Order Components (HOC)",
+      "core_concepts": [
+        "Component wrapping",
+        "Props proxy",
+        "Static method copying"
+      ],
+      "description": "What is a Higher-Order Component and what problems does it solve?",
+      "model_answer": "HOCs are functions taking a Component and returning an enhanced Component, wrapping props and lifecycle logic."
+    },
+    {
+      "id": "re_mi_18",
+      "title": "Optimistic UI Updates Pattern",
+      "core_concepts": [
+        "Instant feedback",
+        "Server rollback",
+        "useOptimistic hook"
+      ],
+      "description": "Explain Optimistic UI updates and React 19's useOptimistic hook.",
+      "model_answer": "Optimistic UI immediately updates client UI assuming server request success, rolling back state if the network mutation fails."
+    },
+    {
+      "id": "re_mi_19",
+      "title": "React 19 Actions & useActionState",
+      "core_concepts": [
+        "Form actions",
+        "Pending transition state",
+        "Server actions"
+      ],
+      "description": "How do React 19 Actions simplify async form submissions and pending states?",
+      "model_answer": "React 19 Actions automate async transition states, error handling, and optimistic updates via useActionState and useFormStatus."
+    },
+    {
+      "id": "re_mi_20",
+      "title": "Micro-Frontend React Sub-App Integration",
+      "core_concepts": [
+        "Isolated React roots",
+        "Shared dependencies",
+        "Event bus"
+      ],
+      "description": "How do you embed independent React applications into a host container?",
+      "model_answer": "Sub-apps mount into host container DOM elements via distinct ReactDOM.createRoot calls, communicating via custom events or global event bus."
+    }
+  ],
+  "Senior": [
+    {
+      "id": "react_sr_1",
+      "title": "React 18 Fiber Architecture & Concurrent Mode",
+      "core_concepts": [
+        "Fiber Reconciler",
+        "Priority Lanes",
+        "useTransition"
+      ],
+      "description": "Explain the React 18 Fiber Reconciler work loop, priority lanes, and time-slicing with useTransition.",
+      "model_answer": "An expert Senior level response for 'React 18 Fiber Architecture & Concurrent Mode' in React covers: Fiber Reconciler, Priority Lanes, useTransition. It details low-level execution mechanics, memory lifecycle management, and architectural trade-offs under high concurrency."
+    },
+    {
+      "id": "re_se_2",
+      "title": "React 18 Fiber Architecture & Work Loop",
+      "core_concepts": [
+        "Fiber Node tree",
+        "Priority Lanes",
+        "Time-slicing work loop"
+      ],
+      "description": "Deep dive into Fiber node structures (child, sibling, return) and interruptible work loop.",
+      "model_answer": "Fiber nodes contain child, sibling, and return pointers. The work loop performs diffing in time-sliced units, yielding to main thread via MessageChannel."
+    },
+    {
+      "id": "re_se_3",
+      "title": "Selective Hydration & Streaming SSR",
+      "core_concepts": [
+        "Server HTML streaming",
+        "Suspense boundaries",
+        "Client hydration order"
+      ],
+      "description": "Explain how React streams HTML and prioritizes hydration based on user interactions.",
+      "model_answer": "Streaming SSR streams HTML chunks via renderToReadableStream. Suspense boundaries allow React to hydrate interactive components first based on user clicks."
+    },
+    {
+      "id": "re_se_4",
+      "title": "React Server Components (RSC) Architecture",
+      "core_concepts": [
+        "Zero client bundle",
+        "Server execution",
+        "RSC Flight data stream"
+      ],
+      "description": "Deep dive into RSC execution model, Flight data format, and Client Component boundaries.",
+      "model_answer": "RSC execute on the server outputting a Flight JSON stream. Client Components handle browser interactivity, creating a zero-bundle-size server data layer."
+    },
+    {
+      "id": "re_se_5",
+      "title": "Custom Concurrent State Store Architecture",
+      "core_concepts": [
+        "Tearing prevention",
+        "UseSyncExternalStore",
+        "Immutability"
+      ],
+      "description": "Design a concurrent-safe custom global state store without triggering tearing.",
+      "model_answer": "A concurrent state store must implement useSyncExternalStore with immutable state snapshots to prevent tearing during concurrent render interruptions."
+    },
+    {
+      "id": "re_se_6",
+      "title": "Memory Leak Diagnostics in Large React Apps",
+      "core_concepts": [
+        "Detached DOM nodes",
+        "Uncleaned subscriptions",
+        "Ref memory retention"
+      ],
+      "description": "How do you track down memory leaks caused by refs, event listeners, and unmounted components?",
+      "model_answer": "Memory leaks stem from uncleaned useEffect subscriptions, uncleared timers, and persistent global event listeners holding references to unmounted components."
+    },
+    {
+      "id": "re_se_7",
+      "title": "Micro-Benchmark React Re-render Performance",
+      "core_concepts": [
+        "Why-Did-You-Render",
+        "Profiler API",
+        "Referential integrity"
+      ],
+      "description": "How do you audit and eliminate unnecessary re-renders in a 60fps real-time data dashboard?",
+      "model_answer": "Profile React apps using why-did-you-render and React DevTools Profiler to identify unstable prop references (inline objects/functions)."
+    },
+    {
+      "id": "re_se_8",
+      "title": "Designing a Design System Component Library",
+      "core_concepts": [
+        "Radix UI / Headless UI",
+        "Accessibility (ARIA)",
+        "Theme tokens"
+      ],
+      "description": "Architect an accessible, headless design system component library with Tailwind/CSS Modules.",
+      "model_answer": "Build accessible headless design systems using Radix UI primitives, enforcing ARIA roles, focus management, and design token styling."
+    },
+    {
+      "id": "re_se_9",
+      "title": "React Compiler (React Forget) Auto-Memoization",
+      "core_concepts": [
+        "AST analysis",
+        "Automatic memoization",
+        "useMemo removal"
+      ],
+      "description": "How does the React Compiler auto-memoize components and eliminate manual useMemo/useCallback?",
+      "model_answer": "React Compiler analyzes AST control flow and automatically inserts memoization boundaries, eliminating manual useMemo and useCallback."
+    },
+    {
+      "id": "re_se_10",
+      "title": "Atomic State Management: Recoil / Jotai Mechanics",
+      "core_concepts": [
+        "Atom dependency graph",
+        "Derived selectors",
+        "Glitch-free updates"
+      ],
+      "description": "Explain the Atomic State paradigm (Jotai/Recoil) vs monolithic Redux store.",
+      "model_answer": "Atomic state models state as a directed graph of fine-grained atoms and derived selectors, updating ONLY subscribed components."
+    },
+    {
+      "id": "re_se_11",
+      "title": "Server Actions & Mutation Security",
+      "core_concepts": [
+        "CSRF security",
+        "Server-side validation",
+        "Optimistic mutation"
+      ],
+      "description": "Explain security considerations, CSRF protection, and data revalidation in React Server Actions.",
+      "model_answer": "Server Actions expose POST endpoints requiring CSRF tokens, strict parameter validation, and user authorization checks."
+    },
+    {
+      "id": "re_se_12",
+      "title": "Custom Fiber Renderer (React Reconciler)",
+      "core_concepts": [
+        "ReactReconciler package",
+        "Host config methods",
+        "Custom target (Canvas/CLI)"
+      ],
+      "description": "How do you build a custom React renderer targeting HTML5 Canvas or Three.js?",
+      "model_answer": "ReactReconciler host config implements methods (createInstance, appendChild, commitUpdate) to render React components to custom targets like Canvas or CLI."
+    },
+    {
+      "id": "re_se_13",
+      "title": "Suspense Data Fetching Architecture",
+      "core_concepts": [
+        "Promise throwing",
+        "Suspense cache",
+        "Resource reader pattern"
+      ],
+      "description": "Explain how Suspense suspends rendering when a resource Promise is thrown.",
+      "model_answer": "Suspense data readers throw a Promise when data is pending. Suspense boundary catches thrown Promise, rendering fallback until resolved."
+    },
+    {
+      "id": "re_se_14",
+      "title": "Micro-Frontend Module Federation with React",
+      "core_concepts": [
+        "Shared React instance",
+        "Singleton scope",
+        "Version mismatch handling"
+      ],
+      "description": "Architect a Module Federation setup guaranteeing a single shared React runtime instance.",
+      "model_answer": "Module Federation shares a single React instance across micro-apps via singleton configuration in webpack.config.js."
+    },
+    {
+      "id": "re_se_15",
+      "title": "Monorepo Architecture for React Enterprise Apps",
+      "core_concepts": [
+        "Turborepo / Nx",
+        "Shared UI package",
+        "Build caching"
+      ],
+      "description": "Design a Monorepo workspace structuring shared React UI packages, utilities, and apps.",
+      "model_answer": "Monorepos (Turborepo/Nx) structure shared UI component packages, utilities, and applications with cached parallel builds."
+    },
+    {
+      "id": "re_se_16",
+      "title": "Real-Time WebSocket Integration with React State",
+      "core_concepts": [
+        "Socket context",
+        "Reconnection logic",
+        "State batching"
+      ],
+      "description": "Architect a resilient real-time WebSocket connection engine inside a React app.",
+      "model_answer": "Manage WebSockets inside custom hooks with reconnection logic, updating React state inside batching wrappers."
+    },
+    {
+      "id": "re_se_17",
+      "title": "Accessible Modals & Focus Trapping (WCAG 2.1)",
+      "core_concepts": [
+        "Focus trap",
+        "Aria-modal",
+        "Keyboard navigation"
+      ],
+      "description": "Explain WCAG accessibility standards for building a fully compliant modal dialog component.",
+      "model_answer": "Accessible modals set aria-modal='true', trap tab focus within modal DOM tree, and restore focus to trigger element upon closing."
+    },
+    {
+      "id": "re_se_18",
+      "title": "CSS-in-JS Engine Performance: Zero-Runtime vs Runtime",
+      "core_concepts": [
+        "Emotion/Styled-components",
+        "Vanilla Extract / Pigment CSS",
+        "Build-time extraction"
+      ],
+      "description": "Contrast runtime CSS-in-JS performance costs with zero-runtime build-time extraction.",
+      "model_answer": "Runtime CSS-in-JS (Emotion) dynamically generates and injects `<style>` tags during render. Zero-runtime engines (Vanilla Extract) extract CSS at build time."
+    },
+    {
+      "id": "re_se_19",
+      "title": "Internationalization (i18n) & RTL Layout Engine",
+      "core_concepts": [
+        "React-i18next",
+        "RTL/LTR CSS direction",
+        "Dynamic locale loading"
+      ],
+      "description": "Architect a multi-language i18n system supporting dynamic locale loading and RTL layouts.",
+      "model_answer": "Integrate react-i18next for translation string resolution, dynamically toggling `dir='rtl'` on HTML root element for Arabic/Hebrew layouts."
+    }
+  ],
+  "Lead/Staff": [
+    {
+      "id": "react_lead_1",
+      "title": "Server Components (RSC) & Streaming SSR Architecture",
+      "core_concepts": [
+        "Zero-Bundle Size",
+        "Server Execution Boundary",
+        "Selective Hydration"
+      ],
+      "description": "Deep dive into React Server Components (RSC) vs Client Components and selective hydration with Suspense streams.",
+      "model_answer": "React Server Components (RSC) execute strictly on the server, streaming JSON payload trees to the client with 0 client JS bundle footprint. Client components handle browser interactivity via hydration boundaries."
+    },
+    {
+      "id": "re_le_2",
+      "title": "Architecting Enterprise Next.js App Router Architecture",
+      "core_concepts": [
+        "Route handlers",
+        "RSC data layer",
+        "Middleware security"
+      ],
+      "description": "Design a multi-tenant enterprise web application using Next.js App Router and RSC.",
+      "model_answer": "Design enterprise Next.js App Router applications leveraging RSC data layers, parallel routes, intercepting routes, and Edge Middleware security."
+    },
+    {
+      "id": "re_le_3",
+      "title": "Building a Low-Latency Real-Time Canvas / WebGL Editor in React",
+      "core_concepts": [
+        "React fiber canvas",
+        "State synchronization",
+        "OffscreenCanvas worker"
+      ],
+      "description": "Architect a Figma-like real-time canvas editor using React and OffscreenCanvas Web Workers.",
+      "model_answer": "Decouple high-frequency canvas rendering from React render cycle using OffscreenCanvas in Web Workers, synchronizing state via SharedArrayBuffer."
+    },
+    {
+      "id": "re_le_4",
+      "title": "React Native Architecture: JSI, Fabric & TurboModules",
+      "core_concepts": [
+        "JavaScript Interface (JSI)",
+        "Fabric Renderer",
+        "C++ TurboModules"
+      ],
+      "description": "Explain React Native's New Architecture: JSI bridge removal, Fabric rendering, and C++ TurboModules.",
+      "model_answer": "New React Native Architecture replaces asynchronous JSON Bridge with synchronous C++ JavaScript Interface (JSI), Fabric renderer, and TurboModules."
+    },
+    {
+      "id": "re_le_5",
+      "title": "Zero-Runtime Design System Compiler Architecture",
+      "core_concepts": [
+        "Babel/SWC plugin",
+        "Extracting CSS variables",
+        "Theme token validation"
+      ],
+      "description": "Design a zero-runtime CSS compiler that extracts React component styles into static CSS at build time.",
+      "model_answer": "Build a custom Babel/SWC plugin that evaluates component style props at compile-time and extracts atomic static CSS classes."
+    },
+    {
+      "id": "re_le_6",
+      "title": "Designing a Scalable Micro-Frontend Platform for 50+ Teams",
+      "core_concepts": [
+        "Independent deployments",
+        "Shared design system",
+        "CI/CD orchestration"
+      ],
+      "description": "Architect a micro-frontend platform supporting independent deployments for 50 frontend engineering teams.",
+      "model_answer": "Establish micro-frontend governance: isolated CI/CD pipelines, shared core design system, contracts, and dynamic runtime integration."
+    },
+    {
+      "id": "re_le_7",
+      "title": "High-Frequency Financial Dashboard Architecture in React",
+      "core_concepts": [
+        "1000 updates/sec",
+        "Off-React DOM mutation",
+        "WebAssembly processing"
+      ],
+      "description": "Design a real-time trading terminal rendering 1,000 order-book updates per second without UI lag.",
+      "model_answer": "Bypass React rendering for 1,000 updates/sec by mutating DOM nodes directly via refs or rendering order-book tables on HTML5 Canvas."
+    },
+    {
+      "id": "re_le_8",
+      "title": "Custom React Server Components Engine from Scratch",
+      "core_concepts": [
+        "Node stream parser",
+        "Flight wire protocol",
+        "Server bundler"
+      ],
+      "description": "Explain how to implement a basic React Server Components bundler and stream renderer from scratch.",
+      "model_answer": "Build a custom RSC pipeline using Node stream transform, serializing component trees into JSON Flight streams and rendering client components."
+    },
+    {
+      "id": "re_le_9",
+      "title": "Building an Open-Source Headless UI Component Library",
+      "core_concepts": [
+        "Unstyled primitives",
+        "ARIA state machine",
+        "Keyboard accessibility"
+      ],
+      "description": "Design an open-source headless UI library architecture prioritizing accessibility and developer API ergonomics.",
+      "model_answer": "Architect unstyled headless component primitives providing complete ARIA keyboard navigation, focus management, and unstyled slot flexibility."
+    },
+    {
+      "id": "re_le_10",
+      "title": "React Native vs Web Cross-Platform Architecture (React Native Web)",
+      "core_concepts": [
+        "Primitive mapping",
+        "Platform extensions",
+        "Unified design system"
+      ],
+      "description": "Architect a cross-platform codebase sharing 90%+ UI code between React Web and React Native iOS/Android.",
+      "model_answer": "Share 90%+ code across Web and Mobile using React Native Web primitives (View, Text) and platform-specific file extensions (.web.tsx / .native.tsx)."
+    },
+    {
+      "id": "re_le_11",
+      "title": "Zero-Downtime Migration from Legacy SPA to React Server Components",
+      "core_concepts": [
+        "Incremental migration",
+        "Bypass proxies",
+        "Hybrid routing"
+      ],
+      "description": "Formulate a strategy for migrating a 500k-line legacy React SPA to Next.js App Router with 0 downtime.",
+      "model_answer": "Incrementally migrate legacy SPAs to RSC by wrapping sub-routes in Next.js App Router proxies while maintaining shared authentication cookies."
+    },
+    {
+      "id": "re_le_12",
+      "title": "Real-Time Collaborative Document Editor (CRDT + React)",
+      "core_concepts": [
+        "Yjs / Automerge",
+        "ProseMirror / Slate",
+        "Collaborative cursor tracking"
+      ],
+      "description": "Design a Google-Docs-like collaborative rich text editor integrating CRDTs with React state.",
+      "model_answer": "Integrate Yjs CRDT with ProseMirror/Slate editor state in React, synchronizing real-time document mutations and cursor awareness over WebSockets."
+    },
+    {
+      "id": "re_le_13",
+      "title": "Designing an Accessible UI Automation & Testing Framework",
+      "core_concepts": [
+        "Playwright / Testing Library",
+        "Accessibility auditing",
+        "Visual regression"
+      ],
+      "description": "Architect an end-to-end automated testing pipeline combining accessibility auditing and visual regression tests.",
+      "model_answer": "Architect testing strategy: Unit tests with React Testing Library, Accessibility audits with axe-core, and Visual Regression tests with Playwright."
+    },
+    {
+      "id": "re_le_14",
+      "title": "Optimizing Bundle Size & Tree Shaking for 1M+ Monthly Users",
+      "core_concepts": [
+        "Module analysis",
+        "SideEffects flag",
+        "Dynamic polyfills"
+      ],
+      "description": "Lead an engineering initiative to reduce React app bundle footprint by 60% for global mobile networks.",
+      "model_answer": "Eliminate bundle bloat using dynamic import() route splitting, sideEffects: false package configurations, and tree-shakeable icon libraries."
+    },
+    {
+      "id": "re_le_15",
+      "title": "Building a Custom State Management Library for React",
+      "core_concepts": [
+        "External store subscription",
+        "Selector memoization",
+        "Devtools extension"
+      ],
+      "description": "Architect a lightweight alternative to Redux/Zustand with built-in time-travel debugging.",
+      "model_answer": "Build a lightweight state library using external store listeners, useSyncExternalStore, and DevTools middleware."
+    },
+    {
+      "id": "re_le_16",
+      "title": "Enterprise Frontend Observability & RUM Architecture",
+      "core_concepts": [
+        "Sentry / Datadog RUM",
+        "Core Web Vitals tracking",
+        "Error boundary telemetry"
+      ],
+      "description": "Design an enterprise Real User Monitoring (RUM) framework tracking LCP/INP CWV and React render telemetry.",
+      "model_answer": "Implement Real User Monitoring (RUM) capturing Core Web Vitals (LCP, INP, CLS), React Error Boundary telemetry, and custom performance marks."
+    },
+    {
+      "id": "re_le_17",
+      "title": "Offline-First PWA Architecture with Background Sync",
+      "core_concepts": [
+        "Service Worker cache",
+        "IndexedDB sync queue",
+        "Conflict resolution"
+      ],
+      "description": "Architect an offline-first mobile web app that queues mutations locally and syncs upon reconnection.",
+      "model_answer": "Store GraphQL/REST mutations in IndexedDB queue when offline, executing background sync via Service Workers upon network reconnection."
+    },
+    {
+      "id": "re_le_18",
+      "title": "Formulating React Engineering Standards & Code Quality Tooling",
+      "core_concepts": [
+        "Custom ESLint rules",
+        "TypeScript strict guidelines",
+        "CI automated checks"
+      ],
+      "description": "Draft comprehensive React architectural guidelines and automated tooling for a 200-developer organization.",
+      "model_answer": "Establish organization-wide React guidelines enforced by custom ESLint rules, TypeScript strict config, and CI pull-request checks."
+    },
+    {
+      "id": "re_le_19",
+      "title": "Future of React: Server Actions, Asset Loading & Compiler Strategy",
+      "core_concepts": [
+        "React 19 features",
+        "Asset preloading",
+        "Auto-memoization roadmap"
+      ],
+      "description": "Evaluate the strategic impact of React 19 features on modern web application performance and architecture.",
+      "model_answer": "Evaluate React 19's impact: React Compiler auto-memoization, resource preloading (`preload`), and native Server Action form handling."
+    }
+  ]
+}
