@@ -24,8 +24,7 @@ class AWSServices:
             except Exception as e:
                 print(f"[AWSServices] Warning initializing AWS Boto3 clients: {e}. Falling back to demo audio synth mode.")
                 self.has_credentials = False
-
-    def synthesize_speech_polly(self, text: str, voice_id: str = "Joanna") -> Dict_Audio:
+    def synthesize_speech_polly(self, text: str, voice_id: str = "Joanna"):
         """
         Synthesizes text into speech using AWS Polly Neural Engine.
         Returns base64 encoded MP3 audio stream.

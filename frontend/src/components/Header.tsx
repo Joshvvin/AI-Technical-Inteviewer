@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Cpu, Database, Volume2, Mic, Settings as SettingsIcon, Sparkles, LogIn, LogOut, User as UserIcon } from 'lucide-react';
+import { Bot, Cpu, Database, Settings as SettingsIcon, Sparkles, LogIn, LogOut, User as UserIcon } from 'lucide-react';
 import { InterviewSetup, User } from '../types/interview';
 
 interface HeaderProps {
@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              {setup.experience_level} {setup.role} Interview • {setup.interviewer_persona} Persona
+              {setup.role} • {setup.interviewer_persona} Persona
             </p>
           </div>
         </div>
@@ -58,38 +58,48 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="badge badge-purple" title="ChromaDB Vector Store Seeded" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Database size={14} /> ChromaDB
           </div>
-          <div className="badge badge-emerald" title="AWS Polly Text-to-Speech Engine Active" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Volume2 size={14} /> AWS Polly
-          </div>
 
-          {/* Settings Button */}
-          <button onClick={onOpenSettings} className="btn-secondary" style={{ padding: '8px 14px', fontSize: '0.85rem' }}>
-            <SettingsIcon size={16} /> Config
+          <button
+            onClick={onOpenSettings}
+            className="glass-panel"
+            style={{
+              padding: '6px 12px',
+              fontSize: '0.8rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+              color: 'var(--text-muted)',
+              borderRadius: '8px'
+            }}
+          >
+            <SettingsIcon size={14} /> Configure Session
           </button>
 
-          {/* User Gmail Auth Badge */}
+          {/* User Sign-In / User Profile Avatar */}
           {user ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.06)', padding: '4px 10px 4px 6px', borderRadius: '30px', border: '1px solid var(--border-color)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(15, 23, 42, 0.7)', padding: '4px 10px', borderRadius: '20px', border: '1px solid var(--border-color)' }}>
               <img
                 src={user.picture || "https://lh3.googleusercontent.com/a/default-user=s96-c"}
                 alt={user.name}
-                style={{ width: '28px', height: '28px', borderRadius: '50%', border: '1px solid var(--primary)' }}
+                style={{ width: '26px', height: '26px', borderRadius: '50%' }}
               />
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#fff' }}>{user.name}</span>
-                <span style={{ fontSize: '0.68rem', color: 'var(--accent-cyan)' }}>{user.email}</span>
-              </div>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#f1f5f9' }}>{user.name.split(' ')[0]}</span>
               <button
                 onClick={onSignOut}
-                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px', marginLeft: '4px' }}
-                title="Sign Out of Gmail"
+                title="Sign Out"
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', padding: '2px' }}
               >
                 <LogOut size={14} />
               </button>
             </div>
           ) : (
-            <button onClick={onOpenAuth} className="btn-primary" style={{ padding: '8px 16px', fontSize: '0.85rem', background: 'linear-gradient(135deg, #ea4335 0%, #4285f4 100%)' }}>
-              <LogIn size={16} /> Sign in with Gmail
+            <button
+              onClick={onOpenAuth}
+              className="btn-primary"
+              style={{ padding: '6px 14px', fontSize: '0.8rem' }}
+            >
+              <LogIn size={14} /> Gmail Sign-In
             </button>
           )}
         </div>
