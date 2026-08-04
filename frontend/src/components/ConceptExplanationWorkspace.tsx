@@ -1,5 +1,5 @@
 import React from 'react';
-import { Send, BookOpen } from 'lucide-react';
+import { Send, BookOpen, Mic, Volume2 } from 'lucide-react';
 import { Question } from '../types/interview';
 
 interface ConceptExplanationWorkspaceProps {
@@ -20,7 +20,7 @@ export const ConceptExplanationWorkspace: React.FC<ConceptExplanationWorkspacePr
   const wordCount = explanation.trim().split(/\s+/).filter(Boolean).length;
 
   const getLanguagePlaceholder = () => {
-    if (!question) return "Type or speak your in-depth conceptual explanation here...";
+    if (!question) return "Type or speak your explanation here...";
     const title = question.title || "";
     const id = question.id || "";
     
@@ -43,7 +43,7 @@ export const ConceptExplanationWorkspace: React.FC<ConceptExplanationWorkspacePr
     <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '24px', gap: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem', fontWeight: 700 }}>
-          <BookOpen size={18} color="var(--primary)" /> Conceptual & Theoretical Response Workspace
+          <BookOpen size={18} color="var(--primary)" /> Candidate Explanation Workspace
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -60,9 +60,25 @@ export const ConceptExplanationWorkspace: React.FC<ConceptExplanationWorkspacePr
         </div>
       </div>
 
-      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-        Provide your comprehensive theoretical explanation. Detail internal engine mechanics, system trade-offs, edge cases, and memory/concurrency behavior. You can dictate verbally using speech controls or type directly below.
-      </p>
+      {/* Speaking & Voice Recognition Guidelines (Replaces Generic Theoretical Text) */}
+      <div style={{
+        background: 'rgba(99, 102, 241, 0.08)',
+        border: '1px solid rgba(99, 102, 241, 0.25)',
+        borderRadius: '10px',
+        padding: '12px 16px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '6px'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)' }}>
+          <Mic size={16} /> 🎙️ Voice & Speech-to-Text Clarity Guidelines
+        </div>
+        <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+          <li><strong>Pace & Enunciation:</strong> Speak clearly at a moderate pace. Pause naturally between technical sentences so the AI Speech-to-Text engine accurately transcribes your speech.</li>
+          <li><strong>Pronounce Technical Terms:</strong> Articulate technical keywords clearly (e.g. <em>"Virtual DOM", "CPython GIL", "Garbage Collection"</em>) for precise vector scorecard matching.</li>
+          <li><strong>Review & Edit:</strong> Your spoken words stream live into the workspace below. You can refine, edit, or add text manually before submitting!</li>
+        </ul>
+      </div>
 
       {/* Dynamic Textarea for Conceptual Response */}
       <textarea
@@ -72,7 +88,7 @@ export const ConceptExplanationWorkspace: React.FC<ConceptExplanationWorkspacePr
         style={{
           flex: 1,
           width: '100%',
-          minHeight: '340px',
+          minHeight: '320px',
           background: 'rgba(9, 13, 22, 0.8)',
           border: '1px solid var(--border-color)',
           borderRadius: '12px',
