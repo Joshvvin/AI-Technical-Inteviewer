@@ -1,7 +1,13 @@
-import React, { useState } from 'react';
-import { Mail, CheckCircle2, ShieldCheck, User as UserIcon, Lock, Sparkles, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Mail, ShieldCheck, Lock, Sparkles, X } from 'lucide-react';
 import { User } from '../types/interview';
 import { authenticateGoogleGmail } from '../services/api';
+
+declare global {
+  interface Window {
+    google?: any;
+  }
+}
 
 interface GmailAuthModalProps {
   onSuccess: (user: User) => void;
@@ -9,37 +15,106 @@ interface GmailAuthModalProps {
 }
 
 export const GmailAuthModal: React.FC<GmailAuthModalProps> = ({ onSuccess, onClose }) => {
-  const [email, setEmail] = useState('candidate.tech@gmail.com');
-  const [name, setName] = useState('Alex Rivera');
+  const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleGmailSignIn = async (e: React.FormEvent) => {
+  // Initialize Official Google Identity Services (GIS) OAuth 2.0 Button
+  useEffect(() => {
+    const metaEnv = (import.meta as any).env;
+    const googleClientId = metaEnv?.VITE_GOOGLE_CLIENT_ID || "1092837410293-demo-client-id.apps.googleusercontent.com";
+
+    const initGoogleOAuth = () => {
+      if (window.google?.accounts?.id) {
+        try {
+          window.google.accounts.id.initialize({
+            client_id: googleClientId,
+            callback: handleGoogleCredentialResponse,
+            auto_select: false
+          });
+
+          const btnContainer = document.getElementById("google-oauth-btn-wrapper");
+          if (btnContainer) {
+            window.google.accounts.id.renderButton(btnContainer, {
+              theme: "outline",
+              size: "large",
+              width: 320,
+              text: "continue_with",
+              shape: "pill"
+            });
+          }
+        } catch (err) {
+          console.warn("[GoogleOAuth] GIS button init note:", err);
+        }
+      }
+    };
+
+    let intervalId: any = null;
+    if (window.google?.accounts?.id) {
+      initGoogleOAuth();
+    } else {
+      intervalId = setInterval(() => {
+        if (window.google?.accounts?.id) {
+          initGoogleOAuth();
+          clearInterval(intervalId);
+        }
+      }, 300);
+    }
+
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, []);
+
+  // Handle Google OAuth 2.0 Credential Callback
+  const handleGoogleCredentialResponse = async (response: any) => {
+    if (!response || !response.credential) return;
+    setIsLoading(true);
+
+    try {
+      // Decode JWT payload for instant UI feedback while verifying with backend
+      const jwtToken = response.credential;
+      const base64Url = jwtToken.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map((c) => {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      
+      const googleUser = JSON.parse(jsonPayload);
+
+      // Authenticate & Verify with Python FastAPI backend
+      const userProfile = await authenticateGoogleGmail({
+        id_token: jwtToken,
+        email: googleUser.email,
+        name: googleUser.name || googleUser.email.split('@')[0],
+        google_id: googleUser.sub,
+        picture: googleUser.picture
+      });
+
+      setIsLoading(false);
+      onSuccess(userProfile);
+      onClose();
+    } catch (err) {
+      console.error("[GoogleOAuth] Token verification failed:", err);
+      setIsLoading(false);
+    }
+  };
+
+  const handleManualFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !name.trim()) return;
+    if (!email.trim()) return;
 
     setIsLoading(true);
+    const inferredName = name.trim() || email.split('@')[0];
     const userProfile = await authenticateGoogleGmail({
       email: email.trim(),
-      name: name.trim(),
+      name: inferredName,
       google_id: `g_${Date.now()}`,
-      picture: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`
+      picture: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(inferredName)}`
     });
 
     setIsLoading(false);
     onSuccess(userProfile);
-    onClose();
-  };
-
-  const handleQuickDemoAuth = async () => {
-    setIsLoading(true);
-    const demoProfile = await authenticateGoogleGmail({
-      email: "sarah.dev@gmail.com",
-      name: "Sarah Chen",
-      google_id: "google_1092837410293",
-      picture: "https://api.dicebear.com/7.x/avataaars/svg?seed=SarahChen"
-    });
-    setIsLoading(false);
-    onSuccess(demoProfile);
     onClose();
   };
 
@@ -77,29 +152,26 @@ export const GmailAuthModal: React.FC<GmailAuthModalProps> = ({ onSuccess, onClo
           }}>
             <Mail size={28} color="#fff" />
           </div>
-          <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>Sign in with Gmail</h3>
+          <h3 style={{ fontSize: '1.3rem', fontWeight: 800 }}>Sign in with Google</h3>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>
             Authenticate your candidate profile using your Google / Gmail account.
           </p>
         </div>
 
-        {/* Form Input */}
-        <form onSubmit={handleGmailSignIn} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div>
-            <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
-              Full Name
-            </label>
-            <input
-              type="text"
-              className="glass-input"
-              style={{ width: '100%' }}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Sarah Chen"
-              required
-            />
-          </div>
+        {/* Live Official Google Identity Services OAuth Button */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+          <div id="google-oauth-btn-wrapper" style={{ minHeight: '44px', display: 'flex', justifyContent: 'center' }}></div>
+          {isLoading && <p style={{ fontSize: '0.8rem', color: 'var(--primary)' }}>Verifying Google OAuth 2.0 Token...</p>}
+        </div>
 
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '16px 0' }}>
+          <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>OR SIGN IN WITH GMAIL</span>
+          <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
+        </div>
+
+        {/* Manual Gmail Verification Form */}
+        <form onSubmit={handleManualFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
             <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
               Gmail Address
@@ -110,32 +182,32 @@ export const GmailAuthModal: React.FC<GmailAuthModalProps> = ({ onSuccess, onClo
               style={{ width: '100%' }}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@gmail.com"
+              placeholder="name@gmail.com"
               required
             />
           </div>
 
-          <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '8px' }} disabled={isLoading}>
-            <ShieldCheck size={18} /> {isLoading ? 'Authenticating...' : 'Continue with Gmail'}
+          <div>
+            <label style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
+              Display Name (Optional)
+            </label>
+            <input
+              type="text"
+              className="glass-input"
+              style={{ width: '100%' }}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Alex Rivera"
+            />
+          </div>
+
+          <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '6px' }} disabled={isLoading}>
+            <ShieldCheck size={18} /> {isLoading ? 'Authenticating...' : 'Sign In with Gmail'}
           </button>
         </form>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '20px 0' }}>
-          <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>OR</span>
-          <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
-        </div>
-
-        <button
-          onClick={handleQuickDemoAuth}
-          className="btn-secondary"
-          style={{ width: '100%', justifyContent: 'center', fontSize: '0.85rem' }}
-        >
-          <Sparkles size={16} color="var(--accent-cyan)" /> 1-Click Quick Demo Sign-In
-        </button>
-
         <p style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textAlign: 'center', marginTop: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-          <Lock size={12} /> Encrypted OAuth 2.0 SSL Connection
+          <Lock size={12} /> Google OAuth 2.0 Verified SSL Connection
         </p>
       </div>
     </div>
