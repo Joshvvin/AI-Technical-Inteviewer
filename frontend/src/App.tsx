@@ -3,7 +3,6 @@ import { Header } from './components/Header';
 import { SetupModal } from './components/SetupModal';
 import { GmailAuthModal } from './components/GmailAuthModal';
 import { InterviewerAvatar } from './components/InterviewerAvatar';
-import { QuestionCard } from './components/QuestionCard';
 import { SpeechControls } from './components/SpeechControls';
 import { ConceptExplanationWorkspace } from './components/ConceptExplanationWorkspace';
 import { EvaluationScorecard } from './components/EvaluationScorecard';
@@ -145,8 +144,6 @@ export function App() {
                 onPlaySpeech={() => synthesizePollySpeech(interviewerMsg, setup.aws_polly_voice)}
                 voiceName={setup.aws_polly_voice}
               />
-
-              <QuestionCard question={question} />
 
               <SpeechControls
                 onSendExplanation={handleSendExplanation}

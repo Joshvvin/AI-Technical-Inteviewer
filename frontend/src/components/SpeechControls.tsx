@@ -52,6 +52,26 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
         <span style={{ fontSize: '0.75rem', color: 'var(--accent-cyan)' }}>Voice Input Active</span>
       </div>
 
+      {/* Voice & Speech-to-Text Clarity Guidelines */}
+      <div style={{
+        background: 'rgba(99, 102, 241, 0.08)',
+        border: '1px solid rgba(99, 102, 241, 0.25)',
+        borderRadius: '10px',
+        padding: '12px 14px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '6px'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--primary)' }}>
+          <Mic size={15} /> 🎙️ Voice & Speech-to-Text Clarity Guidelines
+        </div>
+        <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+          <li><strong>Pace & Enunciation:</strong> Speak clearly at a moderate pace. Pause naturally between sentences so the AI STT engine transcribes accurately.</li>
+          <li><strong>Pronounce Technical Terms:</strong> Articulate technical keywords clearly (e.g. <em>"Virtual DOM", "CPython GIL"</em>) for precise vector scorecard matching.</li>
+          <li><strong>Review & Edit:</strong> Your spoken words stream into the transcript input below. You can refine or edit before appending!</li>
+        </ul>
+      </div>
+
       {/* Animated Waveform Visualization */}
       {isRecording && (
         <div style={{
