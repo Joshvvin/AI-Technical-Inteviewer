@@ -18,10 +18,26 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+import os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
 app.include_router(interview.router)
 app.include_router(audio.router)
 app.include_router(evaluation.router)
 app.include_router(auth.router)
+
+# Serve static frontend dist if available (for single-container Docker mode)
+frontend_dist = os.path.join(os.path.dirname(__file__), "frontend_dist")
+if os.path.exists(frontend_dist):
+    app.mount("/assets", StaticFiles(directory=os.path.join(frontend_dist, "assets")), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_frontend(full_path: str):
+        file_path = os.path.join(frontend_dist, full_path)
+        if os.path.exists(file_path) and os.path.isfile(file_path):
+            return FileResponse(file_path)
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
 
 @app.get("/")
 def root():
