@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Sliders, Volume2, Bot, Layers, CheckCircle2, Code2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sliders, CheckCircle2, Code2, X } from 'lucide-react';
 import { InterviewSetup } from '../types/interview';
 
 interface SetupModalProps {
@@ -53,7 +53,6 @@ export const SetupModal: React.FC<SetupModalProps> = ({ currentSetup, onSave, on
     }
   };
 
-  // Update role dynamically when language or experience level changes
   const handleLangChange = (lang: string) => {
     setSelectedLang(lang);
     const newRole = getDynamicRole(lang, setup.experience_level);
@@ -82,8 +81,37 @@ export const SetupModal: React.FC<SetupModalProps> = ({ currentSetup, onSave, on
       zIndex: 1000,
       padding: '20px'
     }}>
-      <div className="glass-panel" style={{ width: '100%', maxWidth: '640px', padding: '32px', maxHeight: '90vh', overflowY: 'auto' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+      <div className="glass-panel" style={{ width: '100%', maxWidth: '640px', padding: '32px', maxHeight: '90vh', overflowY: 'auto', position: 'relative' }}>
+        
+        {/* Top Right Close (X) Button */}
+        {onClose && (
+          <button
+            onClick={onClose}
+            title="Close modal"
+            style={{
+              position: 'absolute',
+              top: '24px',
+              right: '24px',
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid var(--border-color)',
+              color: 'var(--text-muted)',
+              borderRadius: '50%',
+              width: '32px',
+              height: '32px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease'
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-muted)')}
+          >
+            <X size={18} />
+          </button>
+        )}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px', paddingRight: '40px' }}>
           <div style={{ background: 'rgba(99, 102, 241, 0.2)', padding: '10px', borderRadius: '12px', color: 'var(--primary)' }}>
             <Sliders size={24} />
           </div>
@@ -203,13 +231,36 @@ export const SetupModal: React.FC<SetupModalProps> = ({ currentSetup, onSave, on
             </div>
           </div>
 
-          <button
-            onClick={handleStart}
-            className="btn-primary"
-            style={{ width: '100%', padding: '14px', marginTop: '12px', fontSize: '1rem' }}
-          >
-            Launch Customized Session
-          </button>
+          {/* Action Buttons: Cancel + Launch */}
+          <div style={{ display: 'flex', gap: '12px', marginTop: '12px' }}>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="glass-panel"
+                style={{
+                  flex: 1,
+                  padding: '14px',
+                  fontSize: '0.95rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  color: 'var(--text-muted)',
+                  borderRadius: '12px',
+                  textAlign: 'center'
+                }}
+              >
+                Cancel
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleStart}
+              className="btn-primary"
+              style={{ flex: 2, padding: '14px', fontSize: '1rem' }}
+            >
+              Launch Customized Session
+            </button>
+          </div>
         </div>
       </div>
     </div>
