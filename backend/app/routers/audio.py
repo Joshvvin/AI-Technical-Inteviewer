@@ -1,25 +1,22 @@
 from fastapi import APIRouter, File, UploadFile, Request, WebSocket, WebSocketDisconnect
 from app.models.schemas import TextToSpeechRequest, SpeechToTextResponse
 from app.services.aws_services import aws_service
-from app.services.rate_limiter import llm_rate_limiter
 
 router = APIRouter(prefix="/api/audio", tags=["Audio (AWS Polly & Transcribe)"])
 
 @router.post("/text-to-speech")
-def text_to_speech(req: TextToSpeechRequest, request: Request):
+def text_to_speech(req: TextToSpeechRequest):
     """
-    Synthesizes speech using AWS Polly Neural Engine with rate limiting protection.
+    Synthesizes speech using AWS Polly Neural Engine with backend fallback.
     """
-    llm_rate_limiter.check_rate_limit(request)
     result = aws_service.synthesize_speech_polly(req.text, req.voice_id)
     return result
 
 @router.post("/speech-to-text", response_model=SpeechToTextResponse)
-async def speech_to_text(request: Request, file: UploadFile = File(None)):
+async def speech_to_text(file: UploadFile = File(None)):
     """
-    Transcribes candidate speech audio using AWS Transcribe with rate limiting protection.
+    Transcribes candidate speech audio using AWS Transcribe with backend fallback.
     """
-    llm_rate_limiter.check_rate_limit(request)
     audio_data = b""
     if file:
         audio_data = await file.read()

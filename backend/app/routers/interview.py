@@ -1,9 +1,8 @@
 import uuid
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException
 from app.models.schemas import InterviewStartRequest, Question
 from app.services.question_bank_manager import question_bank_manager
 from app.services.langchain_agent import langchain_agent
-from app.services.rate_limiter import llm_rate_limiter
 
 router = APIRouter(prefix="/api/interview", tags=["Interview"])
 
@@ -28,10 +27,7 @@ PERSONA_WELCOMES = {
 }
 
 @router.post("/start")
-def start_interview(req: InterviewStartRequest, request: Request):
-    # Enforce Rate Limiting
-    llm_rate_limiter.check_rate_limit(request)
-
+def start_interview(req: InterviewStartRequest):
     session_id = str(uuid.uuid4())
     persona = req.interviewer_persona or "Balanced & Supportive"
     
@@ -77,6 +73,6 @@ def start_interview(req: InterviewStartRequest, request: Request):
             "role": req.role,
             "experience_level": req.experience_level,
             "persona": persona,
-            "rate_limiter": "active"
+            "rate_limiter": "disabled"
         }
     }

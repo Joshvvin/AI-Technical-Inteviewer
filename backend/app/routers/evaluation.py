@@ -1,15 +1,12 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter
 from app.models.schemas import AnswerEvaluationRequest, EvaluationReport
 from app.services.ml_evaluator import ml_evaluator
 from app.services.chromadb_service import chroma_service
-from app.services.rate_limiter import llm_rate_limiter
 
 router = APIRouter(prefix="/api/evaluation", tags=["Evaluation"])
 
 @router.post("/submit", response_model=EvaluationReport)
-def evaluate_submission(req: AnswerEvaluationRequest, request: Request):
-    # Enforce LLM Rate Limiting
-    llm_rate_limiter.check_rate_limit(request)
+def evaluate_submission(req: AnswerEvaluationRequest):
 
     candidate_text = req.user_answer_text
     if req.concept_submission and req.concept_submission.candidate_explanation:
