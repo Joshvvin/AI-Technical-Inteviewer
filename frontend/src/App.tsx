@@ -60,7 +60,7 @@ export function App() {
     setAvatarState('EVALUATING');
     
     const candidateName = user ? user.name : "Candidate";
-    setInterviewerMsg(`Welcome ${candidateName}! Retrieving conceptual questions & vector rubrics from ChromaDB...`);
+    setInterviewerMsg(`Welcome ${candidateName}! Initializing interview session...`);
 
     const res = await startInterviewSession(newSetup);
     setSessionId(res.session_id);
@@ -88,7 +88,7 @@ export function App() {
     if (!sessionId || !question) return;
     setIsEvaluating(true);
     setAvatarState('EVALUATING');
-    setInterviewerMsg('Evaluating conceptual depth, key terminology, and theoretical accuracy using LangChain & NLP...');
+    setInterviewerMsg('Evaluating response, key terminology, and theoretical accuracy...');
 
     const evalReport = await submitFinalEvaluation(sessionId, question.id, explanationText);
     setReport(evalReport);

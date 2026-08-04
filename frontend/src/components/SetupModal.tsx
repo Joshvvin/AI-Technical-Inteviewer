@@ -218,7 +218,7 @@ export const SetupModal: React.FC<SetupModalProps> = ({ currentSetup, onSave, on
 
             <div>
               <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '8px' }}>
-                AWS Polly Voice
+                Interviewer Voice
               </label>
               <select
                 className="glass-input"

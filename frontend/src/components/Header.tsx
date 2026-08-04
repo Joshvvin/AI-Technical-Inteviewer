@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Cpu, Database, Settings as SettingsIcon, Sparkles, LogIn, LogOut, User as UserIcon } from 'lucide-react';
+import { Bot, Settings as SettingsIcon, LogIn, LogOut } from 'lucide-react';
 import { InterviewSetup, User } from '../types/interview';
 
 interface HeaderProps {
@@ -36,29 +36,17 @@ export const Header: React.FC<HeaderProps> = ({
             <Bot size={24} color="#fff" />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <h1 style={{ fontSize: '1.25rem', fontWeight: 800, background: 'linear-gradient(90deg, #fff 0%, #cbd5e1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                AI Technical Interviewer
-              </h1>
-              <span className="badge badge-indigo" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Sparkles size={12} /> PRO ML ENGINE
-              </span>
-            </div>
+            <h1 style={{ fontSize: '1.25rem', fontWeight: 800, background: 'linear-gradient(90deg, #fff 0%, #cbd5e1 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              AI Technical Interviewer
+            </h1>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               {setup.role} • {setup.interviewer_persona} Persona
             </p>
           </div>
         </div>
 
-        {/* System Tech Stack Badges & User Auth Profile */}
+        {/* User Auth Profile & Settings */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <div className="badge badge-indigo" title="LangChain AI Agent Active" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Cpu size={14} /> LangChain
-          </div>
-          <div className="badge badge-purple" title="ChromaDB Vector Store Seeded" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Database size={14} /> ChromaDB
-          </div>
-
           <button
             onClick={onOpenSettings}
             className="glass-panel"

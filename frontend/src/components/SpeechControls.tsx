@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mic, MicOff, Send, Volume2, Sparkles, AudioWaveform as WaveformIcon } from 'lucide-react';
+import { Mic, MicOff, Send, AudioWaveform as WaveformIcon } from 'lucide-react';
 
 interface SpeechControlsProps {
   onSendExplanation: (text: string) => void;
@@ -27,7 +27,6 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
     onListeningStateChange(nextState);
 
     if (nextState) {
-      // Simulate AWS Transcribe audio capture
       setTimeout(() => {
         setTranscript('The solution utilizes a Hash Map for fast O(1) key lookups alongside a Doubly-Linked List to manage capacity eviction.');
       }, 1800);
@@ -48,9 +47,9 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
     <div className="glass-panel" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-          <WaveformIcon size={16} color="var(--accent-cyan)" /> Candidate Verbal Explanation & Transcribe STT
+          <WaveformIcon size={16} color="var(--accent-cyan)" /> Candidate Voice Speech Recording
         </div>
-        <span style={{ fontSize: '0.75rem', color: 'var(--accent-cyan)' }}>AWS Transcribe Active</span>
+        <span style={{ fontSize: '0.75rem', color: 'var(--accent-cyan)' }}>Voice Input Active</span>
       </div>
 
       {/* Animated Waveform Visualization */}
@@ -59,19 +58,19 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '4px',
-          height: '48px',
+          gap: '6px',
+          height: '40px',
           background: 'rgba(6, 182, 212, 0.08)',
-          borderRadius: '10px',
+          borderRadius: '8px',
           border: '1px solid rgba(6, 182, 212, 0.2)'
         }}>
-          {waveHeight.map((h, idx) => (
+          {waveHeight.map((h, i) => (
             <div
-              key={idx}
+              key={i}
               style={{
                 width: '4px',
                 height: `${h}px`,
-                background: 'linear-gradient(180deg, #06b6d4 0%, #3b82f6 100%)',
+                background: 'var(--accent-cyan)',
                 borderRadius: '4px',
                 transition: 'height 0.15s ease'
               }}
@@ -80,39 +79,45 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
         </div>
       )}
 
-      {/* Speech Text Box */}
-      <div style={{ display: 'flex', gap: '10px' }}>
+      {/* Transcript Input & Controls */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <button
           onClick={toggleRecording}
           style={{
-            padding: '12px',
+            padding: '10px 16px',
             borderRadius: '10px',
-            border: `1px solid ${isRecording ? '#f43f5e' : 'var(--border-color)'}`,
-            background: isRecording ? 'rgba(244, 63, 94, 0.25)' : 'rgba(255, 255, 255, 0.06)',
-            color: isRecording ? '#f43f5e' : '#fff',
+            border: 'none',
+            background: isRecording ? '#ef4444' : 'var(--accent-cyan)',
+            color: '#fff',
+            fontWeight: 600,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: isRecording ? '0 0 16px rgba(244, 63, 94, 0.4)' : 'none'
+            gap: '8px',
+            fontSize: '0.85rem',
+            boxShadow: isRecording ? '0 0 12px rgba(239, 68, 68, 0.5)' : 'none'
           }}
-          title={isRecording ? 'Stop Recording' : 'Start Speech Recognition'}
         >
-          {isRecording ? <MicOff size={20} className="audio-pulse" /> : <Mic size={20} />}
+          {isRecording ? <MicOff size={16} /> : <Mic size={16} />}
+          {isRecording ? 'Stop Dictating' : 'Start Voice Dictation'}
         </button>
 
         <input
           type="text"
-          className="glass-input"
-          style={{ flex: 1 }}
-          placeholder="Speak or type your algorithmic explanation here..."
           value={transcript}
           onChange={(e) => setTranscript(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+          placeholder="Dictate your response or type here..."
+          className="glass-input"
+          style={{ flex: 1, fontSize: '0.85rem' }}
         />
 
-        <button onClick={handleSend} className="btn-primary" style={{ padding: '0 16px' }}>
-          <Send size={16} /> Send
+        <button
+          onClick={handleSend}
+          className="btn-primary"
+          style={{ padding: '10px 16px', fontSize: '0.85rem' }}
+          disabled={!transcript.trim()}
+        >
+          <Send size={16} /> Append
         </button>
       </div>
     </div>
