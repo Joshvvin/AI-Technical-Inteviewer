@@ -33,6 +33,7 @@ def start_interview(req: InterviewStartRequest, request: Request):
     llm_rate_limiter.check_rate_limit(request)
 
     session_id = str(uuid.uuid4())
+    persona = req.interviewer_persona or "Balanced & Supportive"
     
     # Retrieve question from dedicated language JSON file (Junior, Mid, Senior, Lead/Staff)
     questions = question_bank_manager.get_questions(req.role, req.experience_level, limit=1)
@@ -46,7 +47,13 @@ def start_interview(req: InterviewStartRequest, request: Request):
         "core_concepts": ["System Architecture", "Concurrency & Memory Trade-offs"]
     }
 
-    persona = req.interviewer_persona or "Balanced & Supportive"
+    intro = langchain_agent.generate_interview_question_chain(
+        role=req.role,
+        experience_level=req.experience_level,
+        category=selected_question.get("category", req.role),
+        persona=persona
+    )
+
     welcome_template = PERSONA_WELCOMES.get(persona, PERSONA_WELCOMES["Balanced & Supportive"])
     formatted_welcome = welcome_template.format(role=f"{req.experience_level} {req.role}")
 
@@ -55,6 +62,7 @@ def start_interview(req: InterviewStartRequest, request: Request):
         "config": req.dict(),
         "current_question": selected_question,
         "persona": persona,
+        "chain_intro": intro,
         "history": [],
         "created_at": "2026-08-04"
     }

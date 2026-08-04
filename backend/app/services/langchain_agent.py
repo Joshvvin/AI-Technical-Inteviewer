@@ -16,61 +16,83 @@ class LangChainAgentService:
                 model=settings.OLLAMA_MODEL,
                 temperature=0.7
             )
-            # Test ping
             self.ollama_available = True
             print(f"[LangChainAgentService] Initialized LangChain with Ollama host: {settings.OLLAMA_HOST} model: {settings.OLLAMA_MODEL}")
         except Exception as e:
             print(f"[LangChainAgentService] Ollama local service note ({e}). Active in adaptive chain fallback mode.")
             self.ollama_available = False
 
-    def generate_interview_question_chain(self, role: str, experience_level: str, category: str) -> Dict[str, Any]:
+    def generate_interview_question_chain(self, role: str, experience_level: str, category: str, persona: str = "Balanced & Supportive") -> Dict[str, Any]:
         """
-        Uses LangChain prompt templates & ChromaDB retrieval to construct adaptive interview questions.
+        Uses LangChain prompt templates & ChromaDB retrieval to construct adaptive interview questions with Persona Injection.
         """
+        persona_instructions = {
+            "Demanding Staff Engineer": "Act strict, authoritative, and demand exact low-level engine details, memory boundaries, and zero hand-waving.",
+            "Balanced & Supportive": "Act encouraging, structured, and supportive while exploring core principles.",
+            "Fast-Paced System Design": "Focus on high-throughput trade-offs, QPS limits, lock-free queues, and system boundaries."
+        }
+
+        directive = persona_instructions.get(persona, persona_instructions["Balanced & Supportive"])
+
         if self.ollama_available and self.llm:
             try:
                 from langchain.prompts import PromptTemplate
                 from langchain.chains import LLMChain
                 
                 template = """
-                You are an expert Principal AI Technical Interviewer at a top technology company.
-                Generate an engaging, practical coding problem for a {experience_level} {role} candidate focusing on {category}.
+                System Directive: You are an AI Technical Interviewer acting under persona: '{persona}'.
+                Guidance: {directive}
+                
+                Generate a technical conceptual interview question for a {experience_level} {role} candidate focusing on {category}.
                 
                 Provide your output with:
                 1. Question Title
                 2. Problem Description
-                3. Technical Constraints & Test Cases
+                3. Technical Core Concepts
                 """
                 prompt = PromptTemplate(
                     template=template,
-                    input_variables=["role", "experience_level", "category"]
+                    input_variables=["persona", "directive", "role", "experience_level", "category"]
                 )
                 chain = LLMChain(llm=self.llm, prompt=prompt)
-                res = chain.run(role=role, experience_level=experience_level, category=category)
-                print(f"[LangChainAgentService] Ollama dynamic output generated.")
+                res = chain.run(
+                    persona=persona,
+                    directive=directive,
+                    role=role,
+                    experience_level=experience_level,
+                    category=category
+                )
+                print(f"[LangChainAgentService] Ollama dynamic output generated under persona '{persona}'.")
             except Exception as e:
                 print(f"[LangChainAgentService] Ollama chain execution fallback: {e}")
 
-        # Structured response format
         return {
             "title": f"Design an Efficient {category} Data Pipeline & Cache",
             "category": category,
             "difficulty": experience_level,
-            "prompt_intro": f"Welcome! As a {experience_level} candidate in {role}, let's analyze how you handle high-throughput operations, error resilience, and optimal time complexity."
+            "persona_applied": persona,
+            "prompt_intro": f"[{persona}] Welcome! As a {experience_level} candidate in {role}, let's analyze how you handle high-throughput operations, error resilience, and optimal complexity."
         }
 
-    def generate_followup_question(self, user_code: str, user_explanation: str, ast_metrics: Dict[str, Any]) -> str:
+    def generate_followup_question(self, candidate_explanation: str, core_concepts: List[str], persona: str = "Balanced & Supportive") -> str:
         """
-        Generates dynamic follow-up technical questions based on candidate's code & AST analysis.
+        Generates dynamic follow-up technical questions conditioned on candidate explanation & persona style.
         """
-        time_comp = ast_metrics.get("estimated_time_complexity", "O(N)")
-        loops = ast_metrics.get("loop_count", 0)
-
-        if loops >= 2:
-            return f"I noticed nested loops in your solution leading to {time_comp}. How would you optimize this using a Hash Map or Two-Pointer strategy to achieve linear O(N) time complexity?"
-        elif ast_metrics.get("has_recursion"):
-            return "Great recursive approach! How would you handle potential Call Stack Overflow errors for large inputs, and can we convert this to an iterative approach with explicit stack memoization?"
-        else:
-            return f"Your approach runs cleanly in {time_comp}. If we scaled this service across multiple distributed nodes with concurrent writes, how would you prevent race conditions or handle cache invalidation?"
+        if persona == "Demanding Staff Engineer":
+            return (
+                f"You mentioned {', '.join(core_concepts[:2]) if core_concepts else 'the core concepts'}, "
+                f"but your explanation lacked specific memory allocation and lock contention details. "
+                f"How exactly does the underlying engine manage thread safety and stack frame cleanup during high QPS spikes?"
+            )
+        elif persona == "Fast-Paced System Design":
+            return (
+                f"Great focus on high-level architecture! Now, if traffic scaled 100x causing heavy lock contention on "
+                f"{core_concepts[0] if core_concepts else 'this service'}, how would you redesign the caching layer to prevent cache stampedes?"
+            )
+        else: # Balanced & Supportive
+            return (
+                f"Solid explanation covering {', '.join(core_concepts[:2]) if core_concepts else 'key principles'}! "
+                f"Could you elaborate a bit more on potential edge cases or real-world performance trade-offs?"
+            )
 
 langchain_agent = LangChainAgentService()
