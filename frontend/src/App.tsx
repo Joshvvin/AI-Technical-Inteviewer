@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { SetupModal } from './components/SetupModal';
 import { GmailAuthModal } from './components/GmailAuthModal';
 import { InterviewerAvatar } from './components/InterviewerAvatar';
+import { QuestionCard } from './components/QuestionCard';
 import { SpeechControls } from './components/SpeechControls';
 import { ConceptExplanationWorkspace } from './components/ConceptExplanationWorkspace';
 import { EvaluationScorecard } from './components/EvaluationScorecard';
@@ -24,7 +25,7 @@ export function App() {
 
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
-  const [interviewerMsg, setInterviewerMsg] = useState<string>('Welcome! Click Launch AI Interview Session to begin theoretical QA.');
+  const [interviewerMsg, setInterviewerMsg] = useState<string>('Welcome! Configure your session to begin theoretical QA.');
   const [avatarState, setAvatarState] = useState<AvatarState>('IDLE');
 
   const [explanationText, setExplanationText] = useState<string>('');
@@ -32,24 +33,34 @@ export function App() {
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [viewState, setViewState] = useState<'SETUP' | 'INTERVIEW' | 'SCORECARD'>('SETUP');
 
-  // Load persistent user profile from localStorage
+  // Check persistent auth / guest state on load
   useEffect(() => {
     const savedUser = localStorage.getItem('ai_interviewer_user');
     if (savedUser) {
       try {
         setUser(JSON.parse(savedUser));
-      } catch (e) {}
+      } catch (e) {
+        setIsAuthOpen(true);
+      }
+    } else {
+      // Mandatory Initial Gate: Force Google Auth or Guest Selection
+      setIsAuthOpen(true);
     }
   }, []);
 
   const handleUserSignIn = (userProfile: User) => {
     setUser(userProfile);
+    setIsAuthOpen(false);
     localStorage.setItem('ai_interviewer_user', JSON.stringify(userProfile));
   };
 
   const handleUserSignOut = () => {
     setUser(null);
     localStorage.removeItem('ai_interviewer_user');
+    setViewState('SETUP');
+    setSessionId(null);
+    setQuestion(null);
+    setIsAuthOpen(true); // Re-open mandatory gate upon sign out
   };
 
   // Initialize conceptual interview session
@@ -116,43 +127,49 @@ export function App() {
           />
         )}
 
-        {/* Gmail Auth Modal */}
+        {/* Mandatory Auth / Guest Selection Gate Modal */}
         {isAuthOpen && (
           <GmailAuthModal
             onSuccess={handleUserSignIn}
-            onClose={() => setIsAuthOpen(false)}
+            onClose={() => user && setIsAuthOpen(false)}
+            isMandatoryGate={!user}
           />
         )}
 
-        {/* Config Modal */}
-        {isSetupOpen && viewState === 'INTERVIEW' && (
+        {/* Settings Re-configure Modal */}
+        {isSetupOpen && (
           <SetupModal
             currentSetup={setup}
-            onSave={(s) => setSetup(s)}
+            onSave={(s) => {
+              setSetup(s);
+              setIsSetupOpen(false);
+              initSession(s);
+            }}
             onClose={() => setIsSetupOpen(false)}
           />
         )}
 
-        {/* Active Conceptual Interview Workspace */}
+        {/* Active Conceptual Interview View */}
         {viewState === 'INTERVIEW' && question && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '20px' }}>
-            {/* Left Column: AI Interviewer & Question */}
-            <div style={{ gridColumn: 'span 5', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: '24px', minHeight: 'calc(100vh - 140px)' }}>
+            {/* Left Sidebar: AI Avatar & Speech Controls */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <InterviewerAvatar
-                avatarState={avatarState}
-                interviewerMessage={interviewerMsg}
-                onPlaySpeech={() => synthesizePollySpeech(interviewerMsg, setup.aws_polly_voice)}
-                voiceName={setup.aws_polly_voice}
+                persona={setup.interviewer_persona}
+                state={avatarState}
+                currentMessage={interviewerMsg}
               />
-
               <SpeechControls
                 onSendExplanation={handleSendExplanation}
-                onListeningStateChange={(isList) => setAvatarState(isList ? 'LISTENING' : 'IDLE')}
+                onListeningStateChange={(isListening) => {
+                  setAvatarState(isListening ? 'LISTENING' : 'IDLE');
+                }}
               />
             </div>
 
-            {/* Right Column: Concept Explanation Workspace */}
-            <div style={{ gridColumn: 'span 7' }}>
+            {/* Right Main Area: Question & Response Workspace */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <QuestionCard question={question} />
               <ConceptExplanationWorkspace
                 question={question}
                 explanation={explanationText}
@@ -164,14 +181,15 @@ export function App() {
           </div>
         )}
 
-        {/* Scorecard Screen */}
+        {/* Final Candidate Evaluation Scorecard View */}
         {viewState === 'SCORECARD' && report && (
           <EvaluationScorecard
             report={report}
             onRestart={() => {
-              setReport(null);
-              setExplanationText('');
               setViewState('SETUP');
+              setSessionId(null);
+              setQuestion(null);
+              setExplanationText('');
             }}
           />
         )}
