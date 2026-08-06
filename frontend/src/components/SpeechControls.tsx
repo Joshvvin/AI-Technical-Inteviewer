@@ -44,32 +44,14 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
   };
 
   return (
-    <div className="glass-panel" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <div className="glass-panel" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px', width: '100%', boxSizing: 'border-box', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-          <WaveformIcon size={16} color="var(--accent-cyan)" /> Candidate Voice Speech Recording
+          <WaveformIcon size={16} color="var(--accent-cyan)" /> Voice Speech Recording
         </div>
-        <span style={{ fontSize: '0.75rem', color: 'var(--accent-cyan)' }}>Voice Input Active</span>
-      </div>
-
-      {/* Voice & Speech-to-Text Clarity Guidelines */}
-      <div style={{
-        background: 'rgba(99, 102, 241, 0.08)',
-        border: '1px solid rgba(99, 102, 241, 0.25)',
-        borderRadius: '10px',
-        padding: '12px 14px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '6px'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--primary)' }}>
-          <Mic size={15} /> 🎙️ Voice & Speech-to-Text Clarity Guidelines
-        </div>
-        <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.5 }}>
-          <li><strong>Pace & Enunciation:</strong> Speak clearly at a moderate pace. Pause naturally between sentences so the AI STT engine transcribes accurately.</li>
-          <li><strong>Pronounce Technical Terms:</strong> Articulate technical keywords clearly (e.g. <em>"Virtual DOM", "CPython GIL"</em>) for precise vector scorecard matching.</li>
-          <li><strong>Review & Edit:</strong> Your spoken words stream into the transcript input below. You can refine or edit before appending!</li>
-        </ul>
+        <span style={{ fontSize: '0.72rem', color: 'var(--accent-cyan)', background: 'rgba(6, 182, 212, 0.1)', padding: '2px 8px', borderRadius: '12px' }}>
+          Voice Active
+        </span>
       </div>
 
       {/* Animated Waveform Visualization */}
@@ -79,10 +61,11 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
           alignItems: 'center',
           justifyContent: 'center',
           gap: '6px',
-          height: '40px',
+          height: '36px',
           background: 'rgba(6, 182, 212, 0.08)',
           borderRadius: '8px',
-          border: '1px solid rgba(6, 182, 212, 0.2)'
+          border: '1px solid rgba(6, 182, 212, 0.2)',
+          width: '100%'
         }}>
           {waveHeight.map((h, i) => (
             <div
@@ -99,12 +82,25 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
         </div>
       )}
 
-      {/* Transcript Input & Controls */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      {/* Transcript Input Field (Full Width) */}
+      <div style={{ width: '100%' }}>
+        <input
+          type="text"
+          value={transcript}
+          onChange={(e) => setTranscript(e.target.value)}
+          placeholder="Dictated voice text will appear here..."
+          className="glass-input"
+          style={{ width: '100%', fontSize: '0.85rem', boxSizing: 'border-box' }}
+        />
+      </div>
+
+      {/* Action Buttons Grid (Fits 340px Sidebar Cleanly) */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', width: '100%' }}>
         <button
           onClick={toggleRecording}
+          type="button"
           style={{
-            padding: '10px 16px',
+            padding: '10px 8px',
             borderRadius: '10px',
             border: 'none',
             background: isRecording ? '#ef4444' : 'var(--accent-cyan)',
@@ -113,31 +109,33 @@ export const SpeechControls: React.FC<SpeechControlsProps> = ({ onSendExplanatio
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
-            fontSize: '0.85rem',
-            boxShadow: isRecording ? '0 0 12px rgba(239, 68, 68, 0.5)' : 'none'
+            justifyContent: 'center',
+            gap: '6px',
+            fontSize: '0.8rem',
+            boxShadow: isRecording ? '0 0 12px rgba(239, 68, 68, 0.5)' : 'none',
+            whiteSpace: 'nowrap'
           }}
         >
-          {isRecording ? <MicOff size={16} /> : <Mic size={16} />}
-          {isRecording ? 'Stop Dictating' : 'Start Voice Dictation'}
+          {isRecording ? <MicOff size={14} /> : <Mic size={14} />}
+          {isRecording ? 'Stop Dictating' : 'Start Voice'}
         </button>
-
-        <input
-          type="text"
-          value={transcript}
-          onChange={(e) => setTranscript(e.target.value)}
-          placeholder="Dictate your response or type here..."
-          className="glass-input"
-          style={{ flex: 1, fontSize: '0.85rem' }}
-        />
 
         <button
           onClick={handleSend}
+          type="button"
           className="btn-primary"
-          style={{ padding: '10px 16px', fontSize: '0.85rem' }}
+          style={{
+            padding: '10px 8px',
+            fontSize: '0.8rem',
+            justifyContent: 'center',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            whiteSpace: 'nowrap'
+          }}
           disabled={!transcript.trim()}
         >
-          <Send size={16} /> Append
+          <Send size={14} /> Append Text
         </button>
       </div>
     </div>
